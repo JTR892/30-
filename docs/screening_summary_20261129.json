@@ -1,0 +1,94 @@
+{
+  "version": "screening-0.6",
+  "source_image_files": 32932,
+  "source_xml_files": 13859,
+  "source_pixel_groups": 32676,
+  "candidate_original_files": 27457,
+  "candidate_pixel_groups": 27305,
+  "held_original_files": 5475,
+  "held_pixel_groups": 5371,
+  "candidate_class_pixel_counts": {
+    "无缺陷": 19070,
+    "未焊透": 1193,
+    "气孔": 3834,
+    "咬边": 540,
+    "焊瘤": 644,
+    "未熔合": 1123,
+    "成形不良": 525,
+    "内凹": 272,
+    "裂纹": 104
+  },
+  "candidate_class_file_counts": {
+    "无缺陷": 19073,
+    "未焊透": 1197,
+    "气孔": 3896,
+    "咬边": 549,
+    "焊瘤": 661,
+    "未熔合": 1176,
+    "成形不良": 526,
+    "内凹": 272,
+    "裂纹": 107
+  },
+  "held_file_reason_counts": {
+    "MULTIPLE_RAW_DEFECT_TYPES": 1911,
+    "OTHER_COLLECTION_UNDEFINED_TYPE": 2748,
+    "XML_IDENTITY_REVIEW": 489,
+    "DIRECTORY_XML_REFERENCE_DIFFERENCE": 1210,
+    "NO_DEFECT_TYPE_IN_XML": 218,
+    "PIXEL_GROUP_REFERENCE_DISAGREEMENT": 46,
+    "PIXEL_GROUP_XML_TYPE_SET_DIFFERENCE": 50,
+    "COORDINATE_OR_OBJECT_REVIEW": 3
+  },
+  "held_groups_with_reference_examples": 5371,
+  "assistance_semantics": "Example retrieval only; no automatic reclassification or visual certification",
+  "all_files_have_one_ledger_row": true,
+  "expert_certifications_created": 0,
+  "training_started": false,
+  "split_created": false,
+  "model_manifest_fields": [
+    "sample_id",
+    "array_file"
+  ],
+  "source_pixels_modified": false,
+  "image_burned_in_marks_removed": false,
+  "independent_visual_review_of_all_images": false,
+  "source_independence": "UNVERIFIED",
+  "pool_status": "UNPARTITIONED_SOURCE_REFERENCE_CANDIDATE_CACHE",
+  "rounds": [
+    {
+      "round": "USER_GOOD_REFERENCE",
+      "new_pixel_groups": 19070,
+      "cumulative_pixel_groups": 19070,
+      "cumulative_original_files": 19073,
+      "remaining_original_files": 13859
+    },
+    {
+      "round": "NAMED_DIRECTORY_XML_REFERENCE",
+      "new_pixel_groups": 8235,
+      "cumulative_pixel_groups": 27305,
+      "cumulative_original_files": 27457,
+      "remaining_original_files": 5475
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "source_images_rehashed": 32932,
+    "source_xml_rehashed_and_minidom_parsed": 13859,
+    "all_source_ledger_rows_checked": 32932,
+    "model_arrays_redecoded_and_pixel_hashed": 27305,
+    "held_group_assistance_records_checked": 5371,
+    "missing_candidate_groups": 0,
+    "unjustified_candidate_groups": 0
+  },
+  "visual_assistance": {
+    "source_consistent_reference_contents_displayed": 18,
+    "conflict_contents_visually_triaged": 25,
+    "distinct_contents_displayed_this_round": 43,
+    "conflict_source_files_represented": 50,
+    "expert_certifications": 0,
+    "automatic_label_changes": 0,
+    "unresolved_after_triage": 25,
+    "all_source_images_visually_reviewed": false,
+    "scope": "Mechanical/source checks cover all files; this visual triage covers only the displayed reference and conflict set"
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "version": "0.5-audit-draft",
+  "version": "0.6-masked-reference-draft",
   "status": "DRAFT",
-  "research_direction": "normal plus reviewed defect types; low/mid/high unlabeled training size",
+  "research_direction": "source-reference-screened named defect types plus researcher-defined no-defect; low/mid/high image-only learning",
   "unit": "one supplied weld-region image; crop lineage unverified",
   "label_taxonomy": null,
   "training_ratios": null,
@@ -12,7 +12,11 @@
   "source_independence_claim_allowed": false,
   "audit_status": "STRUCTURAL_AUDIT_COMPLETED_QUALIFICATION_HOLD",
   "audit_report": "docs/DATA_AUDIT_2026-11-27.md",
-  "label_use": "No defect labels in representation training or main training-subset selection",
+  "label_use": "Source directory/XML labels may determine candidate eligibility; learning receives images only; references are compared after frozen results",
+  "selection_label_use_disclosed": true,
+  "learning_label_access": "IMAGES_ONLY_REFERENCE_AFTER_FROZEN_RESULTS",
+  "good_reference_definition": "Researcher defines good as the study no-defect category on 2026-11-29; not independent semantic certification",
+  "selection_policy": "config/selection_policy.v0.6.draft.json",
   "test_access": "All supplied folders accessed for prepartition audit; no frozen final test currently exists",
   "max_steps": null,
   "batch_size": null,
@@ -39,5 +43,10 @@
   "real_image_pilot_passed": false,
   "training_implementation_validated": false,
   "test_labels_locked": false,
-  "analysis_spec_frozen": false
+  "analysis_spec_frozen": false,
+  "model_view_manifest_sha256": null,
+  "private_reference_sha256": null,
+  "posthoc_unlock_rule": null,
+  "training_label_isolation_verified": false,
+  "posthoc_evaluation_plan_frozen": false
 }

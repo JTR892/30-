@@ -1,0 +1,24 @@
+{
+  "version": "selection-0.6-2026-11-29",
+  "status": "RESEARCHER_AUTHORIZED_REFERENCE_SCREENING_NOT_SEMANTIC_CERTIFICATION",
+  "selection_instruction": "Use original directory categories, verify XML, prioritize unambiguous reference consistency; good is a study no-defect category; labels are hidden during learning and compared after results are frozen",
+  "allowed_defect_labels": ["气孔", "裂纹", "未熔合", "未焊透", "咬边", "内凹", "焊瘤", "成形不良"],
+  "heterogeneous_collection_labels": ["其它缺陷"],
+  "auxiliary_labels": ["焊缝"],
+  "good_population_claims": ["NORMAL_RESEARCHER_CONFIRMED"],
+  "good_reference_label": "无缺陷",
+  "good_reference_basis": "RESEARCHER_OPERATIONAL_DEFINITION_2026_11_29",
+  "candidate_rule": "Readable uint16 single-frame grayscale, nonconstant; defect source directory agrees with a single allowed XML type; XML identity/size/coordinates have no unresolved machine-check issue; every exact-pixel duplicate member agrees with the same reference label",
+  "identical_pixels_different_valid_boxes": "May remain an image-level reference candidate if types and directories agree; preserve all XML and hold region-analysis use",
+  "other_collection_rule": "Preserve original collection and compare examples; do not invent a specific defect type or silently include it among the eight named-type candidates",
+  "assistance": {
+    "method": "Nearest recorded 64-bit perceptual-hash examples, with distinct source reference labels",
+    "number_of_reference_labels": 3,
+    "interpretation": "Review index only; no fitted classifier, semantic verdict, probability or automatic relabeling",
+    "all_held_content_groups": true
+  },
+  "model_view": "Opaque IDs, two-column manifest and lossless metadata-free uint16 NPY arrays; original pixels retained",
+  "learning_access": "No directory/XML/reference labels to training loss, PCA/K-means fitting, checkpoint or hyperparameter selection; reference vault used after frozen results",
+  "pool_status": "Unpartitioned candidate cache, not a frozen train/fit/test split or pilot authorization",
+  "semantic_review_status": "Reference consistency does not establish independent defect truth; uncertain observations stay unresolved"
+}

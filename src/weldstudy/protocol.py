@@ -1,4 +1,4 @@
-"""Fail-closed administrative v0.5 gate; flags do not independently prove evidence."""
+"""Administrative v0.6 contract; evidence artifacts are reviewed separately."""
 import argparse
 import json
 from pathlib import Path
@@ -6,17 +6,19 @@ from pathlib import Path
 PARAMS = ["max_steps", "batch_size", "input_size", "optimizer", "learning_rate",
           "temperature", "weight_decay", "augmentation_spec", "pretrained_weights_sha256",
           "analysis_spec_sha256", "split_manifest_sha256", "taxonomy_sha256",
-          "group_mapping_sha256", "dataset_audit_sha256", "checkpoint_rule", "primary_contrast"]
+          "group_mapping_sha256", "dataset_audit_sha256", "checkpoint_rule", "primary_contrast",
+          "model_view_manifest_sha256", "private_reference_sha256", "posthoc_unlock_rule"]
 GATES = ["dataset_audit_passed", "taxonomy_review_passed", "source_groups_verified",
          "duplicate_review_passed", "usage_permission_confirmed", "pilot_protocol_frozen",
          "real_image_pilot_passed", "training_implementation_validated",
-         "test_labels_locked", "analysis_spec_frozen"]
+         "test_labels_locked", "analysis_spec_frozen", "training_label_isolation_verified",
+         "posthoc_evaluation_plan_frozen"]
 
 
 def issues(c):
     out = []
-    if not str(c.get("version", "")).startswith("0.5"):
-        out.append("Unsupported protocol version: active research requires v0.5; v0.4 is historical")
+    if not str(c.get("version", "")).startswith("0.6"):
+        out.append("Unsupported protocol version: active research requires v0.6; v0.4/v0.5 are historical")
     if c.get("status") != "FROZEN":
         out.append("Protocol has not been frozen")
     for k in PARAMS:
@@ -32,6 +34,10 @@ def issues(c):
         out.append("Specify and disclose cluster_k_policy")
     if c.get("source_film_mapping_required") is not True:
         out.append("Verified source-connected groups are required by the research agreement")
+    if c.get('selection_label_use_disclosed') is not True:
+        out.append('Disclose source-label-assisted candidate selection')
+    if c.get('learning_label_access')!='IMAGES_ONLY_REFERENCE_AFTER_FROZEN_RESULTS':
+        out.append('Learning must use images only and reference labels after frozen results')
     return out
 
 

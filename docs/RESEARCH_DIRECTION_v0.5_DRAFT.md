@@ -1,4 +1,4 @@
-> 2026-11-27更新：本页保留原版研究方向/计划快照。当前已执行全量结构审计，数据资格HOLD；活动协议为v0.5 DRAFT，split入口停用。以 [审计报告](DATA_AUDIT_2026-11-27.md)、[状态](STATUS.md) 和 [新计划](ONE_MONTH_MANUSCRIPT_PLAN.md) 为当前执行依据。
+> 2026-11-29更新：本页保留v0.5历史方向快照。活动协议为v0.6 DRAFT，研究者允许源标签辅助候选筛选并将good定义为无缺陷参考；学习端只读图像。当前规则与完成范围见[本轮报告](SCREENING_MASKING_2026-11-29.md)、[状态](STATUS.md)及[新计划](ONE_MONTH_MANUSCRIPT_PLAN.md)。
 
 # 研究方向调整记录 v0.5（暂定）· 2026-11-25
 

@@ -4,7 +4,8 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageOps
 import argparse
 p=argparse.ArgumentParser(description='Render a preselected PRIVATE audit gallery; never publish industrial images')
-p.add_argument('--root',required=True);p.add_argument('--audit',required=True);p.add_argument('--font',required=True);args=p.parse_args()
+p.add_argument('--root',required=True);p.add_argument('--audit',required=True);p.add_argument('--font',required=True)
+p.add_argument('--good-caption',default='good(用户称合格)');args=p.parse_args()
 root=Path(args.root).resolve();out=Path(args.audit).resolve()
 if out==root or root in out.parents: raise SystemExit("Audit output must remain outside the raw data directory")
 v=out/'visual'
@@ -35,7 +36,7 @@ for batch in range((len(rows)+5)//6):
   sample=f'A{idx+1:02d}';r['sample_id']=sample;r['display_window']=[float(lo),float(hi)];r['zoom_crop_xyxy']=list(crop)
   # Local IDs map to private paths in selection.json, never uploaded.
   d.text((x+10,y),f'{sample} {r["width"]}×{r["height"]} | {r["selection_reason"]}',font=font,fill='black')
-  d.text((x+10,y+28),'目录: '+(r['directory_class'] or 'good(用户称合格)')+' | XML: '+','.join(r['defect_labels']),font=font,fill='black')
+  d.text((x+10,y+28),'目录: '+(r['directory_class'] or args.good_caption)+' | XML: '+','.join(r['defect_labels']),font=font,fill='black')
   d.text((x+10,y+57),'左:有效XML框叠加  右:最大缺陷候选框周边(不叠框)',font=small,fill='black')
   iss=', '.join(r['issues']) or '结构无异常；语义待专家复核'
   for j in range(0,min(len(iss),150),66):d.text((x+10,y+492+j//66*22),iss[j:j+66],font=small,fill='black')

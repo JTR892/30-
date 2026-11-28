@@ -1,4 +1,4 @@
-# 本地审计执行说明 · v0.5 · 2026-11-27
+# 本地审计执行说明 · v0.6 · 2026-11-29
 
 原始图像/XML始终只读，详细产物均保存在Git忽略的reports/audit/。真实路径只写config/paths.local.json；按实际目录填写config/xml_audit.local.json，结构见xml_audit.example.json。
 
@@ -13,7 +13,18 @@ python scripts/check_content_overlap.py --root /actual/data/root --audit reports
 python -m weldstudy.protocol --config config/protocol.json
 ```
 
-最后一项在当前DRAFT下必须返回2。`make split`与旧split CLI已停用；旧binary辅助函数仅保留历史合成测试。没有经过v0.5数据资格与冻结，不可用旧脚本生成正式分区。
+最后一项在当前DRAFT下必须返回2。`make split`与旧split CLI已停用；旧binary辅助函数仅保留历史合成测试。v0.6正式分区和Pilot另行固定，不由候选缓存直接放行。
+
+## 逐图筛选和模型端标签隔离
+
+```sh
+python -m weldstudy.prepare --audit reports/audit/AUDIT_VERSION --root /actual/data/root \
+  --out reports/audit/NEW_SCREEN_VERSION --model-view work/masked-pool/NEW_VERSION
+python scripts/verify_prepared_pool.py --audit reports/audit/AUDIT_VERSION --root /actual/data/root \
+  --screen reports/audit/NEW_SCREEN_VERSION --model-view work/masked-pool/NEW_VERSION
+```
+
+私有筛选表与模型缓存必须分开，原图/XML不覆盖。`MaskedArrayDataset`只读取两列随机ID清单并返回uint16像素，没有目标标签或原始路径。模型缓存尚未划分；其存在不授权把全部内容用于训练和最终评价。参考表在结果固定后核对，见[本轮规则](SCREENING_MASKING_2026-11-29.md)。
 
 outputs：images.csv/jsonl逐图、objects.csv逐对象、xml_records.jsonl逐XML、dimensions.csv全尺寸、review_queue.csv全量待专业语义复核、duplicates报告，以及independent_verification.json复算。输出目录非空时全量审计拒绝覆盖，以保留历史。
 
@@ -31,7 +42,7 @@ python scripts/render_review_tasks.py --package reports/audit/NEW_TASK_VERSION
 
 独立验证重新读全部原图/XML并核对CSV，失败返回2。HTML与JPEG只供定位，原始TIFF链接保留；专业复核在原图上进行，结论另存版本。构建程序拒绝覆盖已有非空输出。完整任务范围、合并规则和本次统计见[交付汇总](REVIEW_TASK_PACKAGE_2026-11-27.md)。
 
-## 类别与规则草案的私有问题关联
+## 历史v0.1类别与规则草案的问题关联
 
 ```sh
 python -m weldstudy.annotation_draft --audit reports/audit/AUDIT_VERSION \

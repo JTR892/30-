@@ -13,7 +13,7 @@
     "method": "CNN 对照通道注意力和空间注意力；特征/显著性分析",
     "metrics": "Accuracy、漏检率 MD、误报率 FA",
     "limitation": "不能据监督二分类或 t-SNE 分离推断无监督多缺陷聚类有效",
-    "our_difference": "目标域不使用缺陷类别训练，比较高维几何与缺陷/来源信息依赖；规模作为受控因素",
+    "our_difference": "v0.6以源目录/XML参考标签限定候选池，学习端只读取图像，结果固定后核对；比较规模、高维几何及缺陷/来源信息依赖，披露标签辅助筛选",
     "verification": "本地全文已读；Crossref 元数据 HTTP 200；出版社/DOI 浏览访问受限",
     "evidence": "用户 main(1).pdf 第 3–10 页；Crossref https://api.crossref.org/works/10.1016/j.eswa.2025.126386",
     "verified_date": "2026-11-22",
