@@ -1,0 +1,91 @@
+{
+  "status": "ILLUSTRATIVE_EXPECTATIONS_NOT_ALLOCATIONS",
+  "source": "docs/screening_summary_20261129.json",
+  "source_sha256": "e17178a67382e405d22bb8c62cf564f74bb691ba36df9cd88d9ebe1ce5a7f416",
+  "assumption": "Each image has marginal inclusion probability 0.6, 0.1, or 0.3; unknown source-component constraints may change the achievable distribution. No class quotas or split manifests have been created.",
+  "rows": [
+    {
+      "reference_class": "无缺陷",
+      "observed_pixel_contents": 19070,
+      "train": 11442.0,
+      "unlabeled_calibration": 1907.0,
+      "final_evaluation": 5721.0
+    },
+    {
+      "reference_class": "气孔",
+      "observed_pixel_contents": 3834,
+      "train": 2300.4,
+      "unlabeled_calibration": 383.4,
+      "final_evaluation": 1150.2
+    },
+    {
+      "reference_class": "未焊透",
+      "observed_pixel_contents": 1193,
+      "train": 715.8,
+      "unlabeled_calibration": 119.3,
+      "final_evaluation": 357.9
+    },
+    {
+      "reference_class": "未熔合",
+      "observed_pixel_contents": 1123,
+      "train": 673.8,
+      "unlabeled_calibration": 112.3,
+      "final_evaluation": 336.9
+    },
+    {
+      "reference_class": "焊瘤",
+      "observed_pixel_contents": 644,
+      "train": 386.4,
+      "unlabeled_calibration": 64.4,
+      "final_evaluation": 193.2
+    },
+    {
+      "reference_class": "咬边",
+      "observed_pixel_contents": 540,
+      "train": 324.0,
+      "unlabeled_calibration": 54.0,
+      "final_evaluation": 162.0
+    },
+    {
+      "reference_class": "成形不良",
+      "observed_pixel_contents": 525,
+      "train": 315.0,
+      "unlabeled_calibration": 52.5,
+      "final_evaluation": 157.5
+    },
+    {
+      "reference_class": "内凹",
+      "observed_pixel_contents": 272,
+      "train": 163.2,
+      "unlabeled_calibration": 27.2,
+      "final_evaluation": 81.6
+    },
+    {
+      "reference_class": "裂纹",
+      "observed_pixel_contents": 104,
+      "train": 62.4,
+      "unlabeled_calibration": 10.4,
+      "final_evaluation": 31.2
+    }
+  ],
+  "expected_totals": {
+    "train": 16383.0,
+    "unlabeled_calibration": 2730.5,
+    "final_evaluation": 8191.5
+  },
+  "v07_integer_total_targets": {
+    "train": 16383,
+    "unlabeled_calibration": 2730,
+    "final_evaluation": 8192
+  },
+  "model_facing_input": "Images only from the mixed candidate population in every partition; references remain separate",
+  "source_group_split_created": false,
+  "outer_group_stratification_recommendation_status": "PROPOSAL_ONLY_NOT_ACTIVE_CONFIG",
+  "active_protocol_unchanged": true,
+  "normal_reference_fraction": 0.6984068851858634,
+  "defect_contents": 8235,
+  "normal_to_rarest_class_ratio": 183.3653846153846,
+  "rare_train_25_percent_expectation": 15.6,
+  "equal_nine_class_downsampling_size": 936,
+  "all_class_downsampling_status": "COUNTERFACTUAL_NOT_RECOMMENDED_NOT_CREATED"
+}

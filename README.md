@@ -70,4 +70,4 @@ cd paper
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-论文台账共20条，本次新增AnomalyNCD并定向核对相关聚类论文，实际阅读深度见[LITERATURE_ACCESS](docs/LITERATURE_ACCESS.md)；既有8条标注术语资料单列[专门台账](docs/ANNOTATION_REFERENCES.md)，区分目录摘要与相关段落核对。原始工业图像/XML、用户PDF、真实路径、逐图清单、审阅图、权重与训练产物不上传公开GitHub。公开内容为通用代码、协议、草案与聚合结论。
+论文台账共24条，实际阅读深度见[LITERATURE_ACCESS](docs/LITERATURE_ACCESS.md)。关于6∶1∶3、九类构成和稀有类取舍，新增[10篇定向文献对照及比例复算](docs/SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md)；来源组分层为修订建议，未替换活动配置。既有8条标注术语资料单列[专门台账](docs/ANNOTATION_REFERENCES.md)。原始工业图像/XML、用户PDF、真实路径、逐图清单、审阅图、权重与训练产物不上传公开GitHub。公开内容为通用代码、协议、草案与聚合结论。

@@ -20,7 +20,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "出版社索引Model training and evaluation段落；直开403",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417425000089",
+        "observed": "缺陷与无缺陷平衡；训练/验证/测试10636/2280/2278，约70/15/15，各区缺陷类型比例一致",
+        "project_use": "纠正缺陷单独训练的说法；二分类平衡不等于九类平衡",
+        "review_context": "split_class_composition_review"
+      }
+    ]
   },
   {
     "id": "L02",
@@ -76,7 +86,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "期刊五页PDF摘要及官方索引Table I相关文字；后续定位超时",
+        "url": "https://ijecer.org/ijecer/article/download/320/30/640",
+        "observed": "四类包括无缺陷，各类65/25/10；没有复现来源独立性",
+        "project_use": "类别与分区是不同因素，保留既有阅读深度",
+        "review_context": "split_class_composition_review"
+      }
+    ]
   },
   {
     "id": "L04",
@@ -99,7 +119,17 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "出版社正文§4.1–4.3、Table 1/2",
+        "url": "https://www.mdpi.com/2075-1702/13/9/836",
+        "observed": "§4.1/Table 1为训练10000正常/0缺陷，验证2500正常+134缺陷，测试14934正常+66缺陷。Table 2的Training Samples列含缺陷，与前述说明不一致",
+        "project_use": "引用明确训练人群及Table 1，不以矛盾表列推定缺陷训练分配",
+        "review_context": "split_class_composition_review"
+      }
+    ]
   },
   {
     "id": "L05",
@@ -313,7 +343,17 @@
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
     "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
-    "reading_depth": "出版社全文可访问；已核对指定方法/实验章节与表格，尚未逐字全文精读。"
+    "reading_depth": "出版社全文可访问；已核对指定方法/实验章节与表格，尚未逐字全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "作者机构摘要；本轮未重新取得实验表",
+        "url": "https://research.polyu.edu.hk/en/publications/an-expert-knowledge-empowered-cnn-approach-for-welding-radiograph/",
+        "observed": "去模糊/亮度调整自监督知识引导后续CNN识别",
+        "project_use": "保留先前指定章节和表格记录，本轮不新增逐类数量",
+        "review_context": "split_class_composition_review"
+      }
+    ]
   },
   {
     "id": "L13",
@@ -452,7 +492,17 @@
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
     "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
-    "reading_depth": "出版社全文可访问；已核对指定方法/实验章节及作者数据说明，尚未逐字全文精读。"
+    "reading_depth": "出版社全文可访问；已核对指定方法/实验章节及作者数据说明，尚未逐字全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "出版社摘要和作者RTWD.md两表，非重新全文精读",
+        "url": "https://github.com/longteng-coder/Wdsf-ssl/blob/main/RTWD/RTWD.md",
+        "observed": "README八类预训练Quantity中裂纹16、未焊透42，合计10442；分割训练/验证约1:1。与既有论文记录11484未建立口径对应",
+        "project_use": "稀有类别不自动删除；Quantity不当独立焊口数，不混用总数",
+        "review_context": "split_class_composition_review"
+      }
+    ]
   },
   {
     "id": "L19",
@@ -476,7 +526,17 @@
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
     "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
-    "reading_depth": "出版社全文可访问；已核对指定数据/实验章节及表格，尚未逐字全文精读。"
+    "reading_depth": "出版社全文可访问；已核对指定数据/实验章节及表格，尚未逐字全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "出版社索引摘要、贡献及方法片段，未重核全部实验表",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1526612526000794",
+        "observed": "以无缺陷图像构建模拟缺陷和对应状态，用于重建与定位",
+        "project_use": "模拟缺陷是其方法机制，不是本项目新增真实观测",
+        "review_context": "split_class_composition_review"
+      }
+    ]
   },
   {
     "id": "L20",
@@ -501,5 +561,97 @@
     "organization_scope": "已记录书目、任务、先验、方法和本研究关系；定向核查而非逐字全文精读",
     "further_access": "本次未安装作者代码、移植MPS、下载数据/权重或独立复现实验",
     "access_scope": "作者README的环境/数据/方法说明；原论文上述相关段落，不外推未核查实验细节"
+  },
+  {
+    "id": "L21",
+    "key": "palma2024weldcnn",
+    "title": "Deep convolutional neural network for weld defect classification in radiographic images",
+    "authors": "Dayana Palma-Ramírez; Bárbara D. Ross-Veitía; Pablo Font-Ariosa; Alejandro Espinel-Hernández; Angel Sanchez-Roca; Hipólito Carvajal-Fals; José R. Nuñez-Alvarez; Hernan Hernández-Herrera",
+    "year": 2024,
+    "venue": "Heliyon 10(9), e30590",
+    "identifier": "10.1016/j.heliyon.2024.e30590",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11079250/",
+    "task": "焊缝射线图像四类监督分类",
+    "data": "RIAWELC包含无缺陷；开发池1600、每类400，分层五折；另400幅平衡测试图像。开发池数不等于每折训练数。",
+    "method": "ResNet50迁移学习、分类层与增强",
+    "metrics": "分类Accuracy等；本次不移用性能数值",
+    "limitation": "监督分类且原始来源/重复独立性未复现",
+    "our_difference": "无缺陷可以进入多类研究；均衡筛选与无标签训练是不同阶段",
+    "verification": "PMC正文§2.1–2.3及Table 1/2定向核对，非全文精读",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11079250/",
+    "verified_date": "2026-11-29",
+    "core_review": false,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
+    "further_access": "本次未下载数据、运行作者代码或复现性能"
+  },
+  {
+    "id": "L22",
+    "key": "hoa2025weldcnn",
+    "title": "Weld-CNN: Advancing non-destructive testing with a hybrid deep learning model for weld defect detection",
+    "authors": "Ngo Thi Hoa; Tang Ha Minh Quan; Quoc Bao Diep",
+    "year": 2025,
+    "venue": "Advances in Mechanical Engineering; first published 31 May 2025",
+    "identifier": "10.1177/16878132251341615",
+    "url": "https://journals.sagepub.com/doi/abs/10.1177/16878132251341615",
+    "task": "焊缝射线图像四类监督分类",
+    "data": "RIAWELC四类含无缺陷；Table 2训练15863/验证6101/测试2443；无缺陷3900/1500/600",
+    "method": "顺序卷积与并行块组合CNN",
+    "metrics": "分类Accuracy等；本次不移用性能数值",
+    "limitation": "与L03/L21共享RIAWELC，不是三个独立数据来源，划分独立性未复现",
+    "our_difference": "分类人群与比例各自定义，不推出6:1:3最优",
+    "verification": "出版社正文摘要与索引Experimental setup/Table 2；再次定位超时，非全文精读",
+    "evidence": "https://journals.sagepub.com/doi/abs/10.1177/16878132251341615",
+    "verified_date": "2026-11-29",
+    "core_review": false,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
+    "further_access": "本次未下载数据、运行作者代码或复现性能"
+  },
+  {
+    "id": "L23",
+    "key": "liang2025welddetr",
+    "title": "WELD-DETR: A Real-Time Welding Defect Detection Framework with Multi-Scale Feature Fusion and Multi-Kernel Perception Optimization",
+    "authors": "Yu Liang; Bojian Yu; Mengyu Ding; Wenchen Hu; Yuchang Jin; Yuefeng Yuan",
+    "year": 2025,
+    "venue": "Sensors 25(22), 7024",
+    "identifier": "10.3390/s25227024",
+    "url": "https://www.mdpi.com/1424-8220/25/22/7024",
+    "task": "X射线焊缝五类缺陷目标检测",
+    "data": "§3.1报告3247幅含缺陷图像、5892标注区域；分层70/15/15，2273/487/487",
+    "method": "RT-DETR、多尺度融合和多核模块；类别加权检测损失",
+    "metrics": "mAP、Precision和速度；本次不移用实测数值",
+    "limitation": "图像、框与增强计数不同；类别监督权重不能进入本项目无标签损失",
+    "our_difference": "类别少和按数量剔除类别不同；保持来源组件完整",
+    "verification": "出版社正文§3.1及类别加权式(11)，非全文精读；PMC直开验证码",
+    "evidence": "https://www.mdpi.com/1424-8220/25/22/7024",
+    "verified_date": "2026-11-29",
+    "core_review": false,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
+    "further_access": "本次未下载数据、运行作者代码或复现性能"
+  },
+  {
+    "id": "L24",
+    "key": "zhang2025pressureweld",
+    "title": "Deep Learning-Based Automated Detection of Welding Defects in Pressure Pipeline Radiograph",
+    "authors": "Wenpin Zhang; Wangwang Liu; Xinghua Yu; Dugang Kang; Zhi Xiong; Xiao Lv; Song Huang; Yan Li",
+    "year": 2025,
+    "venue": "Coatings 15(7), 808",
+    "identifier": "10.3390/coatings15070808",
+    "url": "https://www.mdpi.com/2079-6412/15/7/808",
+    "task": "管道焊缝七类缺陷分组目标检测",
+    "data": "4602张原始片用于焊缝区域模型；缺陷模型裁剪后9:1训练/验证，另建测试并加200张无缺陷；Table 2缺陷数量不当独立图像数",
+    "method": "按位置、大小和数量将七类分三组，分别训练YOLOv8",
+    "metrics": "漏检、误报、分类与mAP；本次不移用性能数值",
+    "limitation": "框监督、多检测器和裁剪协议不同于整图聚类；原文验收要求不移为本项目条件",
+    "our_difference": "保留长尾类别并改变建模安排的实例，不能据本地频数宣布类型无用",
+    "verification": "出版社正文§4.2–4.3、§5.3和Table 2定向核查，非全文精读",
+    "evidence": "https://www.mdpi.com/2079-6412/15/7/808",
+    "verified_date": "2026-11-29",
+    "core_review": false,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
+    "further_access": "本次未下载数据、运行作者代码或复现性能"
   }
 ]
