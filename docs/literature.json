@@ -177,6 +177,14 @@
         "scope": "arXiv abstract only in this pass; CVF page returned 403; prior full-text record retained",
         "observed": "CBAM uses sequential channel and spatial attention maps multiplied with intermediate features",
         "project_inference": "The planned project variant uses the spatial branch to test changes in representation and clustering; no measured weld clustering gain is inferred"
+      },
+      {
+        "date": "2026-11-30",
+        "purpose": "Verify the equation used in the spatial gate implementation",
+        "url": "https://arxiv.org/pdf/1807.06521",
+        "scope": "Section 3, Eq. (3), and the original residual-block placement in Fig. 3",
+        "observed": "Channel mean and max maps are concatenated before a 7-by-7 convolution and a sigmoid spatial mask",
+        "project_inference": "Use the spatial equation with a bias-free convolution at one stage output. Layer3 and layer4 are project candidates for a paired comparison"
       }
     ]
   },
@@ -240,6 +248,14 @@
         "scope": "PMLR landing page plus section 2.1, equation (1), Algorithm 1; not a new full-paper review",
         "observed": "Two augmented views form a positive pair; other image views in the batch act as negatives; the projection head used for the contrastive loss is distinct from the encoder representation",
         "project_inference": "Describe image-derived learning signals and posthoc reference evaluation without claiming that same-class images are supplied as positive pairs"
+      },
+      {
+        "date": "2026-11-30",
+        "purpose": "Verify the loss, projection and representation interfaces",
+        "url": "https://proceedings.mlr.press/v119/chen20j/chen20j.pdf",
+        "scope": "Section 2.1, Eq. (1), and Algorithm 1",
+        "observed": "Each original image produces two views. The loss uses projected features and both anchor directions, with self-matches excluded",
+        "project_inference": "Implement the loss on two aligned projection batches and keep the pooled encoder features for K-means"
       }
     ]
   },

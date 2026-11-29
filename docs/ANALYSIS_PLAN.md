@@ -1,6 +1,6 @@
 # 核心分析计划 v0.7 · DRAFT · 2026-11-29
 
-研究范围为来源参考一致人群的已知K聚类，不开展工业验收。主设计见[EXPERIMENT_DESIGN_v0.7.md](EXPERIMENT_DESIGN_v0.7.md)，机器设置见[experiment.v0.7.draft.json](../config/experiment.v0.7.draft.json)。当前仅完成候选筛选和规划，以下定义在正式实验前仍需与实现、来源分区一起冻结。
+研究范围为来源参考一致人群的已知K聚类。当前已验证合成特征提取、训练侧拟合及固定中心分配。以下分析定义与实际来源分区、训练及评价实现一同在正式实验前冻结。 [v0.7主设计](EXPERIMENT_DESIGN_v0.7.md) · [活动配置](../config/experiment.v0.7.draft.json) · [实施记录](NETWORK_IMPLEMENTATION_2026-11-30.md)
 
 ## 数据、分区与标签
 
@@ -44,4 +44,4 @@ XML区域关联不进入本次主实验；需要区域语义及坐标依据时�
 
 ## 预算与冻结
 
-实际batch和optimizer steps在模型间/规模间匹配，报告唯一内容数、组数、曝光次数、时间和内存。普通梯度累积不能声称等价大负样本池。步数、分辨率、增强、优化器及固定最终步checkpoint由训练侧Pilot后冻结。当前尚未实现完整训练与分析，也没有吞吐或性能结果。
+实际batch和optimizer steps在模型间/规模间匹配，报告唯一内容数、组数、曝光次数、时间和内存。NT-Xent的负样本数取决于损失实际计算所用批次。步数、分辨率、增强、优化器及固定最终步checkpoint由训练侧Pilot后冻结。指标和几何待T06核验，真实成本和性能待实测。

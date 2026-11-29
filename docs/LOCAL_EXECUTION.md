@@ -10,7 +10,7 @@ python -m pip check
 python -m unittest discover -s tests -v
 ```
 
-已安装版本记录于[macOS arm64依赖快照](../requirements-training-macos-arm64.lock.txt)，目前验证范围为依赖、42项既有测试和基础MPS合成检查。复建时先用可用的Python 3.12建立虚拟环境，再安装该快照，最后执行`python -m pip install --no-deps -e .`；其它平台不视为已验证。真实双视图与空间分支的实现/测量另按[实施方案](IMPLEMENTATION_ROADMAP_2026-11-29.md)推进。
+已安装版本记录于macOS arm64依赖快照。复建时先用Python 3.12建立虚拟环境，安装该快照，再执行`python -m pip install --no-deps -e .`。该环境已测试配对模型、双视图更新和固定中心分配。 [依赖快照](../requirements-training-macos-arm64.lock.txt) · [合成复现命令](NETWORK_IMPLEMENTATION_2026-11-30.md#复现)
 
 ```sh
 python -m pip install -e .
@@ -63,4 +63,4 @@ python -m weldstudy.annotation_draft --audit reports/audit/AUDIT_VERSION \
 
 47张不同图像的本地AI抽查已经完成；专业缺陷分类仍待标注人员依据规范复核。图库生成脚本只读取已固定的visual/selection.json，需提供本地CJK字体；图库不上传GitHub。
 
-真实模型训练、正式划分与几何分析尚未完成。MPS合成smoke不能替代真实SimCLR双视图/Attention的吞吐与内存测量。详见[计划](ONE_MONTH_MANUSCRIPT_PLAN.md)。
+当前可运行`make test-network PYTHON=.venv/bin/python`及`weldstudy.synthetic_run`的CPU与MPS入口。真实双视图吞吐、峰值内存和预处理选择留待冻结范围内的预实验。 [计划](ONE_MONTH_MANUSCRIPT_PLAN.md)

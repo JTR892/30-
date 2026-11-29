@@ -1,6 +1,6 @@
 # Observed development environment, 2026-11-29: CPython 3.12.14 / macOS arm64.
 # Dependency check, 42 existing tests and basic synthetic MPS smoke passed.
-# Full SimCLR/spatial-attention training and real-image Pilot remain unvalidated.
+# On 2026-11-30 this environment also passed paired-network runs on synthetic arrays.
 # Install this snapshot, then install this project with: pip install --no-deps -e .
 cloudpickle==3.1.3
 filelock==4.3.2

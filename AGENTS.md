@@ -28,8 +28,8 @@ Study how spatial attention affects multiclass clustering of supplied weld-regio
 - `python -m weldstudy.protocol --config config/protocol.json` (current DRAFT must exit 2).
 - `python -m weldstudy.prepare --audit reports/audit/VERSION --root /actual/root --out reports/audit/NEW_SCREEN_VERSION --model-view work/masked-pool/NEW_VERSION`
 - `make split` and the legacy split CLI remain disabled. Binary helpers are retained only for historical synthetic tests, not authorized formal partitioning.
-- `config/protocol.legacy_v0.4.json`, `config/protocol.legacy_v0.5.json` and `config/protocol.legacy_v0.6.json` are archival. Active config is v0.7 DRAFT; reference classes, ratios and known-K rule are specified as design choices, while actual source-qualified splits, implementation and budgets remain pending. `docs/EXPERIMENT_DESIGN_v0.7.md` and `config/experiment.v0.7.draft.json` define the current plan. Original audit/annotation/selection artifacts remain versioned.
-- Training, geometry and semantic-analysis pipelines are not implemented or validated. Synthetic tests are not real performance evidence.
+- `config/protocol.legacy_v0.4.json`, `config/protocol.legacy_v0.5.json` and `config/protocol.legacy_v0.6.json` are archival. Active config is v0.7 DRAFT. Reference classes, ratios and known-K rule are specified as design choices. Source-qualified splits, real Pilot validation and budgets remain pending. `docs/EXPERIMENT_DESIGN_v0.7.md` and `config/experiment.v0.7.draft.json` define the current plan. Original audit/annotation/selection artifacts remain versioned.
+- The paired encoder, contrastive updates and fixed-center assignment have run on synthetic uint16 arrays on CPU and MPS. See `docs/NETWORK_IMPLEMENTATION_2026-11-30.md` and `make test-network`. Geometry and reference evaluation remain pending. Synthetic tests provide software evidence.
 - Manuscript: `paper/main.tex`; build `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` in `paper/`. Generic skeleton, not official journal template.
 
 ## Verification and change control

@@ -1,4 +1,4 @@
-.PHONY: install test paper audit audit-xml split environment mps-deps mps-smoke
+.PHONY: install test test-network paper audit audit-xml split environment mps-deps mps-smoke
 
 PYTHON ?= python
 LABEL_MAP ?= config/label_map.local.json
@@ -14,6 +14,9 @@ install:
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
+
+test-network:
+	$(PYTHON) -m unittest discover -s tests/network -v
 
 paper:
 	cd paper && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
