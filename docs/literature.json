@@ -152,7 +152,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "purpose": "Supervisor briefing and README mechanism explanation",
+        "url": "https://arxiv.org/abs/1807.06521",
+        "scope": "arXiv abstract only in this pass; CVF page returned 403; prior full-text record retained",
+        "observed": "CBAM uses sequential channel and spatial attention maps multiplied with intermediate features",
+        "project_inference": "The planned project variant uses the spatial branch to test changes in representation and clustering; no measured weld clustering gain is inferred"
+      }
+    ]
   },
   {
     "id": "L06",
@@ -206,6 +216,14 @@
         "scope": "§2.1、公式(1)、Algorithm 1及§2.3无标签预训练说明；未重新逐字精读全文或核查所有实验",
         "observed": "SimCLR预训练以同一图像的增强视图构成正对，损失与算法不使用人工类别标签；线性评价另行使用标签",
         "project_inference": "当本项目仅输入整图像素时，XML类别或坐标问题不直接等于对比损失中的标签噪声；排除待核样本属于研究人群和事后评价口径的设计决定"
+      },
+      {
+        "date": "2026-11-29",
+        "purpose": "Supervisor briefing and README mechanism explanation",
+        "url": "https://proceedings.mlr.press/v119/chen20j/chen20j.pdf",
+        "scope": "PMLR landing page plus section 2.1, equation (1), Algorithm 1; not a new full-paper review",
+        "observed": "Two augmented views form a positive pair; other image views in the batch act as negatives; the projection head used for the contrastive loss is distinct from the encoder representation",
+        "project_inference": "Describe image-derived learning signals and posthoc reference evaluation without claiming that same-class images are supplied as positive pairs"
       }
     ]
   },
