@@ -29,6 +29,14 @@
         "observed": "缺陷与无缺陷平衡；训练/验证/测试10636/2280/2278，约70/15/15，各区缺陷类型比例一致",
         "project_use": "纠正缺陷单独训练的说法；二分类平衡不等于九类平衡",
         "review_context": "split_class_composition_review"
+      },
+      {
+        "date": "2026-11-29",
+        "purpose": "Supervisor briefing background and proposed empirical contribution",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417425000089",
+        "scope": "Publisher search extraction of abstract and training section; direct page returned 403; not a new full-text reading",
+        "observed": "Channel and spatial attention are compared in a binary classification network; analyses include features, salient pixels and defective/non-defective feature clusters",
+        "project_inference": "Motivates testing spatial weighting in target-domain label-masked multiclass clustering at controlled training sizes; neither a new attention module nor field-wide priority is claimed"
       }
     ]
   },
@@ -62,6 +70,14 @@
         "observed": "原始聚类实验为传导式；半监督权重额外读取正常标签，且组合缺陷在其主评价中排除",
         "project_use": "空间加权并非本项目新机制；固定评价不参与拟合，引用方法时注明协议差异",
         "access": "CVF PDF直开403；arXiv相关正文可读"
+      },
+      {
+        "date": "2026-11-29",
+        "purpose": "Supervisor briefing background and proposed empirical contribution",
+        "url": "https://arxiv.org/abs/2112.11573",
+        "scope": "arXiv abstract only in this pass; prior section-level records retained",
+        "observed": "Anomaly clustering groups anomaly types using pretrained patch embeddings and weighted averaging; weights have unsupervised and normal-label-assisted variants",
+        "project_inference": "Weighted local-feature clustering is existing work; this project focuses its proposed contribution on paired size effects, common cluster-fit sets and mixed-population versus defect-subset evaluation"
       }
     ]
   },
