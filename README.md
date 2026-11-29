@@ -63,6 +63,8 @@ python -m weldstudy.protocol --config config/protocol.json
 
 [研究任务书](docs/RESEARCH_BRIEF.md) · [分析计划](docs/ANALYSIS_PLAN.md) · [当前状态](docs/STATUS.md) · [资源](docs/RESOURCES.md) · [代码审查](docs/CODE_REVIEW_2026-11-27.md) · [修订后进度计划](docs/ONE_MONTH_MANUSCRIPT_PLAN.md) · [变更记录](docs/PROTOCOL_CHANGELOG.md)
 
+**12月19日交付**：新增[验收产物、标准与替代路线](docs/ACCEPTANCE_2026-12-19.md)，按完整实验阶段稿A、预实验/部分实验阶段稿B、数据与方法工程包C验收。12/09依据有效Pilot与资源决定完整实验排期，12/18复核。零效应和负效应可构成合格完整结果；没有实际运行时交付对应阶段材料。活动交付日由12/20改为12/19，历史记录保留，实验协议仍为DRAFT。
+
 论文为未填模型结果的通用LaTeX骨架，并非官方期刊模板。编译：
 
 ```sh
