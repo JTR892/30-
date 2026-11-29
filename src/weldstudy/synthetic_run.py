@@ -153,7 +153,11 @@ def run(out: Path, device: torch.device) -> dict:
         )
         torch.testing.assert_close(dict(model.named_buffers()), buffers, rtol=0, atol=0)
 
-        arrays = {"train_features": train_features, "evaluation_features": evaluation_features}
+        arrays = {
+            "train_features": train_features,
+            "evaluation_features": evaluation_features,
+            "evaluation_ids": np.asarray([row["sample_id"] for row in evaluation.samples]),
+        }
         for fit_name, fitted in fits.items():
             centers = fitted.cluster_centers_
             if len(np.unique(centers, axis=0)) != fitted.n_clusters:

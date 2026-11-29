@@ -63,10 +63,14 @@ jobs:
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1 torchvision==0.29.1
           python -m pip install -e . scikit-learn==1.9.1
-      - name: Check the network and run generated arrays through it
+      - name: Check the network, reference evaluation and checkpoint recovery on generated arrays
+        env:
+          OMP_NUM_THREADS: "4"
         run: |
           make test-network
           python -m weldstudy.synthetic_run --device cpu --out "$RUNNER_TEMP/weld-synthetic"
+          python scripts/verify_synthetic_evaluation.py --run "$RUNNER_TEMP/weld-synthetic" --out "$RUNNER_TEMP/weld-evaluation"
+          python scripts/verify_synthetic_resume.py --device cpu --out "$RUNNER_TEMP/weld-resume"
 
   latex-build:
     name: XeLaTeX manuscript build
