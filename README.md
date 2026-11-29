@@ -2,7 +2,7 @@
 
 工作题目：不同训练样本规模下空间注意力对焊缝X射线图像多类别无监督聚类的影响。
 
-当前方向为v0.6：按原目录类别核对XML形成候选研究池，good按研究者定义作为无缺陷参考类别；学习时不提供标签，结果固定后核对。比较低、中、高无标签训练规模下的空间注意力影响，框架、正式划分和预算待冻结。参考标签参与候选池构建这一点明确披露。
+当前方向为v0.7：按原目录/XML参考形成研究池，good为研究无缺陷参考；学习只读图像，结果固定后核对。工业验收标准按研究者说明暂搁置。建议60/10/30来源组分区、训练池25/50/100%嵌套及已知K=9；实际分区与预算未冻结。详见[新任务设计](docs/EXPERIMENT_DESIGN_v0.7.md)与[可行性/创新性复核](docs/FEASIBILITY_NOVELTY_2026-11-29.md)。
 
 ## 2026-11-29实际进展
 
@@ -10,11 +10,11 @@
 
 模型侧已生成随机ID的无损16位数组和两列清单，与原图、目录/XML及参考标签分开。独立核验覆盖全部源文件、XML和27,305份数组，像素一致且清单没有标签/原路径。5,371组待核内容均有参考案例索引；实际视觉辅助覆盖18幅参照及25组同像素类别分歧，未冒称全量视觉认证或自动修订标签。尚无正式分区或模型训练结果。
 
-## 2026-11-27实际进展
+## 2026-11-27实际进展（历史记录）
 
 本次收到32,932张TIFF和13,859份XML。图像均完整解码，XML均解析且尺寸与对应图像一致。审计发现目录/XML类别冲突、多缺陷、重复标注冲突以及跨现成分区的完全重复。详细数字、候选定义和裁剪证据边界见[全量审计](docs/DATA_AUDIT_2026-11-27.md)及[机器汇总](docs/data_audit_summary.json)。
 
-数据资格为 **HOLD**。47张不同图像完成AI视觉分诊，专业语义核验仍待完成。用户确认good代表合格，但目前没有原始底片和标注规范；不能把AI抽查当作全部图像的专业判读认证。尺寸不证明逐张裁剪史，像素去重数不等于独立焊口数。
+当时数据资格为 **HOLD**；11月29日已按新的研究参考定义形成上述候选池。47张不同图像完成AI视觉分诊，专业语义核验仍待完成。用户确认good代表合格，但目前没有原始底片和标注规范；不能把AI抽查当作全部图像的专业判读认证。尺寸不证明逐张裁剪史，像素去重数不等于独立焊口数。
 
 本次为预分区审计，包含对现成train/val/test目录标签的访问；这些目录不构成尚未接触的最终测试集。正式测试、来源连通组与协议须后续冻结。没有模型训练或聚类实验结果。
 
@@ -46,9 +46,9 @@ python -m weldstudy.protocol --config config/protocol.json
 
 `/actual/...`为示例。本地配置结构见[示例](config/xml_audit.example.json)。审计读取原始数据，输出在原始目录之外；不修复框、不重标、不移动文件。
 
-`config/protocol.json`现为v0.6 DRAFT，CLI应返回2；[v0.5](config/protocol.legacy_v0.5.json)和[v0.4](config/protocol.legacy_v0.4.json)配置保留历史。旧`audit.py`/`split.py`是二分类历史代码，`make split`和旧split CLI仍停用。筛选与数组缓存不替代来源分组、正式划分和独立Pilot协议。
+`config/protocol.json`现为v0.7 DRAFT，CLI应返回2；[v0.6](config/protocol.legacy_v0.6.json)、[v0.5](config/protocol.legacy_v0.5.json)和[v0.4](config/protocol.legacy_v0.4.json)保留历史。旧二分类`audit.py`/`split.py`和split CLI不用于新分区。筛选缓存及[规划数量](docs/experimental_budget_20261129.json)不替代来源分组、实际清单或独立Pilot协议。
 
-尚未实现或完成：全部专业语义判读、近重复/来源追溯、v0.6正式划分、SimCLR/Attention训练器、真实图像Pilot、最终协议和正式聚类分析。
+可以开始环境与训练器实现、合成双视图/空间分支检查和来源调查；工业验收标准不是启动条件。尚未完成来源合格的正式分区、完整SimCLR/Attention训练器、真实图像Pilot及正式聚类分析；逐图专业语义认证据实另记，不补写为已完成。
 
 ## 研究边界
 
@@ -70,4 +70,4 @@ cd paper
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-论文台账保留既有19条及原阅读深度，见[LITERATURE_ACCESS](docs/LITERATURE_ACCESS.md)；本次新增8条标注术语资料，单列[专门台账](docs/ANNOTATION_REFERENCES.md)，区分目录摘要与相关段落核对。原始工业图像/XML、用户PDF、真实路径、逐图清单、审阅图、权重与训练产物不上传公开GitHub。公开内容为通用代码、协议、草案与聚合结论。
+论文台账共20条，本次新增AnomalyNCD并定向核对相关聚类论文，实际阅读深度见[LITERATURE_ACCESS](docs/LITERATURE_ACCESS.md)；既有8条标注术语资料单列[专门台账](docs/ANNOTATION_REFERENCES.md)，区分目录摘要与相关段落核对。原始工业图像/XML、用户PDF、真实路径、逐图清单、审阅图、权重与训练产物不上传公开GitHub。公开内容为通用代码、协议、草案与聚合结论。

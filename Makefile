@@ -26,7 +26,7 @@ audit-xml:
 	$(PYTHON) -m weldstudy.xml_audit --root "$(DATA_ROOT)" --config "$(AUDIT_CONFIG)" --out "$(AUDIT_OUT)"
 
 split:
-	@echo "Formal splitting is blocked: resolve multiclass taxonomy, duplicate/source components and semantic review first. Legacy v0.4 image-only splitter is not authorized."
+	@echo "Formal splitting needs a source-qualified multiclass partition protocol. Legacy v0.4 image-only splitting is disabled; industrial acceptance is outside this study."
 	@exit 2
 
 environment:

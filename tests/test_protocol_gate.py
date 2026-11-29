@@ -9,7 +9,7 @@ class ProtocolGateTests(unittest.TestCase):
     def fixture(self):
         c = dict.fromkeys(PARAMS, "synthetic-administrative-fixture")
         c.update(dict.fromkeys(GATES, True))
-        c.update(version="0.6", status="FROZEN", cluster_k=5,
+        c.update(version="0.7", status="FROZEN", cluster_k=5,
                  cluster_k_policy="known_k_disclosed", source_film_mapping_required=True,
                  selection_label_use_disclosed=True,
                  learning_label_access='IMAGES_ONLY_REFERENCE_AFTER_FROZEN_RESULTS')
@@ -21,14 +21,15 @@ class ProtocolGateTests(unittest.TestCase):
     def test_actual_draft_remains_closed(self):
         c = json.loads((Path(__file__).resolve().parents[1]/"config/protocol.json").read_text())
         self.assertIn("Protocol has not been frozen", issues(c))
-        self.assertIn("Gate not passed: dataset_audit_passed", issues(c))
+        self.assertIn("Gate not passed: source_groups_verified", issues(c))
 
     def test_old_binary_contract_cannot_authorize_new_research(self):
-        c = self.fixture()
-        c.update(version="0.4", cluster_k=2, source_film_mapping_required=False)
-        result = issues(c)
-        self.assertTrue(any("historical" in r for r in result))
-        self.assertTrue(any("source-connected" in r for r in result))
+        for version in ["0.4", "0.5", "0.6"]:
+            c = self.fixture()
+            c.update(version=version, cluster_k=2, source_film_mapping_required=False)
+            result = issues(c)
+            self.assertTrue(any("historical" in r for r in result))
+            self.assertTrue(any("source-connected" in r for r in result))
 
     def test_small_or_untyped_cluster_count_rejected(self):
         for value in [None, True, 1, 2.5, "5"]:
@@ -52,6 +53,12 @@ class ProtocolGateTests(unittest.TestCase):
         self.assertIn('Disclose source-label-assisted candidate selection',issues(c))
         c=self.fixture();c['learning_label_access']='LABELS_AVAILABLE_DURING_TUNING'
         self.assertTrue(any('images only' in r for r in issues(c)))
+
+    def test_deferring_industrial_acceptance_does_not_waive_source_isolation(self):
+        c=self.fixture()
+        c['industrial_acceptance_in_scope']=False
+        c['source_groups_verified']=False
+        self.assertIn('Gate not passed: source_groups_verified',issues(c))
 
 
 if __name__ == "__main__":

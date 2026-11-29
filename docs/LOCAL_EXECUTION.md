@@ -1,4 +1,4 @@
-# 本地审计执行说明 · v0.6 · 2026-11-29
+# 本地审计执行说明 · v0.7 · 2026-11-29
 
 原始图像/XML始终只读，详细产物均保存在Git忽略的reports/audit/。真实路径只写config/paths.local.json；按实际目录填写config/xml_audit.local.json，结构见xml_audit.example.json。
 
@@ -13,7 +13,7 @@ python scripts/check_content_overlap.py --root /actual/data/root --audit reports
 python -m weldstudy.protocol --config config/protocol.json
 ```
 
-最后一项在当前DRAFT下必须返回2。`make split`与旧split CLI已停用；旧binary辅助函数仅保留历史合成测试。v0.6正式分区和Pilot另行固定，不由候选缓存直接放行。
+最后一项在当前v0.7 DRAFT下必须返回2。旧binary split入口不用于新研究。工业验收暂搁置；环境与训练器/合成验证可立即开始，实际来源分区和真实Pilot另行冻结。新设计与规划数见[EXPERIMENT_DESIGN_v0.7.md](EXPERIMENT_DESIGN_v0.7.md)。
 
 ## 逐图筛选和模型端标签隔离
 

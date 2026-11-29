@@ -1,0 +1,24 @@
+{
+  "version": "reference-0.7-2026-11-29",
+  "status": "DEFINED_SOURCE_REFERENCE_CONTRACT_NOT_INDUSTRIAL_CERTIFICATION",
+  "basis": "Researcher authorizes existing source-directory/XML consistent names and defines good as the no-defect research reference",
+  "labels": [
+    "无缺陷",
+    "气孔",
+    "未焊透",
+    "未熔合",
+    "焊瘤",
+    "咬边",
+    "成形不良",
+    "内凹",
+    "裂纹"
+  ],
+  "known_k_prior": 9,
+  "good_origin": "RESEARCHER_OPERATIONAL_DEFINITION",
+  "defect_origin": "SINGLE_ALLOWED_XML_TYPE_AGREES_WITH_SOURCE_DIRECTORY_AND_ALL_EXACT_PIXEL_DUPLICATE_MEMBERS",
+  "morphology_thresholds_invented": false,
+  "new_alias_merges": [],
+  "independent_semantic_certification": "NOT_ESTABLISHED",
+  "industrial_acceptance_in_scope": false,
+  "eligibility_policy": "config/selection_policy.v0.6.draft.json"
+}

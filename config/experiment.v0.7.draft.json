@@ -1,0 +1,172 @@
+{
+  "version": "0.7",
+  "status": "DRAFT_NOT_A_PILOT_OR_TRAINING_AUTHORIZATION",
+  "scope": "Clustering algorithms and empirical representation study; industrial acceptance excluded",
+  "data": {
+    "pool_pixel_contents": 27305,
+    "candidate_original_files": 27457,
+    "held_original_files": 5475,
+    "reference_taxonomy": [
+      "无缺陷",
+      "气孔",
+      "未焊透",
+      "未熔合",
+      "焊瘤",
+      "咬边",
+      "成形不良",
+      "内凹",
+      "裂纹"
+    ],
+    "good_definition": "Researcher operational no-defect reference",
+    "industrial_origin_basis": "Researcher-supplied provenance statement",
+    "semantics": "Source-directory/XML consistency; not all-image independent professional certification",
+    "normal_share": 0.6984068851858634,
+    "source_groups": "UNVERIFIED"
+  },
+  "partition": {
+    "ratio_percent": {
+      "train": 60,
+      "unlabeled_calibration": 10,
+      "final_evaluation": 30
+    },
+    "planning_rounding": "Exact rational largest remainder; ties prioritize final_evaluation, train, then unlabeled_calibration",
+    "actual_partition_created": false,
+    "source_component_integrity_required": true,
+    "use_reference_labels_to_choose_partition_or_subset": false,
+    "redraw_by_label_coverage": false,
+    "calibration_access": "Images only; never reference labels, XML or final-evaluation images",
+    "all_supplied_labels_previously_audited": true,
+    "partition_seed": 20261129,
+    "outer_partition_shared_by_all_replicates": true,
+    "source_evidence_scope": "Trace components through all original records, including held records; unknown provenance is not a singleton independence claim",
+    "per_partition_reference_support": "Report after outputs are frozen; never redraw using evaluation labels"
+  },
+  "size_factor": {
+    "denominator": "Training partition only",
+    "fractions": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "nested": true,
+    "selection": "Choose shared, label-blind pilot source components P before pixel access; include P in every S25; extend with each seeded opaque-component permutation to nested 25/50/100% prefixes",
+    "target_sizes_may_change_with_groups": true,
+    "paired_replicate_seeds": [
+      17,
+      42,
+      101
+    ],
+    "optional_seeds_before_final_freeze": [
+      211,
+      307
+    ],
+    "replicate_variation": "Joint unlabeled-subset and optimizer/augmentation variation; pairs share data and RNG streams",
+    "planning_nested_rounding": "Round each train target times fraction independently to nearest integer, halves upward; nested targets are not disjoint counts",
+    "size_meaning": "Unique images used for formal representation updates; common unlabeled calibration is additional shared development data, counted separately"
+  },
+  "models": {
+    "frozen_pretrained_reference": "ResNet18 global-average-pooled features with no target-domain encoder updates",
+    "baseline": "ResNet18 + SimCLR",
+    "attention": "Same backbone and SimCLR with CBAM spatial-only gate",
+    "attention_location": "PILOT_PENDING: predeclare layer3 and layer4 engineering candidates; choose without class labels and freeze before formal runs",
+    "feature": "512-D pre-projection global-average-pooled feature, per-vector L2 normalization; no PCA in primary analysis",
+    "external_pretraining": "ImageNet supervised initialization planned for all encoders; exact weights and hash pending",
+    "novel_attention_claim": false,
+    "paired_initialization": "Same backbone/projection-head initial tensors; separate RNG streams for model initialization, data order and augmentations",
+    "feature_extraction_state": "Eval mode; no BatchNorm updates, test-time adaptation or evaluation-fitted global statistics",
+    "frozen_reference_fit_scope": "Use exactly the same Sr and S25 fit sets and K-means settings as trained encoders"
+  },
+  "clustering": {
+    "algorithm": "K-means",
+    "k": 9,
+    "k_policy": "known_k_disclosed",
+    "n_init": 20,
+    "max_iter": 300,
+    "primary_fit_scope": "Same S_r as encoder training; no additional calibration or evaluation images in fitting",
+    "common_fit_control": "For each paired replicate, refit all size-specific encoders on the same S_25 features; no additional encoder runs",
+    "final_evaluation_assignment": "Nearest frozen center; no evaluation-set refitting or adaptive preprocessing",
+    "literature_comparators": "Anomaly Clustering is transductive; DEC/DeepCluster have different training objectives; AnomalyNCD has mask and auxiliary-data variants. Reproductions require an explicit compatible protocol, not a renamed implementation",
+    "primary_random_state": 0,
+    "stability_random_states": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "lowest_size_reuse": "S25 primary fit equals common fit; reuse without treating as independent evidence"
+  },
+  "budget": {
+    "core_neural_runs": 18,
+    "five_replicate_core_neural_runs": 30,
+    "frozen_reference_counts_as_target_encoder_training": false,
+    "primary_rule": "Fixed optimizer steps and actual batch size paired across methods/sizes; record differing exposures",
+    "optimizer_steps": null,
+    "batch_size": null,
+    "input_size": null,
+    "optimizer": null,
+    "learning_rate": null,
+    "temperature": null,
+    "augmentation": null,
+    "checkpoint_rule": "Fixed final step after budget freeze; no reference-label or final-evaluation selection",
+    "total_time_formula": "R * 3 * U * (t_baseline + t_attention) plus feature extraction, clustering and analysis; t and U remain unmeasured/unfrozen",
+    "common_unlabeled_calibration_count_planning": 2730,
+    "coverage_rule": "Each Sr must be actually observed at least once; log realized unique count and exposures, not nominal-only size",
+    "compute_interpretation": "Matched optimizer updates and batch, not matched FLOPs or elapsed time"
+  },
+  "evaluation": {
+    "primary": "ARI on all fixed-evaluation reference classes; paired differences at each size",
+    "key_secondary": "ARI on defect-reference subset using identical predicted cluster assignments, without re-clustering",
+    "additional": [
+      "AMI",
+      "NMI",
+      "posthoc macro-F1 with predeclared cluster-label matching",
+      "per-class support and confusion",
+      "class-balanced descriptive feature geometry",
+      "kNN purity",
+      "clustering stability"
+    ],
+    "labels_open": "Only after all intended unlabeled predictions/features, checkpoints, configurations and analysis code/specification are frozen",
+    "no_label_redraws": true,
+    "small_class_policy": "Report actual support, absent classes and uncertainty; do not merge categories or fill missing results to improve scores",
+    "statistical_unit": "Paired training/subset replicate; images are not additional independent training replicates",
+    "null_results": "Preserve and report all runs and paired effects; three replicates are exploratory, not strong significance evidence",
+    "cluster_label_matching": {
+      "objective": "Maximize matched counts in full evaluation contingency table using one-to-one assignment",
+      "tie_rule": "Lexicographic cluster index then fixed reference class order",
+      "scope": "Evaluation only; same mapping for full and defect-subset descriptions",
+      "macro_average": "Average over reference classes present, report class coverage; absent reference class NA, present class with no true positives has F1=0"
+    },
+    "nmi_ami_average_method": "arithmetic",
+    "geometry": {
+      "within": "Mean pairwise squared Euclidean distance per class with at least 2 images, then equal-weight class average W",
+      "between": "Mean squared distance over unordered pairs of class centroids B, at least 2 classes",
+      "ratio": "B/W only if defined and W>0; otherwise NA",
+      "knn_k": 10,
+      "knn_exclusion": "Self and same-source-component neighbors excluded; reduce k to available count and report coverage; none available NA",
+      "knn_aggregation": "Within-class mean purity, then equal-weight across defined classes"
+    },
+    "degenerate_reference": "ARI reported as not interpretable for fewer than 2 reference classes; preserve counts and predicted assignments",
+    "initialization_stability": "Pairwise ARI across 5 predeclared K-means states on same evaluation images; separate from 3 training/subset repeats"
+  },
+  "next_stage": {
+    "may_start_now": [
+      "Training-environment setup",
+      "Multiclass image-only trainer and reader integration",
+      "Synthetic two-view NT-Xent and attention forward/backward checks",
+      "Source and near-duplicate component investigation",
+      "Preparation of a separate train-side pilot protocol"
+    ],
+    "real_image_pilot": "Only after its allowed-image manifests and separate protocol are frozen",
+    "formal_runs": "Only after source-qualified split, real pilot, budget and final protocol freeze",
+    "industrial_acceptance_required_for_these_stages": false
+  },
+  "pilot_design": {
+    "status": "PENDING_SEPARATE_PROTOCOL_AND_ALLOWLIST",
+    "training_scope": "Whole source-verified components P contained in every S25; count included in each size, not extra training data",
+    "component_count": null,
+    "selection": "No reference labels; freeze P, all source boundaries and allowlists before real image pilot access",
+    "state_reuse": "Discard pilot weights, optimizer and BatchNorm state; reinitialize all formal runs from the same disclosed external pretrained state",
+    "selection_criteria": "Input information preservation, numerical stability and measured resources; no target reference labels, evaluation images or evaluation scores"
+  }
+}

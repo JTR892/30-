@@ -1,0 +1,109 @@
+{
+  "version": "0.7-planning-arithmetic",
+  "status": "PLANNING_COUNTS_NOT_ACTUAL_PARTITIONS_OR_OBSERVED_CLASS_COUNTS",
+  "public_aggregate_source": "docs/screening_summary_20261129.json",
+  "public_aggregate_sha256": "e17178a67382e405d22bb8c62cf564f74bb691ba36df9cd88d9ebe1ce5a7f416",
+  "source_pool_size": 27305,
+  "class_pixel_counts": {
+    "无缺陷": 19070,
+    "未焊透": 1193,
+    "气孔": 3834,
+    "咬边": 540,
+    "焊瘤": 644,
+    "未熔合": 1123,
+    "成形不良": 525,
+    "内凹": 272,
+    "裂纹": 104
+  },
+  "partition_ratios": [
+    0.6,
+    0.1,
+    0.3
+  ],
+  "planning_partition_counts": {
+    "train": 16383,
+    "unlabeled_calibration": 2730,
+    "final_evaluation": 8192
+  },
+  "training_size_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "planning_nested_train_counts": [
+    4096,
+    8192,
+    16383
+  ],
+  "rounding_rule": "Exact rational largest remainder; ties prioritize final_evaluation, train, then unlabeled_calibration",
+  "expected_class_counts_if_uniform_image_sampling": {
+    "无缺陷": {
+      "train_25_percent": 2860.6746017212963,
+      "train_50_percent": 5721.349203442593,
+      "train_100_percent": 11442.0,
+      "final_evaluation": 5721.349203442593
+    },
+    "未焊透": {
+      "train_25_percent": 178.96092290789232,
+      "train_50_percent": 357.92184581578465,
+      "train_100_percent": 715.8,
+      "final_evaluation": 357.92184581578465
+    },
+    "气孔": {
+      "train_25_percent": 575.1351034609046,
+      "train_50_percent": 1150.2702069218092,
+      "train_100_percent": 2300.4,
+      "final_evaluation": 1150.2702069218092
+    },
+    "咬边": {
+      "train_25_percent": 81.00494414942318,
+      "train_50_percent": 162.00988829884636,
+      "train_100_percent": 324.0,
+      "final_evaluation": 162.00988829884636
+    },
+    "焊瘤": {
+      "train_25_percent": 96.60589635597876,
+      "train_50_percent": 193.21179271195751,
+      "train_100_percent": 386.4,
+      "final_evaluation": 193.21179271195751
+    },
+    "未熔合": {
+      "train_25_percent": 168.46028199963376,
+      "train_50_percent": 336.92056399926753,
+      "train_100_percent": 673.8,
+      "final_evaluation": 336.92056399926753
+    },
+    "成形不良": {
+      "train_25_percent": 78.7548068119392,
+      "train_50_percent": 157.5096136238784,
+      "train_100_percent": 315.0,
+      "final_evaluation": 157.5096136238784
+    },
+    "内凹": {
+      "train_25_percent": 40.80249038637612,
+      "train_50_percent": 81.60498077275224,
+      "train_100_percent": 163.2,
+      "final_evaluation": 81.60498077275224
+    },
+    "裂纹": {
+      "train_25_percent": 15.600952206555576,
+      "train_50_percent": 31.20190441311115,
+      "train_100_percent": 62.4,
+      "final_evaluation": 31.20190441311115
+    }
+  },
+  "old_10_percent_rare_class_expectation": 6.242666178355613,
+  "expected_counts_assumption": "Uniform sampling of individual images for arithmetic only; verified-source grouping can substantially change coverage. No class-stratified selection or source independence is inferred.",
+  "core_neural_runs": 18,
+  "possible_five_replicate_runs": 30,
+  "actual_split_created": false,
+  "models_trained": 0,
+  "nested_rounding_rule": "Nearest integer, half upward, independently for each fraction of training target",
+  "common_unlabeled_calibration_count_planning": 2730,
+  "formal_update_plus_shared_calibration_counts_planning": [
+    6826,
+    10922,
+    19113
+  ],
+  "size_scope": "Formal representation-update counts; add common calibration development pool separately; shared pilot P is included in every S25"
+}

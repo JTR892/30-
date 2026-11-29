@@ -43,7 +43,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "§3.1–3.2.2的无监督/正常标签权重及§4 Protocol；未重新全文精读或复核全部实验",
+        "url": "https://arxiv.org/pdf/2112.11573",
+        "observed": "原始聚类实验为传导式；半监督权重额外读取正常标签，且组合缺陷在其主评价中排除",
+        "project_use": "空间加权并非本项目新机制；固定评价不参与拟合，引用方法时注明协议差异",
+        "access": "CVF PDF直开403；arXiv相关正文可读"
+      }
+    ]
   },
   {
     "id": "L03",
@@ -213,7 +223,17 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "§3和§3.1软分配、辅助分布及KL目标；未重新全文精读",
+        "url": "https://proceedings.mlr.press/v48/xieb16.pdf",
+        "observed": "DEC联合优化嵌入和簇中心，辅助分布来自当前软分配",
+        "project_use": "区分聚类驱动学习与SimCLR后聚类；不把后接K-means称新深度聚类算法",
+        "access": "PMLR PDF相关正文可读"
+      }
+    ]
   },
   {
     "id": "L10",
@@ -236,7 +256,17 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "scope": "§3.2聚类伪标签与网络更新；未重新全文精读或核查全部下游安排",
+        "url": "https://arxiv.org/pdf/1807.05520",
+        "observed": "DeepCluster交替K-means分配与预测伪标签的网络更新",
+        "project_use": "伪标签不等于数据集参考标签；适配对照需独立记录训练目标和允许拟合范围",
+        "access": "CVF PDF直开403；arXiv相关正文可读"
+      }
+    ]
   },
   {
     "id": "L11",
@@ -447,5 +477,29 @@
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
     "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
     "reading_depth": "出版社全文可访问；已核对指定数据/实验章节及表格，尚未逐字全文精读。"
+  },
+  {
+    "id": "L20",
+    "key": "huang2025anomalyncd",
+    "title": "AnomalyNCD: Towards Novel Anomaly Class Discovery in Industrial Scenarios",
+    "authors": "Ziming Huang; Xurui Li; Haotian Liu; Feng Xue; Yuzhe Wang; Yu Zhou",
+    "year": 2025,
+    "venue": "CVPR 2025, 4755–4765",
+    "identifier": "arXiv:2410.14379",
+    "url": "https://arxiv.org/abs/2410.14379",
+    "task": "工业异常类别发现与多类别异常分类",
+    "data": "MVTec AD、MTD；默认辅助有标签异常集AeBAD-S",
+    "method": "异常图、MEBin区域提取、掩膜引导ViT表征及区域合并；含/不含辅助有标签异常集两种设置",
+    "metrics": "NMI、ARI、F1；本项目未复现其指标",
+    "limitation": "原任务/输入先验与本项目整图已知K归纳评价不同；默认有源异常类标及掩膜，但附录F确有无该辅助集版本，不能遗漏",
+    "our_difference": "不以注意力或不用辅助异常类标声称首次；比较固定预算下整图无标签规模、配对差和统一拟合集；工业验收不在研究范围",
+    "verification": "CVF官方元数据由搜索提取；CVF HTML/PDF直开403；arXiv正文相关章节及作者官方README可读",
+    "evidence": "摘要、§3.1–3.3、§4.1及附录F/Table 9；https://github.com/HUST-SLOW/AnomalyNCD",
+    "verified_date": "2026-11-29",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "已记录书目、任务、先验、方法和本研究关系；定向核查而非逐字全文精读",
+    "further_access": "本次未安装作者代码、移植MPS、下载数据/权重或独立复现实验",
+    "access_scope": "作者README的环境/数据/方法说明；原论文上述相关段落，不外推未核查实验细节"
   }
 ]

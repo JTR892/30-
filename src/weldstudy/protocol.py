@@ -1,4 +1,4 @@
-"""Administrative v0.6 contract; evidence artifacts are reviewed separately."""
+"""Administrative v0.7 contract; evidence artifacts are reviewed separately."""
 import argparse
 import json
 from pathlib import Path
@@ -17,8 +17,8 @@ GATES = ["dataset_audit_passed", "taxonomy_review_passed", "source_groups_verifi
 
 def issues(c):
     out = []
-    if not str(c.get("version", "")).startswith("0.6"):
-        out.append("Unsupported protocol version: active research requires v0.6; v0.4/v0.5 are historical")
+    if not str(c.get("version", "")).startswith("0.7"):
+        out.append("Unsupported protocol version: active research requires v0.7; v0.4/v0.5/v0.6 are historical")
     if c.get("status") != "FROZEN":
         out.append("Protocol has not been frozen")
     for k in PARAMS:

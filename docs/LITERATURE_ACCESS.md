@@ -4,7 +4,7 @@
 
 > 2026-11-29后续方案讨论：另定向复核L07的§2.1、公式(1)、Algorithm 1及§2.3，确认无标签预训练和有标签线性评价的阶段区别；未重新全文精读或核查全部实验。A02复核深度仍为官方目录/摘要，ISO主站直开403，官方委员会镜像可打开。对应记录、对照表和[排除方案评估](SCREENING_SCOPE_OPINION_2026-11-29.md)同步更新；未访问L06、L13–L17。
 
-19 条均已完成基础整理：现有书目、任务、数据、方法、指标、局限与本研究关系已入台账。若某项原文尚未核验，台账保留“待核”；基础整理完成不代表全文精读、结果已独立复现或所有数据可下载。
+原19条加新增L20，共20条均已完成基础整理：现有书目、任务、数据、方法、指标、局限与本研究关系已入台账。若某项原文尚未核验，台账保留“待核”；基础整理完成不代表全文精读、结果已独立复现或所有数据可下载。
 
 | 编号 | 文献 | 整理状态 | 可核验的阅读/访问深度 |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | L17 | [Information Theoretic Measures for Clusterings Comparison: Variants, Properties, Normalization and Correction for Chance](https://jmlr.org/papers/v11/vinh10a.html) | 已完成基础整理 | JMLR 官方作者、卷页、摘要已打开；尚未精读全文；未核实 DOI/arXiv |
 | L18 | [A weld defect segmentation framework based on visual self-supervised learning](https://doi.org/10.1080/10589759.2025.2595520) | 已完成基础整理 | 2026-11-23 用户协助机构访问后出版社页面显示 Full access；核对 §3.1、§3 分割损失、§4.1–4.2 及作者 RTWD.md；非逐字全文精读。此前自动访问 403。 |
 | L19 | [An unsupervised welding quality detection method based on high-quality condition-guided diffusion reconstruction](https://doi.org/10.1016/j.jmapro.2026.01.059) | 已完成基础整理 | 2026-11-23 当前浏览器经机构权限打开出版社全文；核对 §3.1–3.5 与表 1–3；非逐字全文精读。此前自动网页访问 403。 |
+| L20 | [AnomalyNCD: Towards Novel Anomaly Class Discovery in Industrial Scenarios](https://arxiv.org/abs/2410.14379) | 已完成基础整理 | 定向核查摘要、§3.1–3.3、§4.1、附录F/Table 9及官方README，非逐字全文精读 |
 
 L06、L13–L17 按用户要求不再主动访问。其历史记录中只核对摘要/元数据的部分不更改为全文精读。L12、L18、L19 通过当前浏览器机构/用户协助获得正文，只核对指定段落和表格，权限可能随登录状态与订阅变化。
 
@@ -35,3 +36,12 @@ L18 作者仓库列有下载链接，但本次未验证下载与许可；用户�
 ## 2026-11-27标注术语资料补充
 
 新增A01–A08专门资料登记，见[术语资料对照表](ANNOTATION_REFERENCES.md)与[机器台账](annotation_sources.json)。ISO两条仅核对官方目录/摘要；TWI相关段落或官网搜索提取按实际访问记录，未称标准全文审读或数据集适用性已确认。L01–L19论文记录、编号与阅读深度保持原样，本次未访问L06、L13–L17。
+
+## 2026-11-29 v0.7任务设计定向核查
+
+L02核对§3.1–3.2.2及§4 Protocol，区分无监督/正常标签权重与传导式评价；L09核对§3、§3.1的软分配/KL目标；L10核对§3.2聚类伪标签更新。CVF部分PDF直开403，L02/L10转作者arXiv正文，L09使用PMLR原文。均未重新逐字精读全文。
+
+新增L20 AnomalyNCD（CVPR 2025）：官方会议元数据由搜索提取，CVF HTML/PDF直开403；arXiv正文和作者官方README可读。核对摘要、§3.1–3.3、§4.1及附录F/Table 9，同时登记默认辅助有标签异常集和无该集版本。没有安装、MPS移植、数据/权重下载或结果复现。
+
+
+L06、L13–L17保持原记录且未访问。分类术语/工业验收资料保留历史访问记录，按研究者说明不作为本次算法研究启动条件。文献登记、相关工作表、书目与稿件中的相关背景同步更新。
