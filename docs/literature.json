@@ -151,14 +151,23 @@
     "method": "双视图增强、投影头、对比损失；研究 batch/增强影响",
     "metrics": "线性评价与迁移分类准确率",
     "limitation": "自然图像增强/大 batch 经验不能直接移植低对比焊缝",
-    "our_difference": "区分增强一致性与跨图像缺陷语义；以统一训练和三层评价检验",
+    "our_difference": "区分增强一致性与跨图像缺陷语义；无类别/XML输入的训练与标签辅助候选筛选分开披露，筛选用于限定研究人群与评价参考",
     "verification": "PMLR 与 arXiv 全文已核对；PDF HTTP 200",
     "evidence": "原文 §2、增强与 batch size 消融",
     "verified_date": "2026-11-22",
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "targeted_rechecks": [
+      {
+        "date": "2026-11-29",
+        "url": "https://proceedings.mlr.press/v119/chen20j/chen20j.pdf",
+        "scope": "§2.1、公式(1)、Algorithm 1及§2.3无标签预训练说明；未重新逐字精读全文或核查所有实验",
+        "observed": "SimCLR预训练以同一图像的增强视图构成正对，损失与算法不使用人工类别标签；线性评价另行使用标签",
+        "project_inference": "当本项目仅输入整图像素时，XML类别或坐标问题不直接等于对比损失中的标签噪声；排除待核样本属于研究人群和事后评价口径的设计决定"
+      }
+    ]
   },
   {
     "id": "L08",

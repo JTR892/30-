@@ -2,6 +2,8 @@
 
 本次新增8条技术资料记录，机器台账为[annotation_sources.json](annotation_sources.json)。它们与原L01–L19论文台账分开编号；未访问L06和L13–L17，未提升既有论文阅读深度。下表区分已整理、实际访问及阅读范围。
 
+2026-11-29补记：为评估待核样本排除与工业验收的区别，定向复核A02。ISO主站直开403，[官方委员会目录页](https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/07/96/79616.html?browse=tc)可打开；读取范围为目录及摘要，未取得标准全文。材料与适用标准的项目状态保持未确认。
+
 | 编号与官方/机构原始来源 | 实际访问与阅读范围 | 本草案中的用途 |
 |---|---|---|
 | A01 [ISO 6520-1:2007](https://www.iso.org/standard/40229.html) | 官方目录、状态与摘要；未取得标准全文 | 了解几何不完美分类资料的范围，向提供者核对实际命名依据 |
