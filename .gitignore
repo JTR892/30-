@@ -3,6 +3,7 @@ PROJECT_PROGRESS.md
 __pycache__/
 *.py[cod]
 .venv/
+*.egg-info/
 work/
 data/raw/
 data/manifests/*.csv

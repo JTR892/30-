@@ -2,6 +2,16 @@
 
 原始图像/XML始终只读，详细产物均保存在Git忽略的reports/audit/。真实路径只写config/paths.local.json；按实际目录填写config/xml_audit.local.json，结构见xml_audit.example.json。
 
+2026-11-29实施启动已建立项目内`.venv`，解释器为Python 3.12.14。当前系统默认`python3`为3.9.6，不用于该项目。下面旧示例中的`python`均需先激活该环境，或替换为`.venv/bin/python`：
+
+```sh
+source .venv/bin/activate
+python -m pip check
+python -m unittest discover -s tests -v
+```
+
+已安装版本记录于[macOS arm64依赖快照](../requirements-training-macos-arm64.lock.txt)，目前验证范围为依赖、42项既有测试和基础MPS合成检查。复建时先用可用的Python 3.12建立虚拟环境，再安装该快照，最后执行`python -m pip install --no-deps -e .`；其它平台不视为已验证。真实双视图与空间分支的实现/测量另按[实施方案](IMPLEMENTATION_ROADMAP_2026-11-29.md)推进。
+
 ```sh
 python -m pip install -e .
 python -m unittest discover -s tests -v

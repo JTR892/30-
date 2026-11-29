@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-29",
+  "stage": "E0_ENVIRONMENT_AND_EVIDENCE_INVENTORY_COMPLETE",
+  "scope": "Development readiness and existing-evidence inventory; not a real-image pilot, source qualification or formal split",
+  "environment": {
+    "python": "3.12.14",
+    "machine": "arm64",
+    "chip": "Apple M1 Max",
+    "memory_gib": 64,
+    "mps_available": true,
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "scikit_learn": "1.9.1",
+    "pip_check": "PASS"
+  },
+  "verification": {
+    "existing_tests_passed": 42,
+    "draft_protocol_exit": 2,
+    "synthetic_mps_smoke_status": "OK",
+    "synthetic_mps_scope": "Verify basic MPS forward/backward/optimizer execution; not SimCLR or attention throughput",
+    "synthetic_model": "torchvision ResNet18, random initialization, 2 synthetic classes",
+    "real_images_used_for_smoke": false,
+    "real_simclr_attention_throughput": "NOT_MEASURED"
+  },
+  "data_entry_inventory": {
+    "candidate_manifest_rows": 27305,
+    "private_reference_rows": 27305,
+    "id_sets_match": true,
+    "array_files_missing": 0,
+    "pixels_redecoded_this_turn": false,
+    "source_status_counts": {
+      "UNVERIFIED": 27305
+    },
+    "configured_source_mapping_present": false,
+    "supplied_root_auxiliary_records_found": 0,
+    "inventory_scope": "Configured supplied root and existing local audit/reference reports only",
+    "researcher_statement": "No additional source information currently available, 2026-11-29"
+  },
+  "existing_evidence_recount": {
+    "exact_pixel_duplicate_groups": 255,
+    "duplicate_members": 511,
+    "surplus_files": 256,
+    "prior_partial_overlap_matches": 0,
+    "prior_overlap_search_exhaustive": false,
+    "new_pairwise_search_performed": false
+  },
+  "current_research_state": {
+    "source_qualified_split_created": false,
+    "real_pilot_executed": false,
+    "full_training_pipeline_validated": false,
+    "formal_training_executed": false,
+    "model_results_available": false,
+    "active_protocol": "v0.7 DRAFT"
+  },
+  "next_work_package": [
+    "Content-relation evidence and unresolved provenance scope",
+    "Paired image-only trainer and analysis modules validated on synthetic data"
+  ]
+}
