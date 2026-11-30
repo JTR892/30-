@@ -1,5 +1,7 @@
 # 文献整理与访问状态 · 更新于2026-11-30
 
+11/30定向核对技术资料STD01的检查、序列和实例三张属性表，用于解释TIFF内嵌采集记录。台账现有24篇研究文献和1份技术资料。 [DICOM PS3.3 2024d](https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/PS3.3.html) · [字段与实测对照](SOURCE_SURVEY_2026-11-30.md#文件头补查与下一轮核查范围)
+
 11/30网络实现定向核对L05第3节公式(3)及图3、L07第2.1节公式(1)及算法1。对应空间门控、双向NT-Xent和投影前特征接口，详见公开代码、实现报告和稿件。沿用原有两个引用键，台账共24条。 [CBAM原文](https://arxiv.org/pdf/1807.06521) · [SimCLR原文](https://proceedings.mlr.press/v119/chen20j/chen20j.pdf) · [网络实施报告](NETWORK_IMPLEMENTATION_2026-11-30.md)
 
 ## 讲稿背景与创新定位增补

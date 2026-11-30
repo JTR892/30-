@@ -703,5 +703,28 @@
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
     "further_access": "本次未下载数据、运行作者代码或复现性能"
+  },
+  {
+    "id": "STD01",
+    "key": "dicom2024dpart3",
+    "title": "DICOM PS3.3 2024d: Information Object Definitions",
+    "authors": "DICOM Standards Committee",
+    "year": 2024,
+    "venue": "National Electrical Manufacturers Association",
+    "identifier": "PS3.3 2024d",
+    "url": "https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/PS3.3.html",
+    "task": "核对接收文件所内嵌的检查、序列和实例标识字段",
+    "data": "标准字段表",
+    "method": "分别查阅General Study、General Series和SOP Common模块",
+    "metrics": "不适用",
+    "limitation": "物理焊口及导出文件关系需用本项目的来源记录核实",
+    "our_difference": "在本地复核三个层级标识的覆盖、重复与像素内容对应",
+    "verification": "定向查阅C.7-3、C.7-5a和C.12-1三张属性表",
+    "evidence": "https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/sect_C.12.html",
+    "verified_date": "2026-11-30",
+    "core_review": false,
+    "organization_status": "已完成字段定义核对",
+    "organization_scope": "技术资料，用于来源字段解释",
+    "further_access": "实际接收文件的对应结果见11/30来源调查"
   }
 ]

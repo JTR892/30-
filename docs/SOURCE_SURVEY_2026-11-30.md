@@ -31,3 +31,26 @@
   --audit reports/audit/AUDIT_VERSION --screening reports/audit/SCREEN_VERSION \
   --result reports/local/source-survey-NEW --out reports/local/source-review-NEW
 ```
+
+## 文件头补查与下一轮核查范围
+
+11/30在同一接收快照上清点全部文件，逐份读取TIFF首个图像目录和标注XML。用另一程序直接读取TIFF二进制目录、用DOM解析XML、用SQL重算覆盖和重复数。两条路径对下表的文件数、内容数、UID重复和相似对覆盖得到相同结果。本轮用于分区前的来源调查。
+
+| 核查对象 | 实测 | 可据此做的判断 |
+|---|---|---|
+| 接收目录及标注XML | 32,932个TIFF、13,859个XML、5个Finder索引文件。XML的 `source/database` 在9,131份中缺失，4,728份为 `Unknown` | 现有目录里未发现单独的导出对照表。历史XML路径纳入前轮调查 |
+| TIFF标签700 | 6,868个TIFF的此标签内含以 `data-set` 为根的XML和DICOM字段，涉及6,844种像素内容。其中5,073种为候选、1,771种为待核。其余22,232种候选没有这项记录 | 这是带采集字段的子集。可以核对归属与覆盖，再决定哪一部分可用于研究 |
+| 检查、序列、实例三个UID字段 | 各覆盖6,868个文件，每层各有6,844个不同值、24个重复值。每个重复值只关联一种像素内容 | 按任一层的相同UID，在本批文件中新增关联的不同内容数均为0。物理焊口身份还需要独立依据 |
+| 描述字段与高相似队列 | 6,864个描述字段含一个盘符路径起始标记，4个含两个。2,589对高相似线索中，1,618对两端都有嵌入记录，971对两端都缺，恰一端有记录的为0对。204对跨候选与待核，其中175对两端有记录、29对两端缺记录 | 先核对有双侧记录的对，优先核对175条跨边界线索；另存971对的核验状态。路径片段、目录相同及时间邻近均需核实含义 |
+
+DICOM分别以三个UID标识检查、序列和信息对象实例。项目核对这些字段与物理焊口、源片的映射；同片重复导出和同一焊口的多次拍摄都可能影响分区。原始字段值及逐图对应留在本地。 [DICOM检查字段](https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/sect_C.7.2.html) · [序列字段](https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/sect_C.7.3.html) · [实例字段](https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/sect_C.12.html)
+
+在已有的本地私有输出目录中，指定一个新的汇总文件名即可复算。
+
+```sh
+.venv/bin/python scripts/inventory_receipt_fields.py \
+  --audit reports/audit/AUDIT_VERSION --screening reports/audit/SCREEN_VERSION \
+  --survey reports/local/SURVEY_VERSION --out reports/local/NEW_FIELD_SUMMARY.json
+```
+
+下一轮交付包含路径解释、冲突或反例、待核文件经由相似关系连接到的候选，以及有证据支持的适用范围。 [本周接续工作](progress/2026-11-30_to_2026-12-06.md#来源核查与预实验准备)
