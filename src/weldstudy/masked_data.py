@@ -18,6 +18,8 @@ class MaskedArrayDataset:
             self.samples=list(reader)
         seen=set()
         for row in self.samples:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError('Each model manifest row must have exactly two fields')
             ident=row['sample_id']
             if not re.fullmatch(r's_[0-9a-f]{32}',ident) or ident in seen:
                 raise ValueError('Sample IDs must be unique opaque identifiers')
