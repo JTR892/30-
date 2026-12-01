@@ -7,19 +7,19 @@
 \usepackage{amsmath,booktabs,graphicx,tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[unicode,hidelinks]{hyperref}
-\renewcommand{\abstractname}{摘要占位}
+\renewcommand{\abstractname}{摘要}
 \renewcommand{\refname}{参考文献}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 \setlength{\parindent}{2em}\setlength{\parskip}{0.3em}\sloppy
 \title{不同训练样本规模下空间注意力对焊缝X射线图像\\多类别无监督聚类的影响}
 \author{作者与单位待填写}
-\date{阶段稿 v0.7（未冻结）\quad 2026年11月30日}
+\date{数据与方法阶段稿 v0.7\quad 2026年12月1日}
 \begin{document}\maketitle
 \begin{abstract}
-\textbf{目的：}研究目标域类别标签不参与表征训练和聚类拟合时，空间注意力对无缺陷及不同缺陷类型图像的聚类影响，以及这种影响随训练样本规模的变化。
-\textbf{数据审计：}本次接收32,932张TIFF和13,859份XML，完成全量结构检查及独立复算；27,305种内容通过源参考规则，来源组与正式分区尚未冻结。
-\textbf{方法}采用ResNet18与SimCLR，比较相同更新预算下空间分支在25/50/100\%嵌套训练规模中的聚类影响。学习端读取图像，聚类以已知$K=9$为条件。固定共同拟合集用于比较训练规模差异。
+\textbf{目的}\quad 研究目标域类别标签不参与表征训练和聚类拟合时，空间注意力对无缺陷及不同缺陷类型图像的聚类影响，以及这种影响随训练样本规模的变化。
+\textbf{数据审计}\quad 本次接收32,932张TIFF和13,859份XML，完成全量结构检查及独立复算。27,305种内容通过源参考规则，真实评价范围待按物理来源确认。
+\textbf{方法}\quad 采用ResNet18与SimCLR，比较相同更新预算下空间分支在25/50/100\%嵌套训练规模中的聚类影响。学习端读取图像，聚类以已知$K=9$为条件。固定共同拟合集用于比较训练规模差异。
 \textbf{当前进度}\quad 复核27,305份候选数组与审计像素一致。整幅变换和288对重点重叠检查中新增精确匹配均为0。合成流程已覆盖配对更新、固定拟合、复算及恢复，物理来源组待核。
 \textbf{阶段结论}\quad 已建立从原始接收到匿名输入的可复算数据与方法流程。跨焊口聚类效果的比较依赖可追溯分区和冻结后的正式实验。
 \end{abstract}
@@ -100,19 +100,20 @@ F'=F\odot\sigma\!\left(\operatorname{Conv}_{7\times7}
 
 令$\Delta_s(r)=ARI_{\mathrm{attention},s}(r)-ARI_{\mathrm{baseline},s}(r)$。逐规模报告全部原始结果和配对差，拟定规模对比为$\Delta_s(25\%)-\Delta_s(100\%)$；完整实现、实际分区及统计细节在最终评价前冻结，不根据测试结果更改主要规模、类别或种子。
 
-\section{模型结果占位}
-\begin{table}[ht]\centering
-\caption{真实数据正式实验待执行，横线表示待实测。}
-\begin{tabular}{lccc}\toprule
-训练规模&Baseline ARI&Attention ARI&配对差\\\midrule
-低&---&---&---\\中&---&---&---\\高&---&---&---\\\bottomrule
+\section{工程验证}
+在独立目录中安装公开快照，使用生成的16位图像，在同一台机器的CPU与Apple MPS后端分别运行基线、layer3和layer4配置。每个后端的重跑与该后端的上一轮合成运行比较。评价复算使用保存的特征、固定中心和随后生成的合成参考。
+
+\begin{table}[htbp]\centering
+\caption{合成图像的流程核对。各行的结果在两个后端分别核对。}
+\begin{tabular}{@{}lp{0.64\linewidth}@{}}\toprule
+验证环节 & 每个后端的实际结果 \\\midrule
+配对更新与重跑 & 每个配置更新11次，覆盖40张合成训练图。与上次同后端运行比较，损失、特征、中心和簇分配一致。\\
+固定输出复算 & 核对360个簇分配、150项数值和66项缺失状态。数值最大绝对差约为\(6.28\times10^{-16}\)。\\
+跨进程恢复 & 从第2次更新保存的状态恢复至第5次，模型、优化器和损失与同后端连续运行一致。\\
+数据用途隔离 & 定位4种清单错误，拒绝6种越界读取尝试。\\\bottomrule
 \end{tabular}\end{table}
-待填聚类、几何、稳定性、覆盖及全部不利或无明显差异的结果。数据结构审计数字不填入模型性能表。
 
-\subsection{合成软件验证}
-在CPU与Apple MPS分别运行基线和两种空间候选，重新生成图像并对照训练损失、池化特征、K-means中心及分配。每条运行包含11次更新，覆盖40张合成训练图。利用固定输出独立复算聚类指标和几何，每设备150项数值的最大绝对差约$6.28\times10^{-16}$。在另一个合成用例中，于第2次更新保存状态并退出，在新进程恢复至第5次更新。两设备上所有配置的模型状态、优化器动量和损失均与同设备的连续运行一致。真实预实验负责度量输入可见性及运行资源。
-
-\section{讨论与结论占位}
-基于各规模的配对差与共同拟合集结果，讨论空间加权在研究人群中的适用条件。结合类别支持、几何与计算成本解释结果范围。正式结果待对应实验完成后填写。
+\section{阶段结论}
+现有数据已形成可从候选标识追溯原图像素的清单，匿名16位数组和配对流程可复算。已完成的工程验证覆盖表征更新、固定聚类、指标复算、恢复和按用途读取。对未参与学习的焊口比较空间加权效果，需要可核验的来源分组。真实预实验随后确定输入处理、空间分支位置和运行资源，正式评价按冻结方案报告每个规模的配对差和缺陷子集支持。
 \bibliographystyle{plain}\bibliography{references}
 \end{document}
