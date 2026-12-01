@@ -83,10 +83,15 @@ def launch(plan_path, work, audit, candidate_view, private):
     proof["plan_sha256"] = sha256_file(plan_path)
     proof["input_seal_sha256"] = sha256_file(seal)
     proof["policy_sha256"] = sha256_file(policy)
-    proof["runner_sha256"] = sha256_file(repo / "src/weldstudy/fixed_corpus_pilot.py")
-    write_json(private / "access_verification.json", proof)
+    entrypoint = "fixed_corpus_scale" if "sizes" in plan else "fixed_corpus_pilot"
+    proof["runner_sha256"] = sha256_file(repo / f"src/weldstudy/{entrypoint}.py")
+    first_check = private / "access_verification.json"
+    if first_check.exists():
+        write_json(private / f"access_recheck_{datetime.now(timezone.utc):%Y%m%dT%H%M%S%f}.json", proof)
+    else:
+        write_json(first_check, proof)
     print("Read isolation verified for sealed input, originals, references and the unfiltered cache", flush=True)
-    subprocess.run([*prefix, "-m", "weldstudy.fixed_corpus_pilot", "--plan-path", str(plan_path),
+    subprocess.run([*prefix, "-m", f"weldstudy.{entrypoint}", "--plan-path", str(plan_path),
                     "--view", str(view), "--seal-path", str(seal), "--out", str(out)], check=True)
 
 
