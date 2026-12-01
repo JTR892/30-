@@ -26,6 +26,23 @@ def read_jsonl(path):
         return [json.loads(line) for line in file]
 
 
+def groups_in(graph, nodes):
+    """Yield connected groups in the subgraph induced by the given nodes."""
+    remaining = set(nodes)
+    for first in sorted(remaining):
+        if first not in remaining:
+            continue
+        remaining.remove(first)
+        group = {first}
+        waiting = [first]
+        while waiting:
+            for neighbor in graph.get(waiting.pop(), set()) & remaining:
+                group.add(neighbor)
+                remaining.remove(neighbor)
+                waiting.append(neighbor)
+        yield group
+
+
 def closest_hash_pairs(hashes, shapes):
     """Count every pair in radius and retain each content's nearest candidate."""
     hashes = np.asarray(hashes, dtype=np.uint64)

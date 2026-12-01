@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 from inventory_receipt_fields import UID_TAGS, embedded_fields, json_lines
-from weldstudy.source_survey import SUFFIX
+from weldstudy.source_survey import SUFFIX, groups_in
 
 
 DRIVE_START = re.compile(r"[A-Za-z]:[\\/]")
@@ -132,22 +132,6 @@ def compare_pair(first, second):
             for level in UID_TAGS
         },
     }
-
-
-def groups_in(graph, nodes):
-    remaining = set(nodes)
-    for first in sorted(remaining):
-        if first not in remaining:
-            continue
-        remaining.remove(first)
-        group = {first}
-        waiting = [first]
-        while waiting:
-            for neighbor in graph[waiting.pop()] & remaining:
-                group.add(neighbor)
-                remaining.remove(neighbor)
-                waiting.append(neighbor)
-        yield group
 
 
 def review_pairs(survey, by_rep, candidate):
