@@ -1,0 +1,27 @@
+{
+  "study_id": "FC-P05",
+  "scope": "Exploratory diagnostics on the common 512 already-trained FC-P02/P03 development images. Prior development results and aggregate FC-P04 outcomes are known.",
+  "parents": {"128": "FC-P02", "512": "FC-P03"},
+  "common_count": 512,
+  "sizes": [512, 2048],
+  "updates": [128, 512],
+  "seeds": [17, 42, 101],
+  "models": ["baseline", "spatial"],
+  "fits": ["common", "own"],
+  "primary_fit": "common",
+  "class_pairs": {
+    "measure": "Fraction of image pairs assigned to the same cluster. For distinct classes divide by n_a*n_b; within a class divide by n_a*(n_a-1)/2, undefined for fewer than two images.",
+    "ranking": "Rank distinct defect-class pairs by mean rate over four conditions, three seeds and two arms equally weighted, primary common fit. Display all pairs, flag pairs with either class below five images, and summarize the three highest among pairs with both supports at least five. Ties share the same interpretation.",
+    "min_support_for_summary": 5
+  },
+  "composition": {
+    "normal_counts": [0, 52, 156, 184, 356],
+    "repetitions": 32,
+    "sampling_seed": 2026120305,
+    "selection": "Keep all 156 defect references. Within repeat r=0..31 order the 356 normal IDs by SHA256 of UTF-8 '2026120305:r:id', break ties by ID, and take nested prefixes. Share the same subsets across all assignments. Use ordinary ARI on each actual subset.",
+    "contrast": "D = spatial minus baseline ARI. For each repeat and seed compute the small-minus-large D at each budget and then the long-minus-short difference. Report means, seed variability, and variation across normal-image draws. Fixed zero- and full-normal endpoints must reproduce the original defect-only/all-image scores.",
+    "primary_comparison": "Compare the budget-by-size contrast with 184 vs 356 normals under common fit. 184/(156+184) approximates the previously published aggregate normal fraction on the held-out cohort. Treat as a development sensitivity analysis.",
+    "interpretation": "Repeated subsets share images. Draw ranges describe sensitivity to normal image selection, not confidence intervals over independent welds."
+  },
+  "access": "Read frozen development assignment archives, opaque order and development references only. No holdout or reserve data, model refitting, new predictions or reference relabeling."
+}
