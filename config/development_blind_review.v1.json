@@ -1,0 +1,19 @@
+{
+  "study_id": "FC-P06",
+  "scope": "Model-assisted blind appearance review of development images, exploratory follow-up to FC-P05, with source XML examined after both reading records are locked.",
+  "parent": "FC-P05",
+  "classes": ["未熔合", "咬边", "内凹"],
+  "panel_count": 512,
+  "votes": {"fit": "common", "updates": [128, 512], "sizes": [512, 2048], "seeds": [17, 42, 101], "models": ["baseline", "spatial"]},
+  "sampling_seed": 2026120306,
+  "pairs_per_stratum": 3,
+  "strata": "For each of the three unordered pairs of distinct reference classes, form a majority-same stratum with at least 13/24 co-cluster votes and a majority-apart stratum with at most 11/24. Omit a 12/24 tie. Use a cross-product of development class members, no reviews or image-quality filters.",
+  "selection": "Round-robin through the class-pair order in the plan, majority-same then majority-apart, up to three passes. Within each stratum choose an unused pair minimizing the maximum then sum of the two existing global image reuse counts. Break ties by SHA256(seed:select:lowID:highID), then lexicographic IDs. Report any shortfall; never substitute a visually selected pair.",
+  "blinding": "Independently hash-shuffle selected pairs and side order using seed:order:lowID:highID and seed:side:lowID:highID. Present only neutral page IDs and sides, original field in both grayscale polarities with per-image 1st to 99th percentile linear window, no flips/crops/boxes/source labels. Native proportions are retained. Keep the key and original XML outside reader packets. Existing burned-in marks remain visible.",
+  "reading": "Two isolated AI reading sessions see only blind renderings and the same rubric. They are not human experts. For each side record dominant discernible feature morphology, visibility, strongest display limitation and a point relative to the image field if locatable. For each pair compare feature shape/extent on an ordinal scale (2 similar, 1 partial, 0 different, null unassessable). Record embedded class text if legible; flag compromised reads and retain original records.",
+  "morphology": ["linear", "patch", "spot", "mixed", "indeterminate"],
+  "visibility": ["clear", "weak", "indeterminate"],
+  "limitation": ["none", "low_contrast", "noise", "overlay", "overlap_or_edge", "other"],
+  "unlock": "Bind and freeze each reader's entire submitted JSON and the blind packet checksum before joining any reading to votes, reference class, or box geometry. No post-key edits or adjudication.",
+  "analyses": "Report achieved group sizes, vote ranges, eligible/used pairs, distinct images and reuse. Report reader-specific 2/1/0/unassessable counts by majority status, exact agreement between readers, and localized point hits against any matching defect XML box (omit auxiliary weld boxes). Map fractional points to x*width,y*height and compare to the original box endpoints inclusively, without adjustment. Report both the numerator and denominator, skipped points, and whether visible class text compromises blinding. Single-appearance counts in the XML check describe displayed instances. No causal inference, population-level significance test, automatic relabeling or industrial acceptance."
+}
