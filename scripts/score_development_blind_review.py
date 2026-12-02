@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from decimal import Decimal
 import json
 from math import isfinite
 from pathlib import Path
@@ -69,8 +70,13 @@ def bindings(plan_path, evidence):
 def point_inside(point, image):
     if point is None:
         return None
-    x, y = point[0] * image["width"], point[1] * image["height"]
-    return any(a <= x <= c and b <= y <= d for a, b, c, d in image["boxes"])
+    x = Decimal(str(point[0])) * image["width"]
+    y = Decimal(str(point[1])) * image["height"]
+    for box in image["boxes"]:
+        left, top, right, bottom = (Decimal(str(v)) for v in box)
+        if left <= x <= right and top <= y <= bottom:
+            return True
+    return False
 
 
 def summarize(key, readings):

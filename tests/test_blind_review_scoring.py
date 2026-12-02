@@ -11,6 +11,11 @@ class BlindScoringTests(unittest.TestCase):
         self.assertFalse(point_inside([0.5, 0.5], image))
         self.assertIsNone(point_inside(None, image))
 
+    def test_decimal_point_on_inclusive_xml_edge(self):
+        image = {"width": 100, "height": 100, "boxes": [[29, 17.4, 50, 40]]}
+        self.assertTrue(point_inside([0.29, 0.174], image))
+        self.assertFalse(point_inside([0.2899, 0.174], image))
+
     def test_unassessable_and_repeated_appearances(self):
         image = {"width": 100, "height": 100, "boxes": [[15, 15, 25, 25]]}
         page = {"class_pair": ["a", "b"], "stratum": "same", "votes": 13,
