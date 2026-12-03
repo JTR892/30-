@@ -21,6 +21,8 @@ Study how spatial attention affects multiclass clustering of supplied weld-regio
 - Heatmaps, geometry and perturbation are different evidence levels. They alone do not prove a causal mechanism. Mean gray level is not measured exposure. Dimensions alone do not establish crop lineage.
 
 ## Current evidence and entrypoints
+
+- On 2026-12-04 the researcher authorized formal within-receipt training with physical weld/source-film identity deferred. RC-M01 holds recorded components apart, excludes the former FC-P04 evaluation components and allocates its prior reserve under a new prospective protocol. Keep RC-M01 separate from the source-independent v0.7 matrix. Final references unlock only after all RC-M01 final predictions are frozen. [RC-M01 protocol](docs/RECEIPT_MAIN_PROTOCOL_2026-12-04.md)
 - Local receipt/audit exists; actual path is only in ignored `config/paths.local.json`.
 - Versioned private outputs: `reports/audit/`; all image/XML records, figures and detailed issues remain ignored.
 - Public aggregate: `docs/DATA_AUDIT_2026-11-27.md`; code review: `docs/CODE_REVIEW_2026-11-27.md`.
