@@ -7,7 +7,7 @@ from itertools import combinations_with_replacement, product
 import numpy as np
 
 
-def _rank(rows, rank_key):
+def rank_pair_rates(rows, rank_key):
     """Use exact ratios for ties and retain protocol class order within a tie."""
     def rate(row):
         trials = row["pairs_per_run"] * row["runs"]
@@ -25,6 +25,13 @@ def _rank(rows, rank_key):
         ranked.append({**row, rank_key: rank})
         previous = value
     return ranked
+
+
+def pair_hit_counts(vector, class_rows, pairs, k):
+    """Count unordered same-cluster image pairs for each specified class pair."""
+    hist = np.array([np.bincount(vector[indices].astype(np.intp), minlength=k) for indices in class_rows])
+    shared = hist @ hist.T
+    return [int((shared[a, a] - len(class_rows[a])) // 2 if a == b else shared[a, b]) for a, b in pairs]
 
 
 def development_pair_report(labels, assignments, defect_classes, *, normal_label="无缺陷"):
@@ -67,14 +74,8 @@ def development_pair_report(labels, assignments, defect_classes, *, normal_label
         vector = np.asarray(assignments[updates, size, seed, model, fit])
         if vector.shape != labels.shape or vector.dtype.kind not in "iu" or np.any((vector < 0) | (vector >= 9)):
             raise ValueError("Each reference row needs a frozen integer assignment in [0, 8]")
-        hist = np.array([np.bincount(vector[indices].astype(np.intp), minlength=9) for indices in class_rows])
-        shared_counts = hist @ hist.T
         context = {"updates": updates, "size": size, "seed": seed, "model": model, "fit": fit}
-        for a, b in pairs:
-            # Remove self-pairs on the diagonal and count each unordered pair once.
-            hits = int(shared_counts[a, b])
-            if a == b:
-                hits = (hits - counts[a]) // 2
+        for (a, b), hits in zip(pairs, pair_hit_counts(vector, class_rows, pairs, 9), strict=True):
             trials = pair_info[a, b]["pairs_per_run"]
             runs.append({**context, **pair_info[a, b], "same_cluster_pairs": hits,
                          "rate": hits / trials if trials else None})
@@ -84,8 +85,8 @@ def development_pair_report(labels, assignments, defect_classes, *, normal_label
 
     means = [average(pair, hits, updates=u, size=size, model=model, fit=fit)
              for (u, size, model, fit, pair), hits in cell_hits.items()]
-    cross = _rank([average((a, b), common_hits[a, b]) for a, b in pairs if a != b], "rank")
-    supported = _rank([row for row in cross if row["both_support_at_least_5"]], "supported_rank")
+    cross = rank_pair_rates([average((a, b), common_hits[a, b]) for a, b in pairs if a != b], "rank")
+    supported = rank_pair_rates([row for row in cross if row["both_support_at_least_5"]], "supported_rank")
     within = [average((a, a), common_hits[a, a]) for a in range(len(classes))]
     return {"class_counts": dict(zip(classes, counts)), "per_run": runs, "cell_means": means,
             "common_cross_ranking": cross, "common_cross_ranking_min5": supported, "common_within": within}
