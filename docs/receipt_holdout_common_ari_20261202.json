@@ -1,0 +1,247 @@
+{
+  "study_id": "FC-P04",
+  "sample_count": 2049,
+  "defect_count": 941,
+  "cells": [
+    {
+      "updates": 128,
+      "size": 512,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.06398896858660119,
+      "spatial": 0.06915042656892438,
+      "delta": 0.005161457982323189
+    },
+    {
+      "updates": 512,
+      "size": 512,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.145342115364925,
+      "spatial": 0.07763646529805152,
+      "delta": -0.06770565006687349
+    },
+    {
+      "updates": 128,
+      "size": 2048,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.10004130496223522,
+      "spatial": 0.09785537383189831,
+      "delta": -0.00218593113033691
+    },
+    {
+      "updates": 512,
+      "size": 2048,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.1342129517343388,
+      "spatial": 0.03200626935349577,
+      "delta": -0.10220668238084304
+    },
+    {
+      "updates": 128,
+      "size": 512,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.089689777525071,
+      "spatial": 0.08957127211447037,
+      "delta": -0.0001185054106006278
+    },
+    {
+      "updates": 512,
+      "size": 512,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.01727193465325304,
+      "spatial": 0.14096052692448752,
+      "delta": 0.12368859227123448
+    },
+    {
+      "updates": 128,
+      "size": 2048,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.07918422571034273,
+      "spatial": 0.07633560029481075,
+      "delta": -0.0028486254155319773
+    },
+    {
+      "updates": 512,
+      "size": 2048,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.06945564367288401,
+      "spatial": 0.08341185737593881,
+      "delta": 0.013956213703054804
+    },
+    {
+      "updates": 128,
+      "size": 512,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.14425713136448645,
+      "spatial": 0.08432465791479309,
+      "delta": -0.059932473449693366
+    },
+    {
+      "updates": 512,
+      "size": 512,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.0596899087811974,
+      "spatial": 0.08544450099484073,
+      "delta": 0.025754592213643332
+    },
+    {
+      "updates": 128,
+      "size": 2048,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.09995386108977859,
+      "spatial": 0.08568262420777586,
+      "delta": -0.014271236882002727
+    },
+    {
+      "updates": 512,
+      "size": 2048,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.09200471838283779,
+      "spatial": 0.04486115540246999,
+      "delta": -0.0471435629803678
+    },
+    {
+      "updates": 128,
+      "size": 512,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -7.300059736926938e-05,
+      "spatial": -0.008597035402678916,
+      "delta": -0.008524034805309647
+    },
+    {
+      "updates": 512,
+      "size": 512,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.05793753066251296,
+      "spatial": -0.028806171703718953,
+      "delta": 0.02913135895879401
+    },
+    {
+      "updates": 128,
+      "size": 2048,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.02404708060869994,
+      "spatial": 0.002412099335058974,
+      "delta": -0.021634981273640965
+    },
+    {
+      "updates": 512,
+      "size": 2048,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.019853833648210653,
+      "spatial": -0.01891838907993976,
+      "delta": 0.0009354445682708927
+    },
+    {
+      "updates": 128,
+      "size": 512,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.010411149179164735,
+      "spatial": 0.015581069030107315,
+      "delta": 0.0051699198509425805
+    },
+    {
+      "updates": 512,
+      "size": 512,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.02290441875343951,
+      "spatial": -0.017173773489694972,
+      "delta": 0.00573064526374454
+    },
+    {
+      "updates": 128,
+      "size": 2048,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.023651931959370417,
+      "spatial": 0.02766562406196472,
+      "delta": 0.004013692102594304
+    },
+    {
+      "updates": 512,
+      "size": 2048,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.022782511009350075,
+      "spatial": 0.009884050073858909,
+      "delta": 0.032666561083208985
+    },
+    {
+      "updates": 128,
+      "size": 512,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.05520515628934879,
+      "spatial": 0.01132055253423227,
+      "delta": 0.06652570882358107
+    },
+    {
+      "updates": 512,
+      "size": 512,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.024944450648242723,
+      "spatial": -0.00456532526711235,
+      "delta": -0.02950977591535507
+    },
+    {
+      "updates": 128,
+      "size": 2048,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.014003538582389053,
+      "spatial": -0.023611858118490883,
+      "delta": -0.03761539670087993
+    },
+    {
+      "updates": 512,
+      "size": 2048,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.021073200179949098,
+      "spatial": -0.019594593414600275,
+      "delta": 0.0014786067653488229
+    }
+  ]
+}

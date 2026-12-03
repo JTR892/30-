@@ -1,0 +1,30 @@
+{
+  "study_id": "FC-P10",
+  "design": "Exploratory secondary analysis registered before joining two previously reported aggregate results.",
+  "question": "Across paired training settings, does a larger spatial-minus-baseline defect-region response accompany a larger held-out clustering ARI gain?",
+  "source_results": {
+    "local_response": "FC-P09 at 90d000651ca0f52cba610141ded5c34ca00c6340, architecture_interaction.conditions; 29 selected development images",
+    "clustering": "FC-P04 at 0f7f5e8d2aaab3c162221f812e81705cc2d7fc07, archived full-precision per-setting aggregate cells; use common center fit only. Publish the matching aggregate rows for reproduction."
+  },
+  "settings": {
+    "join_key": ["updates", "size", "seed"],
+    "updates": [128, 512],
+    "size": [512, 2048],
+    "seed": [17, 42, 101],
+    "weight": "Equal weight for each of the 12 distinct matched settings."
+  },
+  "variables": {
+    "x": "FC-P09 spatial minus baseline difference in mean target-minus-neighbor embedding displacement over the same 29 images; full or half matched native-gray dose.",
+    "y": "FC-P04 spatial minus baseline adjusted Rand index after each model's centers were fitted on the common 512 training images. defect_ari retains the original cluster IDs on 941 named-defect contents; ari uses all 2049 evaluated contents, including 1108 good references."
+  },
+  "primary": {"x": "full", "y": "defect_ari", "statistic": "Spearman correlation across 12 settings; assign averaged ranks to ties, then compute Pearson correlation of ranks."},
+  "secondary": [["half", "defect_ari"], ["full", "ari"], ["half", "ari"]],
+  "primary_diagnostics": [
+    "Count positive, zero and negative y among rows with x strictly positive, treating exact zero separately.",
+    "Report the full-dose x and defect_ari y means within each training-size by update-budget cell, each over three seeds.",
+    "Center each variable's global midranks within the four size by update-budget cells; correlate the two sets of residual ranks.",
+    "Omit each seed in turn and recompute the primary Spearman correlation from the eight remaining settings, ranking them anew."
+  ],
+  "numerical_rules": "Use unrounded archived floating-point values; zero-variance correlations are undefined and recorded as null. Publish the joined settings and diagnostics.",
+  "scope": "Shared cohorts, repeated seeds and models, different reference-class coverage in the two measurements. Descriptive comparisons only. No image or individual-reference access, representation training, center fitting, checkpoint or setting selection, hypothesis tests, or use of reserved contents."
+}
