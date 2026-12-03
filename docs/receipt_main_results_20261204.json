@@ -1,0 +1,572 @@
+{
+  "study_id": "RC-M01",
+  "sample_count": 2209,
+  "defect_count": 959,
+  "reference_counts": {
+    "train_1104": {
+      "\u65e0\u7f3a\u9677": 814,
+      "\u6c14\u5b54": 137,
+      "\u88c2\u7eb9": 7,
+      "\u672a\u7194\u5408": 44,
+      "\u672a\u710a\u900f": 36,
+      "\u54ac\u8fb9": 19,
+      "\u5185\u51f9": 7,
+      "\u710a\u7624": 19,
+      "\u6210\u5f62\u4e0d\u826f": 21
+    },
+    "train_2208": {
+      "\u65e0\u7f3a\u9677": 1601,
+      "\u6c14\u5b54": 299,
+      "\u88c2\u7eb9": 10,
+      "\u672a\u7194\u5408": 77,
+      "\u672a\u710a\u900f": 84,
+      "\u54ac\u8fb9": 42,
+      "\u5185\u51f9": 14,
+      "\u710a\u7624": 41,
+      "\u6210\u5f62\u4e0d\u826f": 40
+    },
+    "train_4416": {
+      "\u65e0\u7f3a\u9677": 3213,
+      "\u6c14\u5b54": 612,
+      "\u88c2\u7eb9": 20,
+      "\u672a\u7194\u5408": 141,
+      "\u672a\u710a\u900f": 168,
+      "\u54ac\u8fb9": 82,
+      "\u5185\u51f9": 22,
+      "\u710a\u7624": 86,
+      "\u6210\u5f62\u4e0d\u826f": 72
+    },
+    "calibration": {
+      "\u65e0\u7f3a\u9677": 424,
+      "\u6c14\u5b54": 131,
+      "\u88c2\u7eb9": 3,
+      "\u672a\u7194\u5408": 35,
+      "\u672a\u710a\u900f": 34,
+      "\u54ac\u8fb9": 29,
+      "\u5185\u51f9": 24,
+      "\u710a\u7624": 29,
+      "\u6210\u5f62\u4e0d\u826f": 27
+    },
+    "final": {
+      "\u65e0\u7f3a\u9677": 1250,
+      "\u6c14\u5b54": 371,
+      "\u88c2\u7eb9": 8,
+      "\u672a\u7194\u5408": 160,
+      "\u672a\u710a\u900f": 136,
+      "\u54ac\u8fb9": 79,
+      "\u5185\u51f9": 55,
+      "\u710a\u7624": 74,
+      "\u6210\u5f62\u4e0d\u826f": 76
+    }
+  },
+  "primary": {
+    "size": 4416,
+    "fit": "common",
+    "metric": "defect_ari",
+    "baseline": -0.04190167874709516,
+    "spatial": -0.022876277587061844,
+    "delta": 0.019025401160033317
+  },
+  "cells": [
+    {
+      "size": 1104,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.16195827929971232,
+      "spatial": 0.06287883024476987,
+      "delta": -0.09907944905494245
+    },
+    {
+      "size": 1104,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.10969026764929413,
+      "spatial": 0.1794412787835735,
+      "delta": 0.06975101113427937
+    },
+    {
+      "size": 1104,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.08794011933628523,
+      "spatial": 0.1780556238409398,
+      "delta": 0.09011550450465455
+    },
+    {
+      "size": 2208,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.14440899194443832,
+      "spatial": 0.05266233997299328,
+      "delta": -0.09174665197144505
+    },
+    {
+      "size": 2208,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.13639225906680957,
+      "spatial": 0.16240882036013984,
+      "delta": 0.02601656129333027
+    },
+    {
+      "size": 2208,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.18049927367363544,
+      "spatial": 0.15651152021254847,
+      "delta": -0.023987753461086975
+    },
+    {
+      "size": 4416,
+      "seed": 17,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.21909827711076302,
+      "spatial": 0.13163674033495595,
+      "delta": -0.08746153677580706
+    },
+    {
+      "size": 4416,
+      "seed": 42,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.04532321592250807,
+      "spatial": 0.16197271329290885,
+      "delta": 0.11664949737040078
+    },
+    {
+      "size": 4416,
+      "seed": 101,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.17606469457904844,
+      "spatial": 0.19320102013257429,
+      "delta": 0.017136325553525844
+    },
+    {
+      "size": 1104,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.014801549979150482,
+      "spatial": -0.006342895008914502,
+      "delta": -0.021144444988064982
+    },
+    {
+      "size": 1104,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.049499231042126134,
+      "spatial": -0.0488944873511846,
+      "delta": 0.000604743690941531
+    },
+    {
+      "size": 1104,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.0023801872993021566,
+      "spatial": -0.045702716467528263,
+      "delta": -0.04808290376683042
+    },
+    {
+      "size": 2208,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.049491140405428166,
+      "spatial": -0.013345760830705843,
+      "delta": 0.036145379574722324
+    },
+    {
+      "size": 2208,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.05553040380192907,
+      "spatial": -0.051038293052354716,
+      "delta": 0.0044921107495743545
+    },
+    {
+      "size": 2208,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": 0.017264568184460028,
+      "spatial": -0.053320685122278395,
+      "delta": -0.07058525330673843
+    },
+    {
+      "size": 4416,
+      "seed": 17,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.04581117764944841,
+      "spatial": 0.03447477540779484,
+      "delta": 0.08028595305724326
+    },
+    {
+      "size": 4416,
+      "seed": 42,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.026249139413879026,
+      "spatial": -0.05290356339475258,
+      "delta": -0.026654423980873553
+    },
+    {
+      "size": 4416,
+      "seed": 101,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.053644719177958045,
+      "spatial": -0.0502000447742278,
+      "delta": 0.0034446744037302454
+    },
+    {
+      "size": 1104,
+      "seed": 17,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.16195827929971232,
+      "spatial": 0.06287883024476987,
+      "delta": -0.09907944905494245
+    },
+    {
+      "size": 1104,
+      "seed": 42,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.10969026764929413,
+      "spatial": 0.1794412787835735,
+      "delta": 0.06975101113427937
+    },
+    {
+      "size": 1104,
+      "seed": 101,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.08794011933628523,
+      "spatial": 0.1780556238409398,
+      "delta": 0.09011550450465455
+    },
+    {
+      "size": 2208,
+      "seed": 17,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.15612219605576955,
+      "spatial": 0.10501043122416827,
+      "delta": -0.05111176483160128
+    },
+    {
+      "size": 2208,
+      "seed": 42,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.14480825199770297,
+      "spatial": 0.16026914232672507,
+      "delta": 0.015460890329022092
+    },
+    {
+      "size": 2208,
+      "seed": 101,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.1754939581781598,
+      "spatial": 0.15855007868295615,
+      "delta": -0.01694387949520365
+    },
+    {
+      "size": 4416,
+      "seed": 17,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.2223673627542163,
+      "spatial": 0.07573625405916527,
+      "delta": -0.14663110869505103
+    },
+    {
+      "size": 4416,
+      "seed": 42,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.040077621608524065,
+      "spatial": 0.15671363127946952,
+      "delta": 0.11663600967094545
+    },
+    {
+      "size": 4416,
+      "seed": 101,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.15781725593964724,
+      "spatial": 0.1979250888043545,
+      "delta": 0.04010783286470726
+    },
+    {
+      "size": 1104,
+      "seed": 17,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": 0.014801549979150482,
+      "spatial": -0.006342895008914502,
+      "delta": -0.021144444988064982
+    },
+    {
+      "size": 1104,
+      "seed": 42,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.049499231042126134,
+      "spatial": -0.0488944873511846,
+      "delta": 0.000604743690941531
+    },
+    {
+      "size": 1104,
+      "seed": 101,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": 0.0023801872993021566,
+      "spatial": -0.045702716467528263,
+      "delta": -0.04808290376683042
+    },
+    {
+      "size": 2208,
+      "seed": 17,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.052993450106384975,
+      "spatial": -0.060527322528815444,
+      "delta": -0.0075338724224304696
+    },
+    {
+      "size": 2208,
+      "seed": 42,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.05603601638966738,
+      "spatial": -0.054931721563184384,
+      "delta": 0.0011042948264829988
+    },
+    {
+      "size": 2208,
+      "seed": 101,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": 0.010806394896492034,
+      "spatial": -0.05491114165949729,
+      "delta": -0.06571753655598932
+    },
+    {
+      "size": 4416,
+      "seed": 17,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.042731770226809816,
+      "spatial": -0.03924897797542342,
+      "delta": 0.0034827922513863963
+    },
+    {
+      "size": 4416,
+      "seed": 42,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.029117281898480257,
+      "spatial": -0.053504417450569566,
+      "delta": -0.02438713555208931
+    },
+    {
+      "size": 4416,
+      "seed": 101,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.054711608820447656,
+      "spatial": -0.045019300459654424,
+      "delta": 0.009692308360793232
+    }
+  ],
+  "cell_means": [
+    {
+      "size": 1104,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.11986288876176389,
+      "spatial": 0.14012524428976106,
+      "delta": 0.020262355527997156
+    },
+    {
+      "size": 2208,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.1537668415616278,
+      "spatial": 0.12386089351522721,
+      "delta": -0.029905948046400583
+    },
+    {
+      "size": 4416,
+      "fit": "common",
+      "metric": "ari",
+      "baseline": 0.1468287292041065,
+      "spatial": 0.16227015792014635,
+      "delta": 0.015441428716039854
+    },
+    {
+      "size": 1104,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.010772497921224498,
+      "spatial": -0.03364669960920912,
+      "delta": -0.022874201687984624
+    },
+    {
+      "size": 2208,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.029252325340965737,
+      "spatial": -0.03923491300177965,
+      "delta": -0.009982587660813917
+    },
+    {
+      "size": 4416,
+      "fit": "common",
+      "metric": "defect_ari",
+      "baseline": -0.04190167874709516,
+      "spatial": -0.022876277587061844,
+      "delta": 0.019025401160033317
+    },
+    {
+      "size": 1104,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.11986288876176389,
+      "spatial": 0.14012524428976106,
+      "delta": 0.020262355527997156
+    },
+    {
+      "size": 2208,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.1588081354105441,
+      "spatial": 0.1412765507446165,
+      "delta": -0.01753158466592761
+    },
+    {
+      "size": 4416,
+      "fit": "own",
+      "metric": "ari",
+      "baseline": 0.1400874134341292,
+      "spatial": 0.14345832471432976,
+      "delta": 0.0033709112802005614
+    },
+    {
+      "size": 1104,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.010772497921224498,
+      "spatial": -0.03364669960920912,
+      "delta": -0.022874201687984624
+    },
+    {
+      "size": 2208,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.03274102386652011,
+      "spatial": -0.05679006191716571,
+      "delta": -0.024049038050645594
+    },
+    {
+      "size": 4416,
+      "fit": "own",
+      "metric": "defect_ari",
+      "baseline": -0.04218688698191258,
+      "spatial": -0.04592423196188247,
+      "delta": -0.0037373449799698935
+    }
+  ],
+  "size_interactions": [
+    {
+      "fit": "common",
+      "metric": "ari",
+      "by_seed": [
+        {
+          "seed": 17,
+          "delta_large_minus_small": 0.01161791227913539
+        },
+        {
+          "seed": 42,
+          "delta_large_minus_small": 0.04689848623612142
+        },
+        {
+          "seed": 101,
+          "delta_large_minus_small": -0.07297917895112871
+        }
+      ],
+      "mean": -0.0048209268119573006
+    },
+    {
+      "fit": "common",
+      "metric": "defect_ari",
+      "by_seed": [
+        {
+          "seed": 17,
+          "delta_large_minus_small": 0.10143039804530823
+        },
+        {
+          "seed": 42,
+          "delta_large_minus_small": -0.027259167671815084
+        },
+        {
+          "seed": 101,
+          "delta_large_minus_small": 0.05152757817056067
+        }
+      ],
+      "mean": 0.04189960284801794
+    },
+    {
+      "fit": "own",
+      "metric": "ari",
+      "by_seed": [
+        {
+          "seed": 17,
+          "delta_large_minus_small": -0.04755165964010857
+        },
+        {
+          "seed": 42,
+          "delta_large_minus_small": 0.046884998536666084
+        },
+        {
+          "seed": 101,
+          "delta_large_minus_small": -0.05000767163994729
+        }
+      ],
+      "mean": -0.016891444247796594
+    },
+    {
+      "fit": "own",
+      "metric": "defect_ari",
+      "by_seed": [
+        {
+          "seed": 17,
+          "delta_large_minus_small": 0.02462723723945138
+        },
+        {
+          "seed": 42,
+          "delta_large_minus_small": -0.02499187924303084
+        },
+        {
+          "seed": 101,
+          "delta_large_minus_small": 0.057775212127623654
+        }
+      ],
+      "mean": 0.01913685670801473
+    }
+  ]
+}
