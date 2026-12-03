@@ -48,7 +48,7 @@ def transitions(before, after):
             "apart_to_same": int(np.count_nonzero(~before & after))}
 
 
-def score(vectors, clusters, cases, labels, pair_indices, strata):
+def score(vectors, clusters, cases, labels, pair_indices, strata, *, views=VIEWS, methods=("global", "local")):
     # Axis order is configuration, unique image, view, then representation dimension.
     z = unit_vectors(vectors)
     changed = 0.5 * np.square(z - z[:, :, :1, :]).sum(axis=-1)
@@ -56,7 +56,7 @@ def score(vectors, clusters, cases, labels, pair_indices, strata):
     arms = np.asarray([case[3] for case in cases])
     case_primary = [dict(zip(("updates", "size", "seed", "arm"), case)) for case in cases]
     primary = {}
-    for name, index in (("global", 1), ("local", 3)):
+    for name, index in zip(methods, (1, 3), strict=True):
         target, neighbor = changed[:, :, index], changed[:, :, index + 1]
         primary[name] = {
             "all": drift_summary(target, neighbor),
@@ -77,7 +77,7 @@ def score(vectors, clusters, cases, labels, pair_indices, strata):
     if not np.array_equal(intact_majority, np.where(strata == "same", 1, -1)):
         raise ValueError("Intact cluster votes differ from original majority groups")
     gaps, centers = {}, {}
-    for index, view in enumerate(VIEWS):
+    for index, view in enumerate(views):
         per_stratum, switches, groups = {}, {}, {}
         votes = coassigned[:, :, index]
         majority = np.sign(2 * votes.sum(axis=0) - len(cases))
@@ -99,9 +99,9 @@ def score(vectors, clusters, cases, labels, pair_indices, strata):
     return {"primary": primary, "case_primary": case_primary, "gap": gaps, "fixed_center": centers}
 
 
-def dose_summary(doses, sample_ids):
+def dose_summary(doses, sample_ids, *, views=VIEWS):
     out = {}
-    for view in VIEWS[1:]:
+    for view in views[1:]:
         rows = [doses[ident][view] for ident in sample_ids]
         area = np.asarray([r["area_pixels"] for r in rows])
         modified = np.asarray([r["changed_pixels"] for r in rows])
@@ -114,22 +114,22 @@ def dose_summary(doses, sample_ids):
     return out
 
 
-def archive_rows(path, sample_ids):
+def archive_rows(path, sample_ids, *, views=VIEWS):
     with np.load(path, allow_pickle=False) as archive:
         keys = list(zip(archive["sample_ids"].tolist(), archive["views"].tolist(), strict=True))
         positions = {key: i for i, key in enumerate(keys)}
-        expected = list(product(sample_ids, VIEWS))
+        expected = list(product(sample_ids, views))
         if len(keys) != len(expected) or set(positions) != set(expected):
             raise ValueError("Frozen feature archive lacks the registered image-view grid")
         index = [positions[key] for key in expected]
-        features = archive["features"][index].reshape(len(sample_ids), len(VIEWS), -1)
-        clusters = archive["clusters"][index].reshape(len(sample_ids), len(VIEWS))
+        features = archive["features"][index].reshape(len(sample_ids), len(views), -1)
+        clusters = archive["clusters"][index].reshape(len(sample_ids), len(views))
         if features.shape[-1] != 512 or clusters.dtype.kind not in "iu" or not ((clusters >= 0) & (clusters < 9)).all():
             raise ValueError("Expected 512 features and assignments to the original nine centers")
         return features, clusters
 
 
-def run(plan_path, models, parent_regions, parent_blind, output):
+def frozen_scores(plan_path, models, parent_regions, parent_blind, *, views=VIEWS, methods=("global", "local")):
     plan, freeze = read(plan_path), read(models / "freeze.json")
     if freeze["study_id"] != plan["study_id"] or freeze["plan_sha256"] != sha256_file(plan_path):
         raise ValueError("Output freeze and registered plan differ")
@@ -145,7 +145,7 @@ def run(plan_path, models, parent_regions, parent_blind, output):
             or packet["regions_sha256"] != freeze["regions_sha256"]
             or packet["parent_hashes"]["key"] != sha256_file(key_path)):
         raise ValueError("Reference or region key differs from the frozen FC-P07 packet")
-    if tuple(plan["views"]) != VIEWS:
+    if tuple(plan["views"]) != views:
         raise ValueError("Unsupported occlusion views")
 
     regions, original = read(regions_path), read(key_path)
@@ -168,7 +168,7 @@ def run(plan_path, models, parent_regions, parent_blind, output):
         name = f"features/u{updates}-n{size}-s{seed}-{arm}.npz"
         if name not in freeze["files"]:
             raise ValueError("Case not part of the inference freeze")
-        z, y = archive_rows(models / name, sample_ids)
+        z, y = archive_rows(models / name, sample_ids, views=views)
         vectors.append(z)
         clusters.append(y)
     if "dose.json" not in freeze["files"]:
@@ -178,9 +178,14 @@ def run(plan_path, models, parent_regions, parent_blind, output):
     if doses.keys() != positions.keys() or strata.count("same") != 9 or strata.count("apart") != 9:
         raise ValueError("Incomplete mapping to fixed dose or pair strata")
     stats = score(np.stack(vectors), np.stack(clusters), cases, [labels[s] for s in sample_ids],
-                  [(positions[p["A"]], positions[p["B"]]) for p in pairs], strata)
+                  [(positions[p["A"]], positions[p["B"]]) for p in pairs], strata, views=views, methods=methods)
     report = {"study_id": plan["study_id"], "unique_images": len(sample_ids), "pairs": len(pairs),
-              "configurations": len(cases), "dose": dose_summary(doses, sample_ids), **stats}
+              "configurations": len(cases), "dose": dose_summary(doses, sample_ids, views=views), **stats}
+    return report, doses
+
+
+def run(plan_path, models, parent_regions, parent_blind, output):
+    report, _ = frozen_scores(plan_path, models, parent_regions, parent_blind)
     with output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, ensure_ascii=False, allow_nan=False, indent=2)
         stream.write("\n")
