@@ -1,0 +1,1330 @@
+{
+  "study_id": "FC-P07",
+  "units": "18 FC-P06 development pairs; 29 distinct images. Configurations and repeated pages share images.",
+  "encoder": {
+    "images": 29,
+    "complete_pairs": 18,
+    "views_per_configuration": {
+      "whole": 29,
+      "roi": 29,
+      "context": 29
+    },
+    "archive_comparisons": 696,
+    "max_full_component_error": 6.85e-07,
+    "combined": {
+      "complete_groups": {
+        "all": {
+          "pairs_per_configuration": 18,
+          "configurations": 24,
+          "whole": 0.765352809,
+          "roi": 0.76825284,
+          "context": 0.766640933,
+          "roi_minus_context": 0.001611906,
+          "delta_signs": {
+            "positive": 14,
+            "negative": 10,
+            "zero": 0
+          }
+        },
+        "same": {
+          "pairs_per_configuration": 9,
+          "configurations": 24,
+          "whole": 0.865050381,
+          "roi": 0.744339965,
+          "context": 0.743027082,
+          "roi_minus_context": 0.001312883,
+          "delta_signs": {
+            "positive": 14,
+            "negative": 10,
+            "zero": 0
+          }
+        },
+        "apart": {
+          "pairs_per_configuration": 9,
+          "configurations": 24,
+          "whole": 0.665655237,
+          "roi": 0.792165714,
+          "context": 0.790254785,
+          "roi_minus_context": 0.001910929,
+          "delta_signs": {
+            "positive": 15,
+            "negative": 9,
+            "zero": 0
+          }
+        },
+        "咬边 / 内凹": {
+          "pairs_per_configuration": 6,
+          "configurations": 24,
+          "whole": 0.747394297,
+          "roi": 0.798004552,
+          "context": 0.796807754,
+          "roi_minus_context": 0.001196798,
+          "delta_signs": {
+            "positive": 18,
+            "negative": 6,
+            "zero": 0
+          }
+        },
+        "咬边 / 内凹 | same": {
+          "pairs_per_configuration": 3,
+          "configurations": 24,
+          "whole": 0.826590066,
+          "roi": 0.774244492,
+          "context": 0.772129009,
+          "roi_minus_context": 0.002115483,
+          "delta_signs": {
+            "positive": 21,
+            "negative": 3,
+            "zero": 0
+          }
+        },
+        "咬边 / 内凹 | apart": {
+          "pairs_per_configuration": 3,
+          "configurations": 24,
+          "whole": 0.668198527,
+          "roi": 0.821764612,
+          "context": 0.821486499,
+          "roi_minus_context": 0.000278113,
+          "delta_signs": {
+            "positive": 13,
+            "negative": 11,
+            "zero": 0
+          }
+        },
+        "未熔合 / 内凹": {
+          "pairs_per_configuration": 6,
+          "configurations": 24,
+          "whole": 0.753322332,
+          "roi": 0.704941521,
+          "context": 0.707834206,
+          "roi_minus_context": -0.002892685,
+          "delta_signs": {
+            "positive": 8,
+            "negative": 16,
+            "zero": 0
+          }
+        },
+        "未熔合 / 内凹 | same": {
+          "pairs_per_configuration": 3,
+          "configurations": 24,
+          "whole": 0.886688074,
+          "roi": 0.70193713,
+          "context": 0.705243056,
+          "roi_minus_context": -0.003305926,
+          "delta_signs": {
+            "positive": 11,
+            "negative": 13,
+            "zero": 0
+          }
+        },
+        "未熔合 / 内凹 | apart": {
+          "pairs_per_configuration": 3,
+          "configurations": 24,
+          "whole": 0.619956591,
+          "roi": 0.707945912,
+          "context": 0.710425356,
+          "roi_minus_context": -0.002479445,
+          "delta_signs": {
+            "positive": 8,
+            "negative": 16,
+            "zero": 0
+          }
+        },
+        "未熔合 / 咬边": {
+          "pairs_per_configuration": 6,
+          "configurations": 24,
+          "whole": 0.795341798,
+          "roi": 0.801812446,
+          "context": 0.79528084,
+          "roi_minus_context": 0.006531606,
+          "delta_signs": {
+            "positive": 19,
+            "negative": 5,
+            "zero": 0
+          }
+        },
+        "未熔合 / 咬边 | same": {
+          "pairs_per_configuration": 3,
+          "configurations": 24,
+          "whole": 0.881873004,
+          "roi": 0.756838272,
+          "context": 0.75170918,
+          "roi_minus_context": 0.005129092,
+          "delta_signs": {
+            "positive": 23,
+            "negative": 1,
+            "zero": 0
+          }
+        },
+        "未熔合 / 咬边 | apart": {
+          "pairs_per_configuration": 3,
+          "configurations": 24,
+          "whole": 0.708810592,
+          "roi": 0.84678662,
+          "context": 0.838852499,
+          "roi_minus_context": 0.00793412,
+          "delta_signs": {
+            "positive": 16,
+            "negative": 8,
+            "zero": 0
+          }
+        }
+      },
+      "same_minus_apart": {
+        "whole": 0.199395144,
+        "roi": -0.047825749,
+        "context": -0.047227703
+      }
+    },
+    "by_arm": {
+      "baseline": {
+        "all": {
+          "pairs_per_configuration": 18,
+          "configurations": 12,
+          "whole": 0.766687233,
+          "roi": 0.766462152,
+          "context": 0.763420898,
+          "roi_minus_context": 0.003041254,
+          "delta_signs": {
+            "positive": 9,
+            "negative": 3,
+            "zero": 0
+          }
+        },
+        "same_minus_apart": {
+          "whole": 0.207806302,
+          "roi": -0.044789438,
+          "context": -0.044846854
+        }
+      },
+      "spatial": {
+        "all": {
+          "pairs_per_configuration": 18,
+          "configurations": 12,
+          "whole": 0.764018385,
+          "roi": 0.770043528,
+          "context": 0.769860969,
+          "roi_minus_context": 0.000182559,
+          "delta_signs": {
+            "positive": 5,
+            "negative": 7,
+            "zero": 0
+          }
+        },
+        "same_minus_apart": {
+          "whole": 0.190983987,
+          "roi": -0.05086206,
+          "context": -0.049608552
+        }
+      }
+    },
+    "cases": [
+      {
+        "updates": 128,
+        "size": 512,
+        "seed": 17,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.773043272,
+        "roi": 0.781922938,
+        "context": 0.782506261,
+        "roi_minus_context": -0.000583323,
+        "same_minus_apart": {
+          "whole": 0.241103278,
+          "roi": -0.048142012,
+          "context": -0.056535552
+        }
+      },
+      {
+        "updates": 128,
+        "size": 512,
+        "seed": 17,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.778772076,
+        "roi": 0.816188395,
+        "context": 0.816515163,
+        "roi_minus_context": -0.000326768,
+        "same_minus_apart": {
+          "whole": 0.222534621,
+          "roi": -0.01845415,
+          "context": -0.026462314
+        }
+      },
+      {
+        "updates": 128,
+        "size": 512,
+        "seed": 42,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.780785654,
+        "roi": 0.789045668,
+        "context": 0.780173337,
+        "roi_minus_context": 0.008872331,
+        "same_minus_apart": {
+          "whole": 0.247671594,
+          "roi": -0.045672999,
+          "context": -0.041194832
+        }
+      },
+      {
+        "updates": 128,
+        "size": 512,
+        "seed": 42,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.795538708,
+        "roi": 0.810630013,
+        "context": 0.806918014,
+        "roi_minus_context": 0.003711999,
+        "same_minus_apart": {
+          "whole": 0.199750818,
+          "roi": -0.018719118,
+          "context": -0.011349148
+        }
+      },
+      {
+        "updates": 128,
+        "size": 512,
+        "seed": 101,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.798578298,
+        "roi": 0.810265067,
+        "context": 0.804763403,
+        "roi_minus_context": 0.005501664,
+        "same_minus_apart": {
+          "whole": 0.191121259,
+          "roi": -0.020275789,
+          "context": -0.025296452
+        }
+      },
+      {
+        "updates": 128,
+        "size": 512,
+        "seed": 101,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.799885908,
+        "roi": 0.806123626,
+        "context": 0.808769761,
+        "roi_minus_context": -0.002646135,
+        "same_minus_apart": {
+          "whole": 0.157989986,
+          "roi": -0.06026376,
+          "context": -0.070027073
+        }
+      },
+      {
+        "updates": 128,
+        "size": 2048,
+        "seed": 17,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.803098022,
+        "roi": 0.805557273,
+        "context": 0.797106101,
+        "roi_minus_context": 0.008451173,
+        "same_minus_apart": {
+          "whole": 0.178801601,
+          "roi": -0.046537869,
+          "context": -0.040097744
+        }
+      },
+      {
+        "updates": 128,
+        "size": 2048,
+        "seed": 17,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.810454824,
+        "roi": 0.808919442,
+        "context": 0.811007671,
+        "roi_minus_context": -0.002088229,
+        "same_minus_apart": {
+          "whole": 0.218111059,
+          "roi": -0.027285424,
+          "context": -0.02952304
+        }
+      },
+      {
+        "updates": 128,
+        "size": 2048,
+        "seed": 42,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.798766034,
+        "roi": 0.818571979,
+        "context": 0.821269787,
+        "roi_minus_context": -0.002697808,
+        "same_minus_apart": {
+          "whole": 0.192361513,
+          "roi": -0.015346771,
+          "context": -0.029524046
+        }
+      },
+      {
+        "updates": 128,
+        "size": 2048,
+        "seed": 42,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.802824142,
+        "roi": 0.789637979,
+        "context": 0.789937706,
+        "roi_minus_context": -0.000299728,
+        "same_minus_apart": {
+          "whole": 0.183957178,
+          "roi": -0.051659943,
+          "context": -0.041575565
+        }
+      },
+      {
+        "updates": 128,
+        "size": 2048,
+        "seed": 101,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.797593728,
+        "roi": 0.778508898,
+        "context": 0.780036467,
+        "roi_minus_context": -0.001527569,
+        "same_minus_apart": {
+          "whole": 0.273836997,
+          "roi": -0.004709523,
+          "context": -0.013239708
+        }
+      },
+      {
+        "updates": 128,
+        "size": 2048,
+        "seed": 101,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.811516448,
+        "roi": 0.796561683,
+        "context": 0.795780966,
+        "roi_minus_context": 0.000780716,
+        "same_minus_apart": {
+          "whole": 0.198609201,
+          "roi": -0.048302723,
+          "context": -0.056975851
+        }
+      },
+      {
+        "updates": 512,
+        "size": 512,
+        "seed": 17,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.740189074,
+        "roi": 0.735075533,
+        "context": 0.729983774,
+        "roi_minus_context": 0.005091759,
+        "same_minus_apart": {
+          "whole": 0.218591603,
+          "roi": -0.061801689,
+          "context": -0.062204855
+        }
+      },
+      {
+        "updates": 512,
+        "size": 512,
+        "seed": 17,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.731634551,
+        "roi": 0.758095947,
+        "context": 0.76026905,
+        "roi_minus_context": -0.002173103,
+        "same_minus_apart": {
+          "whole": 0.239628523,
+          "roi": -0.078890127,
+          "context": -0.075209171
+        }
+      },
+      {
+        "updates": 512,
+        "size": 512,
+        "seed": 42,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.742814011,
+        "roi": 0.728724605,
+        "context": 0.725160517,
+        "roi_minus_context": 0.003564088,
+        "same_minus_apart": {
+          "whole": 0.181867094,
+          "roi": -0.078497519,
+          "context": -0.080038002
+        }
+      },
+      {
+        "updates": 512,
+        "size": 512,
+        "seed": 42,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.739946889,
+        "roi": 0.773618116,
+        "context": 0.77131621,
+        "roi_minus_context": 0.002301906,
+        "same_minus_apart": {
+          "whole": 0.138949767,
+          "roi": -0.027719531,
+          "context": -0.020908852
+        }
+      },
+      {
+        "updates": 512,
+        "size": 512,
+        "seed": 101,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.756614684,
+        "roi": 0.764119234,
+        "context": 0.760873372,
+        "roi_minus_context": 0.003245862,
+        "same_minus_apart": {
+          "whole": 0.130334663,
+          "roi": -0.068236821,
+          "context": -0.057049148
+        }
+      },
+      {
+        "updates": 512,
+        "size": 512,
+        "seed": 101,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.749183255,
+        "roi": 0.729158956,
+        "context": 0.731231734,
+        "roi_minus_context": -0.002072778,
+        "same_minus_apart": {
+          "whole": 0.168216504,
+          "roi": -0.12617992,
+          "context": -0.124203593
+        }
+      },
+      {
+        "updates": 512,
+        "size": 2048,
+        "seed": 17,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.686758072,
+        "roi": 0.722883857,
+        "context": 0.721159801,
+        "roi_minus_context": 0.001724056,
+        "same_minus_apart": {
+          "whole": 0.211663015,
+          "roi": -0.03723866,
+          "context": -0.029749878
+        }
+      },
+      {
+        "updates": 512,
+        "size": 2048,
+        "seed": 17,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.719695743,
+        "roi": 0.715518742,
+        "context": 0.715650401,
+        "roi_minus_context": -0.000131659,
+        "same_minus_apart": {
+          "whole": 0.165530271,
+          "roi": -0.064922324,
+          "context": -0.061381701
+        }
+      },
+      {
+        "updates": 512,
+        "size": 2048,
+        "seed": 42,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.775287909,
+        "roi": 0.747732301,
+        "context": 0.746146243,
+        "roi_minus_context": 0.001586058,
+        "same_minus_apart": {
+          "whole": 0.259041627,
+          "roi": -0.104622899,
+          "context": -0.105726192
+        }
+      },
+      {
+        "updates": 512,
+        "size": 2048,
+        "seed": 42,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.714060325,
+        "roi": 0.73256447,
+        "context": 0.731616124,
+        "roi_minus_context": 0.000948346,
+        "same_minus_apart": {
+          "whole": 0.198372475,
+          "roi": -0.019112016,
+          "context": -0.011916983
+        }
+      },
+      {
+        "updates": 512,
+        "size": 2048,
+        "seed": 101,
+        "arm": "baseline",
+        "pairs": 18,
+        "whole": 0.746718044,
+        "roi": 0.715138464,
+        "context": 0.711871706,
+        "roi_minus_context": 0.003266757,
+        "same_minus_apart": {
+          "whole": 0.167281379,
+          "roi": -0.00639071,
+          "context": 0.00249416
+        }
+      },
+      {
+        "updates": 512,
+        "size": 2048,
+        "seed": 101,
+        "arm": "spatial",
+        "pairs": 18,
+        "whole": 0.714707749,
+        "roi": 0.703504964,
+        "context": 0.699318827,
+        "roi_minus_context": 0.004186136,
+        "same_minus_apart": {
+          "whole": 0.200157442,
+          "roi": -0.068835686,
+          "context": -0.065769334
+        }
+      }
+    ]
+  },
+  "visual": {
+    "groups": {
+      "all": {
+        "parent_pairs": 18,
+        "all_three_available": 18,
+        "views": {
+          "whole": {
+            "a": {
+              "available": 18,
+              "assessable": 18,
+              "similar": 6,
+              "partial": 10,
+              "different": 2,
+              "unassessable": 0
+            },
+            "b": {
+              "available": 18,
+              "assessable": 18,
+              "similar": 6,
+              "partial": 10,
+              "different": 2,
+              "unassessable": 0
+            },
+            "agreement": {
+              "both_assessable": 18,
+              "exact_assessable": 18,
+              "exact_including_unassessable": 18
+            }
+          },
+          "roi": {
+            "a": {
+              "available": 18,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 18
+            },
+            "b": {
+              "available": 18,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 18
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 18
+            }
+          },
+          "context": {
+            "a": {
+              "available": 18,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 18
+            },
+            "b": {
+              "available": 18,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 18
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 18
+            }
+          }
+        },
+        "contrasts": {
+          "roi_minus_context": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 18
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 18
+            }
+          },
+          "roi_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 18
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 18
+            }
+          },
+          "context_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 18
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 18
+            }
+          }
+        }
+      },
+      "apart": {
+        "parent_pairs": 9,
+        "all_three_available": 9,
+        "views": {
+          "whole": {
+            "a": {
+              "available": 9,
+              "assessable": 9,
+              "similar": 2,
+              "partial": 5,
+              "different": 2,
+              "unassessable": 0
+            },
+            "b": {
+              "available": 9,
+              "assessable": 9,
+              "similar": 2,
+              "partial": 5,
+              "different": 2,
+              "unassessable": 0
+            },
+            "agreement": {
+              "both_assessable": 9,
+              "exact_assessable": 9,
+              "exact_including_unassessable": 9
+            }
+          },
+          "roi": {
+            "a": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "b": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 9
+            }
+          },
+          "context": {
+            "a": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "b": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 9
+            }
+          }
+        },
+        "contrasts": {
+          "roi_minus_context": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            }
+          },
+          "roi_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            }
+          },
+          "context_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            }
+          }
+        }
+      },
+      "same": {
+        "parent_pairs": 9,
+        "all_three_available": 9,
+        "views": {
+          "whole": {
+            "a": {
+              "available": 9,
+              "assessable": 9,
+              "similar": 4,
+              "partial": 5,
+              "different": 0,
+              "unassessable": 0
+            },
+            "b": {
+              "available": 9,
+              "assessable": 9,
+              "similar": 4,
+              "partial": 5,
+              "different": 0,
+              "unassessable": 0
+            },
+            "agreement": {
+              "both_assessable": 9,
+              "exact_assessable": 9,
+              "exact_including_unassessable": 9
+            }
+          },
+          "roi": {
+            "a": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "b": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 9
+            }
+          },
+          "context": {
+            "a": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "b": {
+              "available": 9,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 9
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 9
+            }
+          }
+        },
+        "contrasts": {
+          "roi_minus_context": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            }
+          },
+          "roi_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            }
+          },
+          "context_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 9
+            }
+          }
+        }
+      },
+      "咬边 / 内凹": {
+        "parent_pairs": 6,
+        "all_three_available": 6,
+        "views": {
+          "whole": {
+            "a": {
+              "available": 6,
+              "assessable": 6,
+              "similar": 0,
+              "partial": 6,
+              "different": 0,
+              "unassessable": 0
+            },
+            "b": {
+              "available": 6,
+              "assessable": 6,
+              "similar": 0,
+              "partial": 6,
+              "different": 0,
+              "unassessable": 0
+            },
+            "agreement": {
+              "both_assessable": 6,
+              "exact_assessable": 6,
+              "exact_including_unassessable": 6
+            }
+          },
+          "roi": {
+            "a": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "b": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 6
+            }
+          },
+          "context": {
+            "a": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "b": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 6
+            }
+          }
+        },
+        "contrasts": {
+          "roi_minus_context": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          },
+          "roi_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          },
+          "context_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          }
+        }
+      },
+      "未熔合 / 内凹": {
+        "parent_pairs": 6,
+        "all_three_available": 6,
+        "views": {
+          "whole": {
+            "a": {
+              "available": 6,
+              "assessable": 6,
+              "similar": 2,
+              "partial": 3,
+              "different": 1,
+              "unassessable": 0
+            },
+            "b": {
+              "available": 6,
+              "assessable": 6,
+              "similar": 2,
+              "partial": 3,
+              "different": 1,
+              "unassessable": 0
+            },
+            "agreement": {
+              "both_assessable": 6,
+              "exact_assessable": 6,
+              "exact_including_unassessable": 6
+            }
+          },
+          "roi": {
+            "a": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "b": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 6
+            }
+          },
+          "context": {
+            "a": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "b": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 6
+            }
+          }
+        },
+        "contrasts": {
+          "roi_minus_context": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          },
+          "roi_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          },
+          "context_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          }
+        }
+      },
+      "未熔合 / 咬边": {
+        "parent_pairs": 6,
+        "all_three_available": 6,
+        "views": {
+          "whole": {
+            "a": {
+              "available": 6,
+              "assessable": 6,
+              "similar": 4,
+              "partial": 1,
+              "different": 1,
+              "unassessable": 0
+            },
+            "b": {
+              "available": 6,
+              "assessable": 6,
+              "similar": 4,
+              "partial": 1,
+              "different": 1,
+              "unassessable": 0
+            },
+            "agreement": {
+              "both_assessable": 6,
+              "exact_assessable": 6,
+              "exact_including_unassessable": 6
+            }
+          },
+          "roi": {
+            "a": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "b": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 6
+            }
+          },
+          "context": {
+            "a": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "b": {
+              "available": 6,
+              "assessable": 0,
+              "similar": 0,
+              "partial": 0,
+              "different": 0,
+              "unassessable": 6
+            },
+            "agreement": {
+              "both_assessable": 0,
+              "exact_assessable": 0,
+              "exact_including_unassessable": 6
+            }
+          }
+        },
+        "contrasts": {
+          "roi_minus_context": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          },
+          "roi_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          },
+          "context_minus_whole": {
+            "a": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            },
+            "b": {
+              "higher": 0,
+              "equal": 0,
+              "lower": 0,
+              "missing_score": 6
+            }
+          }
+        }
+      }
+    },
+    "class_text_flagged_pages": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}
