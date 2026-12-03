@@ -1,0 +1,23 @@
+{
+  "study_id": "FC-P11",
+  "scope": "Exploratory reuse of the already evaluated FC-P04 holdout. The FC-P05 development class-pair results and the earlier FC-P04 aggregate evaluation were known at design time.",
+  "parent": "FC-P04",
+  "development_comparator": "FC-P05",
+  "fit": "common",
+  "sizes": [512, 2048],
+  "updates": [128, 512],
+  "seeds": [17, 42, 101],
+  "models": ["baseline", "spatial"],
+  "k": 9,
+  "holdout_reference_counts": {"气孔": 359, "裂纹": 16, "未熔合": 190, "未焊透": 104, "咬边": 72, "内凹": 74, "焊瘤": 60, "成形不良": 66},
+  "development_reference_counts": {"气孔": 77, "裂纹": 1, "未熔合": 17, "未焊透": 21, "咬边": 9, "内凹": 8, "焊瘤": 12, "成形不良": 11},
+  "named_pairs": [["未熔合", "咬边"], ["未熔合", "内凹"], ["咬边", "内凹"]],
+  "population": "Use the original cluster IDs for the 941 named-defect references among the 2049 previously evaluated contents. Exclude 1108 researcher-defined good references from pair counts. Each model's centers were fitted on the same 512 training images.",
+  "measure": "Count unordered distinct image pairs separately in each model. For classes a != b the denominator is n_a*n_b; for a == b it is n_a*(n_a-1)/2. Numerator counts pairs with identical cluster IDs within this model. Never compare cluster IDs across models.",
+  "aggregation": "For each class pair weight the 24 configurations equally. Publish each configuration's integer numerator and the denominator per configuration, both arm means, and their spatial-minus-baseline difference. Compare the three named rates to their corresponding within-class rates.",
+  "primary": "Of the three published leading FC-P05 cross-class pairs, count how many rank in the top three on FC-P04 among the same 21 pairs with both FC-P05 class counts >=5. All three recovered means the original top set recurs; report partial matches as x/3 and give each rank. Ordering within the set is not required.",
+  "ranking": "Rank by exact 24-model mean co-clustering rate in descending order. Rank = 1 + number of strictly greater rates. Include ties at rank 3 and report a boundary tie if present. Rank all 28 cross-class pairs on FC-P04 separately as a secondary comparison; keep all eight within-class rates distinct from both rankings.",
+  "verification": "Verify the original FC-P04 sealed assignment and reference artifacts, sample ID alignment, class counts, K and all 24 common-fit defect ARIs against the archived aggregate (absolute tolerance 1e-12). Independently recompute every pair denominator and same-cluster numerator, ranks, and the three-pair decision.",
+  "access": "Read only the previously evaluated FC-P04 assignments, opaque order, original reference mapping, and their seal or verification records, plus existing public aggregates. Do not read images, fit or select models, access reserved contents or revise labels. Publish code and aggregate counts only.",
+  "interpretation": "Image pairs overlap and the same contents recur across configurations. Rates and ranks are descriptive for this industrial receipt. Physical weld and source-film independence remain unverified; co-clustering is not individual misclassification or a semantic defect certification."
+}
