@@ -1,5 +1,7 @@
 # 本地审计执行说明 · v0.7 · 2026-11-29
 
+复算已完成的同库实验 RC-M01 时，在仓库根目录执行 `python3 -I -S scripts/verify_receipt_main_counts.py`。该命令读取公开聚合计数。获授权的本地训练与封存材料见[同库主实验报告](RECEIPT_MAIN_RESULTS_2026-12-04.md)。下文记录11月29日的数据审计流程。
+
 原始图像/XML始终只读，详细产物均保存在Git忽略的reports/audit/。真实路径只写config/paths.local.json；按实际目录填写config/xml_audit.local.json，结构见xml_audit.example.json。
 
 2026-11-29实施启动已建立项目内`.venv`，解释器为Python 3.12.14。当前系统默认`python3`为3.9.6，不用于该项目。下面旧示例中的`python`均需先激活该环境，或替换为`.venv/bin/python`：
