@@ -1,6 +1,6 @@
-# 相关工作与任务对照 · v0.7 · 2026-11-29
+# 相关工作与任务对照 · 2026-12-09
 
-研究文献24条，含四篇补入的焊缝射线研究。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+研究文献28条。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
 
 ## 与本研究定位直接相关的先行工作
 
@@ -39,3 +39,18 @@
 | L24 [Zhang 2025](https://doi.org/10.3390/coatings15070808) | 七类管道缺陷分组检测 | YOLOv8；训练/验证9∶1，另测正常图像 | 多检测器、框与图像单位不同 | 长尾类别可以保留并另设诊断 | 11/29定向核对§4.2–4.3、§5.3和Table 2 |
 
 其余文献的阅读深度和限制仍见docs/LITERATURE_ACCESS.md。不得把摘要/元数据核验表述为全文精读。
+
+## 局部细节与缺陷类型聚类
+
+比较的核心是空间单位。在中心拟合时，每张训练图占多大权重，与在一张图内哪些局部位置参与生成向量，是两项不同的干预。下表按实验任务与可用参考说明其证据。ARI 数值是各作者在各自数据与分区下报告的结果。
+
+| 原始研究 | 实验证据 | 对焊缝开发对照的启示 |
+|---|---|---|
+| Sohn 等，WACV 2023（L02），§3–4、表1–2 | 在相同的预训练局部特征和 Ward 聚类下，均匀平均改为无标签图块加权，MVTec 物体的 ARI 由 0.109 至 0.346，纹理由 0.123 至 0.601，磁瓦由 0.024 至 0.120。另有用正常标签的版本。 | 原实验对待分簇的图集合做传导式聚类。本项目可把图块参照库与中心限制在本折训练侧，评价单张图。表2的聚类器次序也随数据集变化。[论文与原表](https://openaccess.thecvf.com/content/WACV2023/papers/Sohn_Anomaly_Clustering_Grouping_Images_Into_Coherent_Clusters_of_Anomaly_Types_WACV_2023_paper.pdf#page=5) |
+| Ardelean 与 Weyrich，CVPR Workshops 2024（L26），§3–4、表1 | 混合无标签图像上做盲定位、局部汇聚与对比学习。在 MVTec 纹理上，文中所列前作加权平均为 0.601，完整方法为 0.716 ARI。 | 这比较了整个流程；数据主要为近似平稳纹理。焊道边缘、字符与背景也可能得到高分，应设置同数随机块对照。[论文](https://openaccess.thecvf.com/content/CVPR2024W/VAND/papers/Ardelean_Blind_Localization_and_Clustering_of_Anomalies_in_Textures_CVPRW_2024_paper.pdf#page=5) |
+| Huang 等，CVPR 2025（L20），表4、补充材料 §F | 在作者的区域定位流程中，MVTec AD 上原 ViT 注意力与仅以掩码引导分类标记的 ARI 为 0.494 与 0.526。默认利用额外带标注的异常图；另有去掉辅助数据的消融。 | 候选区域及周围上下文可以同时保留。引用时须说明辅助标注；本项目的 XML 可用于冻结后的定位诊断。[主文](https://openaccess.thecvf.com/content/CVPR2025/papers/Huang_AnomalyNCD_Towards_Novel_Anomaly_Class_Discovery_in_Industrial_Scenarios_CVPR_2025_paper.pdf#page=8) · [补充材料](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Huang_AnomalyNCD_Towards_Novel_CVPR_2025_supplemental.pdf#page=2) |
+| Lee 等，Pattern Recognition 2026（L28），作者 v2 表8 | 从已知正常图建立局部参考库。其 MVTec AD 聚类比较中，全部图块、单一最高分块、前 5% 块对应 ARI 为 0.2757、0.3790、0.4334。 | 选择多个区域有明确的比较对象。若用 good 身份建库，应单列正常参考辅助条件；固定百分比在不同特征网格中对应的块数也不同。[期刊记录](https://doi.org/10.1016/j.patcog.2025.111820) · [作者原表](https://arxiv.org/html/2307.12540v2#S5.T8) |
+| Tyystjärvi 等，Welding in the World 2022（L25），§2.4–2.6 | 航空焊缝数字射线图用重叠图块做像素监督分割，再利用指示的长宽比、相邻关系与尺寸后处理。 | 裂纹样的细线和相邻点的位置关系可能有用。轴对齐外接框的长宽比未必代表缺陷本身的细长程度。本文支持形态检查，未评价八类无监督聚类。[出版社正文](https://link.springer.com/article/10.1007/s40194-022-01257-w) |
+| Wang 等，DenseCL，CVPR 2021（L27）；Chen 等，SimCLR，ICML 2020（L07） | DenseCL 将整图损失与局部对应损失结合，在检测、分割等下游任务评价。SimCLR 分析了增强、温度、批量和更新预算。 | 可分别研究局部对应或训练预算。自然图像的下游指标和参数取值仅提供设计依据。[DenseCL](https://arxiv.org/abs/2011.09157) · [SimCLR](https://proceedings.mlr.press/v119/chen20j.html) |
+
+**供讨论的单因素比较。** 可在同一冻结编码器保留末级全局平均池化，再加入中间层局部描述。先固定同一特征网格，对照所有有效块均匀平均、等数量随机选块平均、按训练参照选块平均；各组保留相同的末级上下文、向量维数与拼接方式。块的候选范围排除画布补边。训练图构建描述时排除自身及其已记录关联组，开发查询只与冻结训练参照比对。所有中心只由训练锚图等权拟合，整图每张只计一次。原整图方法保留作外部对照，可比较局部描述本身带来的变化。评价分别看缺陷 ARI、含 good 的全体 ARI、同类缺陷同簇率与异类缺陷异簇率。该比较为待讨论设计。

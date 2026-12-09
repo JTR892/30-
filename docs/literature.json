@@ -78,6 +78,13 @@
         "scope": "arXiv abstract only in this pass; prior section-level records retained",
         "observed": "Anomaly clustering groups anomaly types using pretrained patch embeddings and weighted averaging; weights have unsupervised and normal-label-assisted variants",
         "project_inference": "Weighted local-feature clustering is existing work; this project focuses its proposed contribution on paired size effects, common cluster-fit sets and mixed-population versus defect-subset evaluation"
+      },
+      {
+        "date": "2026-12-09",
+        "url": "https://arxiv.org/pdf/2112.11573",
+        "scope": "§3及§4.1–4.3，局部汇聚、实验协议和正常标签",
+        "observed": "以预训练中层特征比较整图均值、最大Hausdorff距离与局部加权；§4.3另用已知正常图像估算局部权重。",
+        "project_use": "区分图内局部特征权重、训练样本权重和正常身份辅助。分折拟合局部参考库与中心。"
       }
     ]
   },
@@ -256,6 +263,13 @@
         "scope": "Section 2.1, Eq. (1), and Algorithm 1",
         "observed": "Each original image produces two views. The loss uses projected features and both anchor directions, with self-matches excluded",
         "project_inference": "Implement the loss on two aligned projection batches and keep the pooled encoder features for K-means"
+      },
+      {
+        "date": "2026-12-09",
+        "url": "https://proceedings.mlr.press/v119/chen20j/chen20j.pdf",
+        "scope": "温度、增强、训练时长及自然图像评价口径",
+        "observed": "同图增强构成正对。作者对自然图像预训练考察温度、增强、批量及训练时长。",
+        "project_use": "参数变化应按相同数据与计算口径配对检验，焊缝缺陷聚类结果须另行测量。"
       }
     ]
   },
@@ -610,7 +624,16 @@
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录书目、任务、先验、方法和本研究关系；定向核查而非逐字全文精读",
     "further_access": "本次未安装作者代码、移植MPS、下载数据/权重或独立复现实验",
-    "access_scope": "作者README的环境/数据/方法说明；原论文上述相关段落，不外推未核查实验细节"
+    "access_scope": "作者README的环境/数据/方法说明；原论文上述相关段落，不外推未核查实验细节",
+    "targeted_rechecks": [
+      {
+        "date": "2026-12-09",
+        "url": "https://arxiv.org/html/2410.14379v2",
+        "scope": "问题定义、掩膜引导的区域表征及附录F表9",
+        "observed": "表9对照是否加入有标签异常集，MVTec AD的ARI为0.526（加入）与0.506（不加）。",
+        "project_use": "将预测区域作为候选输入；使用XML框或带类别的辅助样本会改变当前监督条件。"
+      }
+    ]
   },
   {
     "id": "L21",
@@ -703,6 +726,98 @@
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
     "further_access": "本次未下载数据、运行作者代码或复现性能"
+  },
+  {
+    "id": "L25",
+    "key": "tyystjarvi2022aerospace",
+    "title": "Automated defect detection in digital radiography of aerospace welds using deep learning",
+    "authors": "Topias Tyystjärvi; Iikka Virkkunen; Peter Fridolf; Anders Rosell; Zuheir Barsoum",
+    "year": 2022,
+    "venue": "Welding in the World 66, 643–671",
+    "identifier": "10.1007/s40194-022-01257-w",
+    "url": "https://link.springer.com/article/10.1007/s40194-022-01257-w",
+    "task": "航空焊缝数字射线缺陷检测、像素分割与尺寸测量",
+    "data": "有标注的航空部件焊缝射线图，按整幅原图划分后切块",
+    "method": "监督二值分割、重叠滑窗预测拼接；通过长宽比和邻近关系分析线性指示与群集",
+    "metrics": "检出概率、单位焊缝长度误报数及尺寸误差",
+    "limitation": "分割训练使用缺陷标注，几何规则用于后处理及验收，评价端点与本研究不同。",
+    "our_difference": "保留局部形态和邻域是可检验的设计理由。原文验收规则不纳入本项目。",
+    "verification": "Springer正文§2.4–2.6定向核对；Crossref书目元数据已核对",
+    "evidence": "https://doi.org/10.1007/s40194-022-01257-w",
+    "verified_date": "2026-12-09",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
+    "further_access": "本次未运行作者代码或复现实验"
+  },
+  {
+    "id": "L26",
+    "key": "ardelean2024blind",
+    "title": "Blind Localization and Clustering of Anomalies in Textures",
+    "authors": "Andrei-Timotei Ardelean; Tim Weyrich",
+    "year": 2024,
+    "venue": "CVPR Workshops (VAND), 3900–3909",
+    "identifier": "10.1109/CVPRW63382.2024.00394",
+    "url": "https://arxiv.org/html/2404.12246v1",
+    "task": "近似均匀纹理中的异常定位与异常类型聚类",
+    "data": "MVTec AD五种纹理、磁瓦缺陷及咖啡叶图像；排除多异常类型共现图像",
+    "method": "盲异常定位、局部加权汇聚、对比学习及Ward层次聚类",
+    "metrics": "NMI、ARI、F1。表1报告MVTec纹理ARI为0.716、磁瓦为0.392。",
+    "limitation": "评价时给定类别数，数据主要是近似均匀的纹理。焊缝含边缘与结构变化。",
+    "our_difference": "可对照无需人工类别输入的图内局部选择，每折仅用训练数据建立可学习的统计量与中心。",
+    "verification": "CVPR Workshops出处、作者全文§3–4和表1定向核对；Crossref书目元数据已核对",
+    "evidence": "https://arxiv.org/html/2404.12246v1#S4",
+    "verified_date": "2026-12-09",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
+    "further_access": "本次未运行作者代码或复现实验"
+  },
+  {
+    "id": "L27",
+    "key": "wang2021densecl",
+    "title": "Dense Contrastive Learning for Self-Supervised Visual Pre-Training",
+    "authors": "Xinlong Wang; Rufeng Zhang; Chunhua Shen; Tao Kong; Lei Li",
+    "year": 2021,
+    "venue": "CVPR 2021（CVF论文集页码3024–3033）",
+    "identifier": "10.1109/CVPR46437.2021.00304",
+    "url": "https://arxiv.org/pdf/2011.09157",
+    "task": "稠密对比自监督预训练及检测、分割迁移评价",
+    "data": "COCO或ImageNet无标签预训练；下游检测和分割使用标签",
+    "method": "联合整图与局部对比损失，以两视图骨干特征相似度建立局部正对",
+    "metrics": "检测AP、分割mIoU等；权重消融报告VOC检测与分类",
+    "limitation": "自然图像预训练与监督迁移的结果无法给出焊缝类型聚类的预期增量。",
+    "our_difference": "可追加局部一致性学习；按已知增强几何建立对应是本项目可检验的改编。",
+    "verification": "作者全文§2.3–2.4、§3.3和会议PDF定向核对；页码采用CVF版；作者及DOI经Crossref复核",
+    "evidence": "https://arxiv.org/pdf/2011.09157",
+    "verified_date": "2026-12-09",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
+    "further_access": "本次未运行作者代码或复现实验"
+  },
+  {
+    "id": "L28",
+    "key": "lee2026uniformaly",
+    "title": "UniFormaly: Towards task-agnostic unified framework for visual anomaly detection",
+    "authors": "Yujin Lee; Harin Lim; Seoyoon Jang; Hyunsoo Yoon",
+    "year": 2026,
+    "venue": "Pattern Recognition 169, 111820",
+    "identifier": "10.1016/j.patcog.2025.111820",
+    "url": "https://doi.org/10.1016/j.patcog.2025.111820",
+    "task": "统一异常检测与局部特征驱动的异常类型聚类",
+    "data": "多种视觉异常基准；作者开放稿v2表8报告MVTec AD的聚类对照",
+    "method": "预训练视觉Transformer、背景图块遮蔽、正常图块记忆库及高异常分图块汇聚",
+    "metrics": "作者开放稿v2表8的ARI：全部图块0.2757，最高分单块0.3790，最高5%为0.4334，最高1%为0.5048。",
+    "limitation": "正常图块库需要已知正常身份；开放稿表8的选块比例及结果不能推出焊缝上的最优比例。",
+    "our_difference": "用good身份建库属正常参考辅助设置，须与不向模型提供正常身份的训练方式分开报告。",
+    "verification": "出处、标题、作者、卷年和文章号经出版社及Crossref核对；方法和数字定向核对作者开放稿v2 §4、§5.4.1表8",
+    "evidence": "https://arxiv.org/html/2307.12540v2#S5.T8",
+    "verified_date": "2026-12-09",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
+    "further_access": "本次未运行作者代码或复现实验"
   },
   {
     "id": "STD01",
