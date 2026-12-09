@@ -49,3 +49,47 @@ def five_neighbors(query_vectors, anchor_vectors, anchor_groups=None):
         _, first = np.unique(anchor_groups[indices], return_index=True)
         neighbors.append(indices[np.sort(first)[:5]])
     return np.stack(neighbors)
+
+
+def paired_context_windows(roi, neighbor, image_shape):
+    """Return disjoint native crop rectangles with equal context parallel to their shared edge.
+
+    Input rectangles are adjacent, equal-size, half-open xyxy; image_shape is
+    (height, width). Each output is ready to slice before resizing.
+    """
+    height, width = image_shape
+    x0, y0, x1, y1 = roi
+    nx0, ny0, nx1, ny1 = neighbor
+    if x1 - x0 != nx1 - nx0 or y1 - y0 != ny1 - ny0:
+        raise ValueError("Paired cores must have the same dimensions")
+    if y0 == ny0 and (x1 == nx0 or nx1 == x0):
+        margin = (y1 - y0) // 4
+        top, bottom = max(0, y0 - margin), min(height, y1 + margin)
+        return (x0, top, x1, bottom), (nx0, top, nx1, bottom)
+    if x0 == nx0 and (y1 == ny0 or ny1 == y0):
+        margin = (x1 - x0) // 4
+        left, right = max(0, x0 - margin), min(width, x1 + margin)
+        return (left, y0, right, y1), (left, ny0, right, ny1)
+    raise ValueError("Paired cores must share a complete horizontal or vertical edge")
+
+
+def box_geometry(rectangles, image_shapes):
+    """Describe native xyxy boxes by relative center and log width/height."""
+    x0, y0, x1, y1 = np.asarray(rectangles, dtype=np.float64).T
+    height, width = np.asarray(image_shapes, dtype=np.float64).T
+    return np.column_stack(((x0 + x1) / (2 * width), (y0 + y1) / (2 * height),
+                            np.log((x1 - x0) / width), np.log((y1 - y0) / height)))
+
+
+def geometry_matched_anchors(query_geometry, anchor_geometry, count=50):
+    """Choose each query's closest training boxes; equal distances follow anchor order."""
+    if not 1 <= count <= len(anchor_geometry):
+        raise ValueError("Candidate count must be between one and the number of anchors")
+    center = anchor_geometry.mean(axis=0)
+    spread = anchor_geometry.std(axis=0)
+    # Constant training coordinates carry no information about anchor ordering.
+    spread = np.where(spread > 0, spread, 1)
+    queries = (query_geometry - center) / spread
+    anchors = (anchor_geometry - center) / spread
+    squared_distance = np.square(queries[:, None, :] - anchors).sum(axis=2)
+    return np.argsort(squared_distance, axis=1, kind="stable")[:, :count]
