@@ -4,7 +4,7 @@ from collections.abc import Sequence
 
 import numpy as np
 import torch
-from sklearn.cluster import KMeans
+from sklearn.cluster import AgglomerativeClustering, KMeans
 
 from .augment import RadiographViews
 from .masked_data import MaskedArrayDataset
@@ -37,6 +37,20 @@ def extract_features(
 def fit_kmeans(training_features: np.ndarray, *, k: int = 9, seed: int = 0) -> KMeans:
     """Fit centers using the supplied training vectors."""
     return KMeans(n_clusters=k, n_init=20, max_iter=300, random_state=seed).fit(training_features)
+
+
+def fit_ward_centers(training_features: np.ndarray, *, k: int) -> tuple[np.ndarray, np.ndarray]:
+    """Return Ward memberships and their centroids in first-anchor order."""
+    memberships = AgglomerativeClustering(n_clusters=k, metric="euclidean", linkage="ward").fit_predict(
+        training_features
+    )
+    labels, first = np.unique(memberships, return_index=True)
+    order = labels[np.argsort(first)]
+    numbering = np.empty(k, dtype=np.intp)
+    numbering[order] = np.arange(k)
+    canonical = numbering[memberships]
+    centers = np.stack([training_features[canonical == i].mean(axis=0) for i in range(k)])
+    return canonical, centers
 
 
 def fit_scoped_centers(training_features: np.ndarray, common_count: int, *, seed: int = 0) -> dict[str, KMeans]:
