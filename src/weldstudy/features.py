@@ -53,6 +53,32 @@ def fit_ward_centers(training_features: np.ndarray, *, k: int) -> tuple[np.ndarr
     return canonical, centers
 
 
+def cluster_representative_indices(
+    training_features: np.ndarray, memberships: np.ndarray, *, per_cluster: int
+) -> np.ndarray:
+    """Select one or two observed training representatives per existing cluster."""
+    if per_cluster not in (1, 2):
+        raise ValueError("Expected one or two representatives per cluster")
+
+    def closest_to_mean(indices):
+        # Two points have equal distance to their shared midpoint.
+        if len(indices) <= 2:
+            return indices[0]
+        vectors = training_features[indices].astype(np.float64)
+        return indices[np.square(vectors - vectors.mean(axis=0)).sum(axis=1).argmin()]
+
+    representatives = []
+    for cluster in np.unique(memberships):
+        indices = np.flatnonzero(memberships == cluster)
+        vectors = training_features[indices].astype(np.float32)
+        if per_cluster == 2 and np.any(vectors != vectors[0]):
+            labels = fit_kmeans(vectors, k=2, seed=0).labels_
+            representatives.extend(closest_to_mean(indices[labels == i]) for i in np.unique(labels))
+        else:
+            representatives.append(closest_to_mean(indices))
+    return np.sort(representatives)
+
+
 def fit_scoped_centers(training_features: np.ndarray, common_count: int, *, seed: int = 0) -> dict[str, KMeans]:
     """Fit Sr and its common S25 prefix once each, reusing the fit if they coincide."""
     if not 1 <= common_count <= len(training_features):
