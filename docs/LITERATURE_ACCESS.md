@@ -1,8 +1,17 @@
-# 文献整理与访问状态 · 更新于2026-12-09
+# 文献整理与访问状态 · 更新于2026-12-11
+
+## 12月11日　门控瓶颈卷积与局部学习
+
+台账现有30篇研究文献及1份来源字段技术资料。新增公开会议文献L29和L30。复核SimCLR原文§5.1与表5关于损失温度的对照，并用L26原文§3–4和表1区分盲定位与一般语义分割。对应事实和用途见[门控卷积、温度与分割端点](RELATED_WORK.md#门控卷积温度与分割端点)。
+
+| 条目 | 本轮定向核查 |
+|---|---|
+| L29 Liu 等，SCSegamba | CVF正文§3.2、§3.5、§4.1、图5与表4，Crossref书目和公开实现。区分低秩卷积的资源对照与加入GBC的分割对照。未运行作者网络或复现分割结果。[会议原文](https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_SCSegamba_Lightweight_Structure-Aware_Vision_Mamba_for_Crack_Segmentation_in_Structures_CVPR_2025_paper.pdf) · [公开实现](https://github.com/Karl1109/SCSegamba/blob/cc74c4606f03bc308b1ef1c07ef6229f9123c519/models/GBC.py#L9-L67) |
+| L30 Hamilton 等，STEGO | ICLR会议稿摘要、§3.1、§4.1–4.2和作者项目页，核对预训练局部对应、聚类分支与像素参考的用途。未下载权重或复现实验。[会议稿](https://arxiv.org/pdf/2203.08414) · [项目页](https://mhamilton.net/stego.html) |
 
 ## 12月9日　缺陷细节与类别聚类
 
-现有 28 篇研究文献及 1 份来源字段技术资料。本轮新增 L25–L28，定向核对 L02、L07、L20。工业异常类型聚类的分数、焊缝分割与自然图像方法的证据按任务列在[局部表征对照](RELATED_WORK.md#局部细节与缺陷类型聚类)。阅读范围见下表；论文结果均引自原作者，本轮交付为文献讨论。
+当日共有28篇研究文献及1份来源字段技术资料。该轮新增 L25–L28，定向核对 L02、L07、L20。工业异常类型聚类的分数、焊缝分割与自然图像方法的证据按任务列在[局部表征对照](RELATED_WORK.md#局部细节与缺陷类型聚类)。阅读范围见下表。
 
 ## 11月30日　网络实现与来源字段
 

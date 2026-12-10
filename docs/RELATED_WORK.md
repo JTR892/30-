@@ -1,6 +1,6 @@
-# 相关工作与任务对照 · 2026-12-09
+# 相关工作与任务对照 · 2026-12-11
 
-研究文献28条。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+研究文献30条。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
 
 ## 与本研究定位直接相关的先行工作
 
@@ -54,3 +54,13 @@
 | Wang 等，DenseCL，CVPR 2021（L27）；Chen 等，SimCLR，ICML 2020（L07） | DenseCL 将整图损失与局部对应损失结合，在检测、分割等下游任务评价。SimCLR 分析了增强、温度、批量和更新预算。 | 可分别研究局部对应或训练预算。自然图像的下游指标和参数取值仅提供设计依据。[DenseCL](https://arxiv.org/abs/2011.09157) · [SimCLR](https://proceedings.mlr.press/v119/chen20j.html) |
 
 **供讨论的单因素比较。** 可在同一冻结编码器保留末级全局平均池化，再加入中间层局部描述。先固定同一特征网格，对照所有有效块均匀平均、等数量随机选块平均、按训练参照选块平均；各组保留相同的末级上下文、向量维数与拼接方式。块的候选范围排除画布补边。训练图构建描述时排除自身及其已记录关联组，开发查询只与冻结训练参照比对。所有中心只由训练锚图等权拟合，整图每张只计一次。原整图方法保留作外部对照，可比较局部描述本身带来的变化。评价分别看缺陷 ARI、含 good 的全体 ARI、同类缺陷同簇率与异类缺陷异簇率。该比较为待讨论设计。
+
+## 门控卷积、温度与分割端点
+
+| 研究方向 | 原文证据 | 用于本项目的比较 |
+|---|---|---|
+| 门控瓶颈卷积 · Liu 等，CVPR 2025（L29） | GBC用逐点卷积缩减通道数、逐通道卷积提取空间特征，并在两支路逐元素相乘后加回输入。图5中，在带GBC的TUT分割模型内将普通卷积替换为BottConv，整网mIoU由0.8477变为0.8479，参数由7.91M降至2.80M，FLOPs由64.02G降至18.16G。表4在融合和残差开启时，加入GBC使mIoU由0.8360升至0.8479。 | 瓶颈主要提供控制计算量的方法，门控消融检验结构作用。在本项目中，将保留更多空间格的中间层纳入对照，按相同训练剂量分别比较原表示、局部卷积对照与乘性门控。分簇指标按图像及类别子集计算。[CVF §3.2、图5、表4](https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_SCSegamba_Lightweight_Structure-Aware_Vision_Mamba_for_Crack_Segmentation_in_Structures_CVPR_2025_paper.pdf) |
+| 对比损失温度 · Chen 等，ICML 2020（L07） | NT-Xent的温度控制相似度进入softmax时的尺度。表5中冻结表示的ImageNet线性评价对温度敏感，作者还分别考察批量与步数。 | 固定同图双视图、批次与步数后，温度可以独立改变不同负对的权重。若同缺陷的不同图在批内被视为负对，降低温度可能使近邻受到更强的排斥，方向由焊缝开发结果检验。[原文 §5.1、表5](https://proceedings.mlr.press/v119/chen20j/chen20j.pdf#page=7) |
+| 局部定位和语义分割 · Ardelean 与 Weyrich，CVPR Workshops 2024（L26）；Hamilton 等，ICLR 2022（L30） | 前者从混合无标签纹理图像获得异常图，并以局部表示汇聚得到每张图的向量。后者用DINO局部对应学习像素表示并分簇，以像素参考评价mIoU。 | 若瓶颈门控仍主要响应背景，可先做只读图像的候选区域定位，在相同特征和选区面积下比较等面积邻区或随机区域。XML框可在输出冻结后核对定位。训练采用框提示即引入弱监督，像素级表现需要独立像素参考。[盲定位与聚类](https://openaccess.thecvf.com/content/CVPR2024W/VAND/papers/Ardelean_Blind_Localization_and_Clustering_of_Anomalies_in_Textures_CVPRW_2024_paper.pdf) · [像素聚类](https://arxiv.org/pdf/2203.08414) |
+
+作者的公开GBC使用组归一化与ReLU，两支路不含sigmoid，四个瓶颈的中间宽度均为通道数的八分之一。若焊缝对照改用不同瓶颈宽度、门控函数或插入位置，登记为受GBC启发的改编。原论文使用带标注的结构表面裂缝图训练分割，TUT中的管道场景也属于表面裂缝。裂缝分割结果给出局部形态建模的实验依据，焊缝射线图的缺陷聚类增量由本项目开发对照测量。[作者代码](https://github.com/Karl1109/SCSegamba/blob/cc74c4606f03bc308b1ef1c07ef6229f9123c519/models/GBC.py#L9-L67)
