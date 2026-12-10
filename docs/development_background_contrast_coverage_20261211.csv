@@ -1,0 +1,7 @@
+scope,label,query_images,queries_without_same_group,queries_with_fewer_than_five_same_groups,oracle_eligible_positions,query_seed_cases,same_near_positions,zero_top5,miss_with_available_same_in_selected_group,median_first_rank_if_represented,min_same_class_train_groups,max_same_class_train_groups,wrong_near_positions,pore_near_positions,most_frequent_wrong_label,most_frequent_wrong_positions
+threefold,未焊透,20,0,18,64,60,21,39,34,7.5,3,5,279,65,成形不良,69
+threefold,咬边,20,0,20,74,60,40,22,20,4.0,3,4,260,99,未熔合,104
+threefold,内凹,9,0,9,19,27,7,20,17,10,2,3,128,31,气孔,31
+expanded,未焊透,148,0,0,740,444,8,440,0,21.0,16,16,2212,969,气孔,969
+expanded,咬边,62,0,0,310,186,55,132,16,12.5,17,17,875,376,气孔,376
+expanded,内凹,13,0,0,65,39,1,38,1,27,8,8,194,92,气孔,92
