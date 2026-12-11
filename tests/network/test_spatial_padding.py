@@ -5,7 +5,7 @@ import unittest
 import torch
 from torch.nn import functional as F
 
-from weldstudy.models import SpatialGate, paired_models
+from weldstudy.models import SpatialGate, gradient_descriptor, paired_models
 
 
 class SpatialPaddingTest(unittest.TestCase):
@@ -65,3 +65,23 @@ class SpatialPaddingTest(unittest.TestCase):
             gate.conv.weight.zero_()
         features = torch.arange(24, dtype=torch.float32).reshape(1, 1, 4, 6)
         torch.testing.assert_close(gate(features), features, rtol=0, atol=0)
+
+    def test_contrast_gate_ignores_constant_offsets_in_its_input(self):
+        gate = SpatialGate(mean_centered=True, local_contrast=True)
+        grid = torch.arange(48, dtype=torch.float32).reshape(1, 2, 4, 6) / 48
+        weights = gate.attention_map(grid)
+        torch.testing.assert_close(weights, gate.attention_map(grid + 1))
+        self.assertGreater(weights.std().item(), 0)
+        torch.testing.assert_close(weights.mean(), torch.ones(()))
+
+    def test_coherence_is_rotation_invariant_and_high_on_a_ramp(self):
+        ramp = torch.arange(8, dtype=torch.float32).expand(8, 8)[None, None].clone()
+        ramp.requires_grad_()
+        coherence = gradient_descriptor(ramp, "coherence")
+        rotated = gradient_descriptor(ramp.rot90(1, (-2, -1)), "coherence")
+        torch.testing.assert_close(rotated, coherence.rot90(1, (-2, -1)))
+        self.assertGreater(coherence[0, 0, 3, 3].item(), 0.95)
+        torch.testing.assert_close(gradient_descriptor(torch.zeros_like(ramp), "energy"),
+                                   torch.zeros_like(ramp))
+        coherence.sum().backward()
+        self.assertTrue(torch.isfinite(ramp.grad).all().item())
