@@ -1,0 +1,11 @@
+scope,subset,status,count
+threefold,all,comparable,192
+threefold,nonpore,comparable,125
+threefold,未焊透,comparable,20
+threefold,咬边,comparable,20
+threefold,内凹,comparable,9
+expanded,all,comparable,1011
+expanded,nonpore,comparable,466
+expanded,未焊透,comparable,148
+expanded,咬边,comparable,62
+expanded,内凹,comparable,13
