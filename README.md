@@ -4,7 +4,7 @@
 
 **12/11 完成空间门控与等面积选区的两条并行对照。** 末级7×7空间门控从零填充改为边值复制后，两开发范围的非气孔ARI变化+0.00441、−0.01253。双尺度等面积选区相对单尺度变化−0.00271、+0.00057，定位与聚类均未达到推进条件。三个图分别归档正式证据与开发对照。[门控边界实验](docs/DEVELOPMENT_SPATIAL_PADDING_2026-12-11.md) · [等面积选区实验](docs/DEVELOPMENT_MULTISCALE_ROI_2026-12-11.md)
 
-**论文图与复算。** 正式图展示三档训练样本数、两种中心拟合范围及三个配对种子。两张开发图分别展示两种候选的非气孔ARI与算术NMI增量。公开列联计数可复算ARI、NMI、类内和异类同簇率。[正式结果图](paper/figures/receipt-main-effects.pdf) · [门控边界开发图](paper/figures/spatial-padding-development.pdf) · [等面积选区开发图](paper/figures/multiscale-roi-development.pdf) · [制图脚本](scripts/plot_clustering_results.py) · [开发指标复算脚本](scripts/recompute_development_clustering.py)
+**阶段复核与后续制图。** 现有三张图用于复核既有正式与开发结果。公开列联计数可复算ARI、NMI、类内和异类同簇率。改良方案完成确认评价并通过预定验收后，统一制作论文优化结果图。[既有主比较复核图](paper/figures/receipt-main-effects.pdf) · [门控边界开发图](paper/figures/spatial-padding-development.pdf) · [等面积选区开发图](paper/figures/multiscale-roi-development.pdf) · [制图脚本](scripts/plot_clustering_results.py) · [开发指标复算脚本](scripts/recompute_development_clustering.py)
 
 **12/11 局部梯度与选区位置核查已完成。** 保持编码器、选区和聚类数不变，加入同区梯度后，非气孔ARI在三折和扩大单组分别变化−0.00085、+0.00322。1,203张查询的XML框均可比，自动选区相对同形反射区的框覆盖方向随范围改变。[梯度方向、反射位置与XML核查](docs/DEVELOPMENT_GRADIENT_MORPHOLOGY_2026-12-11.md)
 
