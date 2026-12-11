@@ -1,0 +1,5 @@
+scope,role,n,fallback,median_area,median_single_dual_overlap,median_dual_reflected_overlap,median_dual_reflected_shared_weight,median_cells_single,median_cells_dual,median_cells_reflected,median_cells_original
+threefold,train,830,0,0.02941629684418146,0.8752705627705628,0.0,0.0,20.0,23.0,23.0,20.0
+threefold,query,192,0,0.049365029676013125,0.8635097071479394,0.0,0.0,36.0,37.0,37.0,36.0
+expanded,train,192,0,0.049365029676013125,0.8635097071479394,0.0,0.0,36.0,37.0,37.0,36.0
+expanded,query,1011,0,0.028958834134615384,0.8753325731660966,0.0,0.0,20.0,23.0,24.0,20.0

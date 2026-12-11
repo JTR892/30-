@@ -2,6 +2,10 @@
 
 **论文主张：在本库的具名缺陷评价图上，末级空间注意力相对 ResNet18 基线的聚类增量随训练种子和中心拟合用图改变方向，未观察到跨这些条件的一致提升。** [正式评价表2和表3](docs/RECEIPT_MAIN_RESULTS_2026-12-04.md#主指标与全部预定比较)
 
+**12/11 完成空间门控与等面积选区的两条并行对照。** 末级7×7空间门控从零填充改为边值复制后，两开发范围的非气孔ARI变化+0.00441、−0.01253。双尺度等面积选区相对单尺度变化−0.00271、+0.00057，定位与聚类均未达到推进条件。三个图分别归档正式证据与开发对照。[门控边界实验](docs/DEVELOPMENT_SPATIAL_PADDING_2026-12-11.md) · [等面积选区实验](docs/DEVELOPMENT_MULTISCALE_ROI_2026-12-11.md)
+
+**论文图与复算。** 正式图展示三档训练样本数、两种中心拟合范围及三个配对种子。两张开发图分别展示两种候选的非气孔ARI与算术NMI增量。公开列联计数可复算ARI、NMI、类内和异类同簇率。[正式结果图](paper/figures/receipt-main-effects.pdf) · [门控边界开发图](paper/figures/spatial-padding-development.pdf) · [等面积选区开发图](paper/figures/multiscale-roi-development.pdf) · [制图脚本](scripts/plot_clustering_results.py) · [开发指标复算脚本](scripts/recompute_development_clustering.py)
+
 **12/11 局部梯度与选区位置核查已完成。** 保持编码器、选区和聚类数不变，加入同区梯度后，非气孔ARI在三折和扩大单组分别变化−0.00085、+0.00322。1,203张查询的XML框均可比，自动选区相对同形反射区的框覆盖方向随范围改变。[梯度方向、反射位置与XML核查](docs/DEVELOPMENT_GRADIENT_MORPHOLOGY_2026-12-11.md)
 
 **12/11 互为近邻图聚类已完成。** 固定编码器和自动选区，训练互为近邻图替换K-means分组、沿用最近质心指派后，非气孔ARI在三折和扩大单组分别变化−0.01193和−0.00824。跨关联组的局部图边富集同类缺陷，改用五近邻投票也未在两范围得到同方向收益。[互为近邻、查询规则与图边计数](docs/DEVELOPMENT_MUTUAL_GRAPH_2026-12-11.md)
