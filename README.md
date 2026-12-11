@@ -2,6 +2,8 @@
 
 **论文主张：在本库的具名缺陷评价图上，末级空间注意力相对 ResNet18 基线的聚类增量随训练种子和中心拟合用图改变方向，未观察到跨这些条件的一致提升。** [正式评价表2和表3](docs/RECEIPT_MAIN_RESULTS_2026-12-04.md#主指标与全部预定比较)
 
+**12/11 均值居中门控与两种簇指派已交付。** 八类缺陷 ARI 在三折开发中较同配方无门控和原门控分别高 0.02030、0.03640，在扩大单组分别低 0.00700、0.00774。核查记录关联组后，协议内可供新版独立确认的额外关联组为 0。本轮保留六组开发结果及正式评价的原版本。 [配对结果、计数和确认样本边界](docs/DEVELOPMENT_CENTERED_GATE_2026-12-11.md)
+
 **12/11 完成空间门控与等面积选区的两条并行对照。** 末级7×7空间门控从零填充改为边值复制后，两开发范围的非气孔ARI变化+0.00441、−0.01253。双尺度等面积选区相对单尺度变化−0.00271、+0.00057，定位与聚类均未达到推进条件。三个图分别归档正式证据与开发对照。[门控边界实验](docs/DEVELOPMENT_SPATIAL_PADDING_2026-12-11.md) · [等面积选区实验](docs/DEVELOPMENT_MULTISCALE_ROI_2026-12-11.md)
 
 **阶段复核与后续制图。** 现有三张图用于复核既有正式与开发结果。公开列联计数可复算ARI、NMI、类内和异类同簇率。改良方案完成确认评价并通过预定验收后，统一制作论文优化结果图。[既有主比较复核图](paper/figures/receipt-main-effects.pdf) · [门控边界开发图](paper/figures/spatial-padding-development.pdf) · [等面积选区开发图](paper/figures/multiscale-roi-development.pdf) · [制图脚本](scripts/plot_clustering_results.py) · [开发指标复算脚本](scripts/recompute_development_clustering.py)

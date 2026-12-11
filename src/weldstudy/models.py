@@ -17,14 +17,18 @@ LAYER3_FEATURE_DIM = 256
 class SpatialGate(nn.Module):
     """CBAM spatial equation (Woo et al., 2018, Eq. 3)."""
 
-    def __init__(self, *, padding_mode: SpatialPadding = "zeros") -> None:
+    def __init__(self, *, padding_mode: SpatialPadding = "zeros", mean_centered: bool = False) -> None:
         super().__init__()
         self.conv = nn.Conv2d(2, 1, kernel_size=7, padding=3, padding_mode=padding_mode, bias=False)
+        self.mean_centered = mean_centered
 
     def attention_map(self, features: Tensor) -> Tensor:
         mean = features.mean(dim=1, keepdim=True)
         maximum = features.amax(dim=1, keepdim=True)
-        return self.conv(torch.cat((mean, maximum), dim=1)).sigmoid()
+        weights = self.conv(torch.cat((mean, maximum), dim=1)).sigmoid()
+        if self.mean_centered:
+            return 1 + (weights - weights.mean(dim=(-2, -1), keepdim=True))
+        return weights
 
     def forward(self, features: Tensor) -> Tensor:
         return features * self.attention_map(features)
@@ -102,6 +106,7 @@ def paired_models(
     initialization_seed: int,
     weights: ResNet18_Weights | None = None,
     padding_mode: SpatialPadding = "zeros",
+    mean_centered: bool = False,
 ) -> tuple[SimCLRModel, SimCLRModel]:
     """Initialize the shared parameters once, then give each model its own copy."""
     if attention_at not in ("layer3", "layer4"):
@@ -110,10 +115,8 @@ def paired_models(
         torch.random.default_generator.manual_seed(initialization_seed)
         baseline = SimCLRModel(hidden_dim, projection_dim, weights)
         attention = deepcopy(baseline)
-        if attention_at == "layer3":
-            attention.after_layer3 = SpatialGate(padding_mode=padding_mode)
-        else:
-            attention.after_layer4 = SpatialGate(padding_mode=padding_mode)
+        gate = SpatialGate(padding_mode=padding_mode, mean_centered=mean_centered)
+        setattr(attention, f"after_{attention_at}", gate)
     return baseline, attention
 
 

@@ -42,3 +42,26 @@ class SpatialPaddingTest(unittest.TestCase):
             self.assertEqual(a.state_dict().keys(), b.state_dict().keys())
             for name, param in a.state_dict().items():
                 torch.testing.assert_close(param, b.state_dict()[name], rtol=0, atol=0)
+
+    def test_centering_keeps_relative_spatial_response_and_unit_mean(self):
+        gate = SpatialGate(mean_centered=True)
+        original = SpatialGate()
+        with torch.no_grad():
+            gate.conv.weight.fill_(0.01)
+            original.load_state_dict(gate.state_dict())
+        image = torch.arange(24, dtype=torch.float32).reshape(1, 1, 4, 6) / 24
+        features = torch.cat([image, image.flip(-1) + 0.5]).requires_grad_()
+        weights = gate.attention_map(features)
+        old = original.attention_map(features)
+        torch.testing.assert_close(weights.mean((-2, -1)), torch.ones(2, 1))
+        torch.testing.assert_close(weights - weights[..., :1, :1], old - old[..., :1, :1])
+        gate(features).square().sum().backward()
+        self.assertGreater(gate.conv.weight.grad.norm().item(), 0)
+        self.assertTrue(torch.isfinite(features.grad).all().item())
+
+    def test_centered_constant_response_is_identity(self):
+        gate = SpatialGate(mean_centered=True)
+        with torch.no_grad():
+            gate.conv.weight.zero_()
+        features = torch.arange(24, dtype=torch.float32).reshape(1, 1, 4, 6)
+        torch.testing.assert_close(gate(features), features, rtol=0, atol=0)
