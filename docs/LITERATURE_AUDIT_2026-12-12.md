@@ -1,10 +1,12 @@
 # 2026-12-12 文献与引用复核
 
-[研究台账](literature.json)与 [BibTeX](../paper/references.bib) 均含 **36 篇论文及 1 份 DICOM 技术资料**。[正文](../paper/main.tex)实际引用 26 篇论文及该技术资料。另有 8 项焊接术语资料单独登记。此次逐项核对后，全部论文均能定位到相符的出版记录，未发现虚构条目。文献存在、访问全文、核验实验细节与复现实验分别记录。
+[研究台账](literature.json)与 [BibTeX](../paper/references.bib) 均含 **37 篇论文及 1 份 DICOM 技术资料**。[正文](../paper/main.tex)实际引用 27 篇论文及该技术资料。另有 8 项焊接术语资料单独登记。此次逐项核对后，全部论文均能定位到相符的出版记录，未发现虚构条目。文献存在、访问全文、核验实验细节与复现实验分别记录。
 
 ## 核查过程
 
-1. 由标识找原文。23 篇已登记 DOI 的论文逐条对照 Crossref 和 OpenAlex 的题名、作者顺序及年份，结合出版页面核对卷期、文章号或会议页码。两家索引可共享上游数据。其他 13 篇按会议、期刊记录和相应预印本或期刊导出数据核对。引用年份按所引版本记录。
+12/12 的训练步数对照补入 L37。会议条目与作者主页的题名和 16 名作者署名顺序相符，卷号及页码来自会议导出。只新增这篇论文，原 36 篇的在线查阅范围沿用下列初查记录。新增条目的使用范围见[方法对照](RELATED_WORK.md#焊缝形态空间加权与开发反馈)。
+
+1. 由标识找原文。23 篇已登记 DOI 的论文逐条对照 Crossref 和 OpenAlex 的题名、作者顺序及年份，结合出版页面核对卷期、文章号或会议页码。两家索引可共享上游数据。初次核查的其他 13 篇按会议、期刊记录和相应预印本或期刊导出数据核对。引用年份按所引版本记录。
 2. 由稿件反查。将原有条目和本次新增的 L35、L36 从 BibTeX 反查至台账，检查题名、作者、年份、标识、引用键和实际排出的文献。检查同一研究的出版版与预印本，避免重复计篇。未因书目核对而提高原有阅读深度。
 3. 核查引用用途。重新对照[六篇讨论文献](RELATED_WORK.md#焊缝形态空间加权与开发反馈)，区分监督二分类、局部分割后分类、异常类别发现和整图聚类。此前单独保留的 L06、L13–L17 依本次全库请求一并复查。
 4. 23 个 DOI 的 OpenAlex 记录中撤稿标记均为假。该项反映查询时索引状态，覆盖范围限于这 23 条。其余文献没有据此作撤稿判断。原始网页、论文和检索缓存未纳入公开仓库。
@@ -59,10 +61,11 @@
 | L34 | Complementary tensor-driven image coherence diffusion for oriented structure enhancement · EURASIP Journal on Advances in Signal Processing 2011:70 | 是 | [出版记录](https://doi.org/10.1186/1687-6180-2011-70) · [Crossref](https://api.crossref.org/works/10.1186/1687-6180-2011-70) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1186/1687-6180-2011-70) | 出版页依次署名 Zhang Hong-mei、Wan Ming-xi、Bian Zheng-zhong，见下文 |
 | L35 | Unsupervised weld defect classification in radiographic images using multivariate generalized Gaussian mixture model with exact computation of mean and shape parameters · Computers in Industry 108, 132–149 | 是 | [出版记录](https://www.sciencedirect.com/science/article/abs/pii/S0166361518305967) · [CRTI](https://library.crti.dz/jr2606/abstract) · [Crossref](https://api.crossref.org/works/10.1016/j.compind.2019.02.010) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1016/j.compind.2019.02.010) | 摘要及实验节选，分割后四类无监督分类 |
 | L36 | On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation · Journal of Machine Learning Research 11(70), 2079–2107 | 是 | [出版记录](https://www.jmlr.org/papers/v11/cawley10a.html) · [期刊导出](https://www.jmlr.org/papers/v11/cawley10a.bib) | JMLR 11(70) 与期刊导出，模型选择偏差 |
+| L37 | Accounting for Variance in Machine Learning Benchmarks · Proceedings of Machine Learning and Systems 3, 747–769 | 是 | [会议条目](https://proceedings.mlsys.org/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html) · [会议导出](https://proceedings.mlsys.org/paper_files/paper/363-/bibtex) · [作者主页](https://bouthilx.github.io/publication/2021-04-07-accounting-for-variance) · [会议论文](https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf) | 比较训练流程的变异来源，区分训练时长和独立重复 |
 
 ## 术语及技术资料
 
-下列资料单独说明。STD01 用于辨认来源字段。A01–A08 登记在[术语表](ANNOTATION_REFERENCES.md)，不计入 36 篇论文，也不构成数据集采用某项工业标准的证据。ISO 的核查限于公开目录及摘要。
+下列资料单独说明。STD01 用于辨认来源字段。A01–A08 登记在[术语表](ANNOTATION_REFERENCES.md)，不计入 37 篇论文，也不构成数据集采用某项工业标准的证据。ISO 的核查限于公开目录及摘要。
 
 | 编号 | 来源 | 本次核对 |
 |---|---|---|

@@ -1333,6 +1333,39 @@
     }
   },
   {
+    "id": "L37",
+    "key": "bouthillier2021variance",
+    "title": "Accounting for Variance in Machine Learning Benchmarks",
+    "authors": "Xavier Bouthillier; Pierre Delaunay; Mirko Bronzi; Assya Trofimov; Brennan Nichyporuk; Justin Szeto; Nazanin Mohammadi Sepahvand; Edward Raff; Kanika Madan; Vikram Voleti; Samira Ebrahimi Kahou; Vincent Michalski; Tal Arbel; Chris Pal; Gael Varoquaux; Pascal Vincent",
+    "year": 2021,
+    "venue": "Proceedings of Machine Learning and Systems 3, 747–769",
+    "identifier": "MLSys 2021, 3, 747–769",
+    "url": "https://proceedings.mlsys.org/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+    "task": "训练流程中的随机性对算法比较的影响",
+    "data": "五个深度学习任务与网络组合",
+    "method": "考察数据抽样、权重初始化和超参数选择等因素带来的波动，讨论给定计算预算下的比较方法。",
+    "metrics": "方法比较的估计波动与判断改进时的错误率",
+    "limitation": "未对本项目的缺陷 ARI、所需训练步数或所需种子数作出估计。",
+    "our_difference": "固定图像和配对种子比较两个训练时点，分别报告逐种子变化与查询记录组重抽范围。",
+    "verification": "MLSys 会议条目、会议 BibTeX、作者主页、论文摘要及正文第 2、8–10 页有关变异来源和算法比较的段落。",
+    "evidence": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
+    "verified_date": "2026-12-12",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "训练时长、随机重复与查询组变动的区别。",
+    "further_access": "定向查阅方法与建议，未复现文中实验。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "会议条目": "https://proceedings.mlsys.org/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+        "会议导出": "https://proceedings.mlsys.org/paper_files/paper/363-/bibtex",
+        "作者主页": "https://bouthilx.github.io/publication/2021-04-07-accounting-for-variance",
+        "会议论文": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf"
+      },
+      "note": "逐项核对题名、16 位作者及顺序、卷号、年份和页码。页码取自会议导出的 BibTeX。"
+    }
+  },
+  {
     "id": "STD01",
     "key": "dicom2024dpart3",
     "title": "DICOM PS3.3 2024d: Information Object Definitions",
