@@ -1,6 +1,8 @@
-# 文献整理与访问状态 · 更新于2026-12-12
+# 文献整理与访问状态 · 更新于2026-12-13
 
-**12/12 追加 L37。** [Bouthillier 等的 MLSys 论文](https://proceedings.mlsys.org/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html)讨论算法比较的变异来源。以[会议导出](https://proceedings.mlsys.org/paper_files/paper/363-/bibtex)核对 2021 年第 3 卷 747–769 页，逐位比对[作者主页](https://bouthilx.github.io/publication/2021-04-07-accounting-for-variance)及会议条目的 16 人署名。定向查阅[会议论文](https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf)的摘要、PDF 第 2、8–10 页有关随机性和评价方法的段落。用于区分单次训练的更新步数和多次训练的波动。本项目没有复现文中五个案例，也未据此指定最低种子数。当前为 37 篇论文和 1 份技术资料。
+**12/13 增补 L38。** [Holm 的期刊卷期目录](https://www.jstor.org/stable/i412579)列出第 6 卷第 2 期、第 65–70 页、作者和[论文稳定条目](https://www.jstor.org/stable/4615733)。[日本国立国会图书馆书目](https://ndlsearch.ndl.go.jp/en/books/R100000136-I1572543024862166272)用于交叉核对题名、年代和页码。校正步骤另对照 [R 文档](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html)及[实现](https://raw.githubusercontent.com/wch/r-source/trunk/src/library/stats/R/p.adjust.R)。只登记书目及方法核对。台账现有 38 篇论文和 1 份技术资料。[新比较](DEVELOPMENT_ATTENTION_SEEDS_PROTOCOL_2026-12-13.md)的二项尾概率另按[软件定义](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html)对照，软件文档不计论文。
+
+**12/12 追加 L37。** [Bouthillier 等的 MLSys 论文](https://proceedings.mlsys.org/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html)讨论算法比较的变异来源。以[会议导出](https://proceedings.mlsys.org/paper_files/paper/363-/bibtex)核对 2021 年第 3 卷 747–769 页，逐位比对[作者主页](https://bouthilx.github.io/publication/2021-04-07-accounting-for-variance)及会议条目的 16 人署名。定向查阅[会议论文](https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf)的摘要、PDF 第 2、8–10 页有关随机性和评价方法的段落。用于区分单次训练的更新步数和多次训练的波动。本项目没有复现文中五个案例，也未据此指定最低种子数。当时为 37 篇论文和 1 份技术资料。
 
 **12/12 补充软件来源。** [RC-DEV-PRE](DEVELOPMENT_FROZEN_REFERENCE_2026-12-12.md)采用 L06 所述残差网络架构。权重枚举、三通道标准化与分类默认裁剪见 [TorchVision ResNet18 官方说明](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18)。项目使用 0.29.2 版本，保留完整画幅。模型文档单列在 L06 的实现记录与论文脚注中，书目条目数和原文查阅范围不变。
 

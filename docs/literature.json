@@ -1366,6 +1366,39 @@
     }
   },
   {
+    "id": "L38",
+    "key": "holm1979sequential",
+    "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+    "authors": "Sture Holm",
+    "year": 1979,
+    "venue": "Scandinavian Journal of Statistics 6(2), 65–70",
+    "identifier": "JSTOR 4615733",
+    "url": "https://www.jstor.org/stable/4615733",
+    "task": "同一组多项假设检验的家族错误率控制",
+    "data": "统计方法文献",
+    "method": "按由小到大的 p 值顺序作逐步校正。",
+    "metrics": "家族错误率",
+    "limitation": "不能消除反复查看开发数据后形成研究问题的选择偏差。",
+    "our_difference": "本轮只对预先列出的 14 个联合方向作校正，两个开发范围均须满足方向条件。",
+    "verification": "核对 JSTOR 卷期目录和日本国立国会图书馆书目，另查 R 的 p.adjust 文档与 holm 分支的实现。",
+    "evidence": "https://www.jstor.org/stable/i412579",
+    "verified_date": "2026-12-13",
+    "core_review": false,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "多重比较方法及其应用范围。",
+    "further_access": "核对书目和校正算法，未按通读原文登记。",
+    "bibliographic_check": {
+      "date": "2026-12-13",
+      "sources": {
+        "卷期目录": "https://www.jstor.org/stable/i412579",
+        "图书馆书目": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1572543024862166272",
+        "R 文档": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+        "R 源码镜像": "https://raw.githubusercontent.com/wch/r-source/trunk/src/library/stats/R/p.adjust.R"
+      },
+      "note": "卷、期、作者、题名、页码及稳定条目标识由卷期目录核对。以图书馆书目核对题名、年代和页码。"
+    }
+  },
+  {
     "id": "STD01",
     "key": "dicom2024dpart3",
     "title": "DICOM PS3.3 2024d: Information Object Definitions",
