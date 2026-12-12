@@ -38,7 +38,16 @@
         "observed": "Channel and spatial attention are compared in a binary classification network; analyses include features, salient pixels and defective/non-defective feature clusters",
         "project_inference": "Motivates testing spatial weighting in target-domain label-masked multiclass clustering at controlled training sizes; neither a new attention module nor field-wide priority is claimed"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.sciencedirect.com/science/article/abs/pii/S0957417425000089",
+        "Crossref": "https://api.crossref.org/works/10.1016/j.eswa.2025.126386",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1016/j.eswa.2025.126386"
+      },
+      "note": "监督二分类，注意力比较与训练组成"
+    }
   },
   {
     "id": "L02",
@@ -86,7 +95,15 @@
         "observed": "以预训练中层特征比较整图均值、最大Hausdorff距离与局部加权；§4.3另用已知正常图像估算局部权重。",
         "project_use": "区分图内局部特征权重、训练样本权重和正常身份辅助。分折拟合局部参考库与中心。"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content/WACV2023/html/Sohn_Anomaly_Clustering_Grouping_Images_Into_Coherent_Clusters_of_Anomaly_Types_WACV_2023_paper.html",
+        "arXiv": "https://arxiv.org/abs/2112.11573"
+      },
+      "note": "WACV 2023 版，局部特征权重及正常样本先验"
+    }
   },
   {
     "id": "L03",
@@ -119,7 +136,16 @@
         "project_use": "类别与分区是不同因素，保留既有阅读深度",
         "review_context": "split_class_composition_review"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://doi.org/10.53375/ijecer.2023.320",
+        "Crossref": "https://api.crossref.org/works/10.53375/ijecer.2023.320",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.53375/ijecer.2023.320"
+      },
+      "note": "期刊卷期、作者及页码"
+    }
   },
   {
     "id": "L04",
@@ -152,7 +178,16 @@
         "project_use": "引用明确训练人群及Table 1，不以矛盾表列推定缺陷训练分配",
         "review_context": "split_class_composition_review"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.mdpi.com/2075-1702/13/9/836",
+        "Crossref": "https://api.crossref.org/works/10.3390/machines13090836",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.3390/machines13090836"
+      },
+      "note": "期刊卷期和文章号"
+    }
   },
   {
     "id": "L05",
@@ -160,7 +195,7 @@
     "title": "CBAM: Convolutional Block Attention Module",
     "authors": "Sanghyun Woo; Jongchan Park; Joon-Young Lee; In So Kweon",
     "year": 2018,
-    "venue": "ECCV 2018",
+    "venue": "ECCV 2018, 3–19",
     "identifier": "arXiv:1807.06521",
     "url": "https://arxiv.org/abs/1807.06521",
     "task": "图像识别与检测的注意力模块",
@@ -193,7 +228,15 @@
         "observed": "Channel mean and max maps are concatenated before a 7-by-7 convolution and a sigmoid spatial mask",
         "project_inference": "Use the spatial equation with a bias-free convolution at one stage output. Layer3 and layer4 are project candidates for a paired comparison"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Sanghyun_Woo_Convolutional_Block_Attention_ECCV_2018_paper.php",
+        "arXiv": "https://arxiv.org/abs/1807.06521"
+      },
+      "note": "ECVA 会议版页码，姓名采用首页顺序"
+    }
   },
   {
     "id": "L06",
@@ -201,7 +244,7 @@
     "title": "Deep Residual Learning for Image Recognition",
     "authors": "Kaiming He; Xiangyu Zhang; Shaoqing Ren; Jian Sun",
     "year": 2016,
-    "venue": "CVPR 2016",
+    "venue": "CVPR 2016, 770–778",
     "identifier": "arXiv:1512.03385",
     "url": "https://arxiv.org/abs/1512.03385",
     "task": "残差图像识别网络",
@@ -216,7 +259,15 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。"
+    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+        "arXiv": "https://arxiv.org/abs/1512.03385"
+      },
+      "note": "CVF 会议版与预印本"
+    }
   },
   {
     "id": "L07",
@@ -271,7 +322,15 @@
         "observed": "同图增强构成正对。作者对自然图像预训练考察温度、增强、批量及训练时长。",
         "project_use": "参数变化应按相同数据与计算口径配对检验，焊缝缺陷聚类结果须另行测量。"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://proceedings.mlr.press/v119/chen20j.html",
+        "arXiv": "https://arxiv.org/abs/2002.05709"
+      },
+      "note": "PMLR 119，训练与评价阶段分开"
+    }
   },
   {
     "id": "L08",
@@ -279,7 +338,7 @@
     "title": "Momentum Contrast for Unsupervised Visual Representation Learning",
     "authors": "Kaiming He; Haoqi Fan; Yuxin Wu; Saining Xie; Ross Girshick",
     "year": 2020,
-    "venue": "CVPR 2020",
+    "venue": "CVPR 2020, 9729–9738",
     "identifier": "arXiv:1911.05722",
     "url": "https://arxiv.org/abs/1911.05722",
     "task": "对比自监督表示学习",
@@ -294,7 +353,15 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content_CVPR_2020/html/He_Momentum_Contrast_for_Unsupervised_Visual_Representation_Learning_CVPR_2020_paper.html",
+        "arXiv": "https://arxiv.org/abs/1911.05722"
+      },
+      "note": "CVF 会议版与预印本"
+    }
   },
   {
     "id": "L09",
@@ -327,7 +394,15 @@
         "project_use": "区分聚类驱动学习与SimCLR后聚类；不把后接K-means称新深度聚类算法",
         "access": "PMLR PDF相关正文可读"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://proceedings.mlr.press/v48/xieb16.html",
+        "arXiv": "https://arxiv.org/abs/1511.06335"
+      },
+      "note": "PMLR 48，页码 478–487"
+    }
   },
   {
     "id": "L10",
@@ -335,7 +410,7 @@
     "title": "Deep Clustering for Unsupervised Learning of Visual Features",
     "authors": "Mathilde Caron; Piotr Bojanowski; Armand Joulin; Matthijs Douze",
     "year": 2018,
-    "venue": "ECCV 2018",
+    "venue": "ECCV 2018, 132–149",
     "identifier": "arXiv:1807.05520",
     "url": "https://arxiv.org/abs/1807.05520",
     "task": "聚类驱动无监督表示学习",
@@ -360,7 +435,15 @@
         "project_use": "伪标签不等于数据集参考标签；适配对照需独立记录训练目标和允许拟合范围",
         "access": "CVF PDF直开403；arXiv相关正文可读"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Mathilde_Caron_Deep_Clustering_for_ECCV_2018_paper.php",
+        "arXiv": "https://arxiv.org/abs/1807.05520"
+      },
+      "note": "ECVA 会议版页码"
+    }
   },
   {
     "id": "L11",
@@ -383,7 +466,16 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。"
+    "further_access": "按实际研究需要与权限核验；不擅自宣称全文精读。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://aclanthology.org/2021.repl4nlp-1.31/",
+        "Crossref": "https://api.crossref.org/works/10.18653/v1/2021.repl4nlp-1.31",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.repl4nlp-1.31"
+      },
+      "note": "ACL Anthology 会议录"
+    }
   },
   {
     "id": "L12",
@@ -417,7 +509,16 @@
         "project_use": "保留先前指定章节和表格记录，本轮不新增逐类数量",
         "review_context": "split_class_composition_review"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.sciencedirect.com/science/article/pii/S1474034623000915",
+        "Crossref": "https://api.crossref.org/works/10.1016/j.aei.2023.101963",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1016/j.aei.2023.101963"
+      },
+      "note": "出版条目，原机构链接访问受限"
+    }
   },
   {
     "id": "L13",
@@ -440,7 +541,15 @@
     "verified_date": "2026-11-22",
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。"
+    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://proceedings.mlr.press/v119/wang20k.html",
+        "arXiv": "https://arxiv.org/abs/2005.10242"
+      },
+      "note": "PMLR 119，页码 9929–9939"
+    }
   },
   {
     "id": "L14",
@@ -463,7 +572,15 @@
     "verified_date": "2026-11-22",
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。"
+    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://proceedings.neurips.cc/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html",
+        "arXiv": "https://arxiv.org/abs/1810.03292"
+      },
+      "note": "NeurIPS 第 31 卷"
+    }
   },
   {
     "id": "L15",
@@ -471,7 +588,7 @@
     "title": "Shortcut Learning in Deep Neural Networks",
     "authors": "Robert Geirhos; Jörn-Henrik Jacobsen; Claudio Michaelis; Richard Zemel; Wieland Brendel; Matthias Bethge; Felix A. Wichmann",
     "year": 2020,
-    "venue": "Nature Machine Intelligence; perspective",
+    "venue": "Nature Machine Intelligence 2(11), 665–673",
     "identifier": "10.1038/s42256-020-00257-z",
     "url": "https://arxiv.org/abs/2004.07780",
     "task": "捷径学习与泛化问题的观点分析",
@@ -486,15 +603,25 @@
     "verified_date": "2026-11-22",
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。"
+    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "作者稿": "https://arxiv.org/abs/2004.07780",
+        "Crossref": "https://api.crossref.org/works/10.1038/s42256-020-00257-z",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1038/s42256-020-00257-z",
+        "arXiv": "https://arxiv.org/abs/2004.07780"
+      },
+      "note": "期刊卷期和页码，作者稿另列"
+    }
   },
   {
     "id": "L16",
     "key": "fong2017perturbation",
     "title": "Interpretable Explanations of Black Boxes by Meaningful Perturbation",
-    "authors": "Ruth Fong; Andrea Vedaldi",
+    "authors": "Ruth C. Fong; Andrea Vedaldi",
     "year": 2017,
-    "venue": "ICCV 2017",
+    "venue": "ICCV 2017, 3449–3457 (IEEE)",
     "identifier": "10.1109/ICCV.2017.371; arXiv:1704.03296",
     "url": "https://arxiv.org/abs/1704.03296",
     "task": "基于扰动的模型解释",
@@ -509,7 +636,17 @@
     "verified_date": "2026-11-22",
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。"
+    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Fong_Interpretable_Explanations_of_ICCV_2017_paper.pdf",
+        "Crossref": "https://api.crossref.org/works/10.1109/ICCV.2017.371",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1109/ICCV.2017.371",
+        "arXiv": "https://arxiv.org/abs/1704.03296"
+      },
+      "note": "会议首页为 Ruth C. Fong，页码按 IEEE 登记"
+    }
   },
   {
     "id": "L17",
@@ -532,7 +669,15 @@
     "verified_date": "2026-11-22",
     "organization_status": "已完成基础整理",
     "organization_scope": "已记录现有书目信息、任务、数据、方法、指标、局限和本研究关系；此状态不代表全文精读或全部实验细节已核验。",
-    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。"
+    "further_access": "用户要求不再访问；保留既有核验深度，未核实内容保持待核。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://jmlr.org/papers/v11/vinh10a.html",
+        "期刊导出": "https://www.jmlr.org/papers/v11/vinh10a.bib"
+      },
+      "note": "JMLR 11(95) 及期刊导出"
+    }
   },
   {
     "id": "L18",
@@ -566,7 +711,16 @@
         "project_use": "稀有类别不自动删除；Quantity不当独立焊口数，不混用总数",
         "review_context": "split_class_composition_review"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.tandfonline.com/doi/full/10.1080/10589759.2025.2595520",
+        "Crossref": "https://api.crossref.org/works/10.1080/10589759.2025.2595520",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1080/10589759.2025.2595520"
+      },
+      "note": "采用 2025 年在线发表时间"
+    }
   },
   {
     "id": "L19",
@@ -600,7 +754,16 @@
         "project_use": "模拟缺陷是其方法机制，不是本项目新增真实观测",
         "review_context": "split_class_composition_review"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.sciencedirect.com/science/article/pii/S1526612526000794",
+        "Crossref": "https://api.crossref.org/works/10.1016/j.jmapro.2026.01.059",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1016/j.jmapro.2026.01.059"
+      },
+      "note": "第 160 卷，429–441 页"
+    }
   },
   {
     "id": "L20",
@@ -633,7 +796,15 @@
         "observed": "表9对照是否加入有标签异常集，MVTec AD的ARI为0.526（加入）与0.506（不加）。",
         "project_use": "将预测区域作为候选输入；使用XML框或带类别的辅助样本会改变当前监督条件。"
       }
-    ]
+    ],
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content/CVPR2025/html/Huang_AnomalyNCD_Towards_Novel_Anomaly_Class_Discovery_in_Industrial_Scenarios_CVPR_2025_paper.html",
+        "arXiv": "https://arxiv.org/abs/2410.14379"
+      },
+      "note": "会议版和预印本，区分辅助标注条件"
+    }
   },
   {
     "id": "L21",
@@ -656,7 +827,16 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
-    "further_access": "本次未下载数据、运行作者代码或复现性能"
+    "further_access": "本次未下载数据、运行作者代码或复现性能",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "PMC": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11079250/",
+        "Crossref": "https://api.crossref.org/works/10.1016/j.heliyon.2024.e30590",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1016/j.heliyon.2024.e30590"
+      },
+      "note": "PMC 期刊记录和文章号"
+    }
   },
   {
     "id": "L22",
@@ -664,7 +844,7 @@
     "title": "Weld-CNN: Advancing non-destructive testing with a hybrid deep learning model for weld defect detection",
     "authors": "Ngo Thi Hoa; Tang Ha Minh Quan; Quoc Bao Diep",
     "year": 2025,
-    "venue": "Advances in Mechanical Engineering; first published 31 May 2025",
+    "venue": "Advances in Mechanical Engineering 17(5), 16878132251341615",
     "identifier": "10.1177/16878132251341615",
     "url": "https://journals.sagepub.com/doi/abs/10.1177/16878132251341615",
     "task": "焊缝射线图像四类监督分类",
@@ -679,7 +859,16 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
-    "further_access": "本次未下载数据、运行作者代码或复现性能"
+    "further_access": "本次未下载数据、运行作者代码或复现性能",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://journals.sagepub.com/doi/10.1177/16878132251341615",
+        "Crossref": "https://api.crossref.org/works/10.1177/16878132251341615",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1177/16878132251341615"
+      },
+      "note": "第 17 卷第 5 期，采用期刊作者顺序"
+    }
   },
   {
     "id": "L23",
@@ -702,7 +891,16 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
-    "further_access": "本次未下载数据、运行作者代码或复现性能"
+    "further_access": "本次未下载数据、运行作者代码或复现性能",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.mdpi.com/1424-8220/25/22/7024",
+        "Crossref": "https://api.crossref.org/works/10.3390/s25227024",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.3390/s25227024"
+      },
+      "note": "第 25 卷第 22 期和文章号"
+    }
   },
   {
     "id": "L24",
@@ -725,7 +923,16 @@
     "core_review": false,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、训练人群及分区定向对照，不代表全文精读或复现",
-    "further_access": "本次未下载数据、运行作者代码或复现性能"
+    "further_access": "本次未下载数据、运行作者代码或复现性能",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.mdpi.com/2079-6412/15/7/808",
+        "Crossref": "https://api.crossref.org/works/10.3390/coatings15070808",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.3390/coatings15070808"
+      },
+      "note": "第 15 卷第 7 期和文章号"
+    }
   },
   {
     "id": "L25",
@@ -748,7 +955,16 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
-    "further_access": "本次未运行作者代码或复现实验"
+    "further_access": "本次未运行作者代码或复现实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://link.springer.com/article/10.1007/s40194-022-01257-w",
+        "Crossref": "https://api.crossref.org/works/10.1007/s40194-022-01257-w",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1007/s40194-022-01257-w"
+      },
+      "note": "Springer 期刊记录和页码"
+    }
   },
   {
     "id": "L26",
@@ -771,7 +987,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
-    "further_access": "本次未运行作者代码或复现实验"
+    "further_access": "本次未运行作者代码或复现实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content/CVPR2024W/VAND/html/Ardelean_Blind_Localization_and_Clustering_of_Anomalies_in_Textures_CVPRW_2024_paper.html",
+        "Crossref": "https://api.crossref.org/works/10.1109/CVPRW63382.2024.00394",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1109/CVPRW63382.2024.00394",
+        "arXiv": "https://arxiv.org/abs/2404.12246"
+      },
+      "note": "CVPR Workshops，非主会论文"
+    }
   },
   {
     "id": "L27",
@@ -794,7 +1020,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
-    "further_access": "本次未运行作者代码或复现实验"
+    "further_access": "本次未运行作者代码或复现实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content/CVPR2021/html/Wang_Dense_Contrastive_Learning_for_Self-Supervised_Visual_Pre-Training_CVPR_2021_paper.html",
+        "Crossref": "https://api.crossref.org/works/10.1109/CVPR46437.2021.00304",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1109/CVPR46437.2021.00304",
+        "arXiv": "https://arxiv.org/abs/2011.09157"
+      },
+      "note": "采取 CVF 会议录页码，见下文差异"
+    }
   },
   {
     "id": "L28",
@@ -817,7 +1053,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、标签条件与指定方法和实验段落",
-    "further_access": "本次未运行作者代码或复现实验"
+    "further_access": "本次未运行作者代码或复现实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.sciencedirect.com/science/article/pii/S0031320325004807",
+        "Crossref": "https://api.crossref.org/works/10.1016/j.patcog.2025.111820",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1016/j.patcog.2025.111820",
+        "arXiv": "https://arxiv.org/abs/2307.12540v2"
+      },
+      "note": "按期刊 2026 年卷期引用，表 8 单列作者稿版本"
+    }
   },
   {
     "id": "L29",
@@ -840,7 +1086,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、任务、标签条件、指定方法与消融结果，以及公开模块的前向结构",
-    "further_access": "未运行作者的完整分割网络或复现实验"
+    "further_access": "未运行作者的完整分割网络或复现实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_SCSegamba_Lightweight_Structure-Aware_Vision_Mamba_for_Crack_Segmentation_in_Structures_CVPR_2025_paper.html",
+        "Crossref": "https://api.crossref.org/works/10.1109/CVPR52734.2025.02738",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1109/CVPR52734.2025.02738",
+        "arXiv": "https://arxiv.org/abs/2503.01113"
+      },
+      "note": "CVF 会议版与预印本"
+    }
   },
   {
     "id": "L30",
@@ -863,7 +1119,15 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、局部对应思路与像素聚类的评价规则",
-    "further_access": "未下载预训练权重或复现实验"
+    "further_access": "未下载预训练权重或复现实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "ICLR 会议稿": "https://openreview.net/pdf?id=SaKO6z6Hl0c",
+        "arXiv": "https://arxiv.org/abs/2203.08414"
+      },
+      "note": "核对 ICLR 会议稿首页与预印本"
+    }
   },
   {
     "id": "L31",
@@ -886,7 +1150,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、互为近邻定义、对称归一化谱方法和连通性讨论",
-    "further_access": "未复现论文中的合成示例"
+    "further_access": "未复现论文中的合成示例",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://doi.org/10.1007/s11222-007-9033-z",
+        "Crossref": "https://api.crossref.org/works/10.1007/s11222-007-9033-z",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1007/s11222-007-9033-z",
+        "arXiv": "https://arxiv.org/abs/0711.0189"
+      },
+      "note": "期刊版和作者稿，保留姓氏前缀 von"
+    }
   },
   {
     "id": "L32",
@@ -894,7 +1168,7 @@
     "title": "Histograms of Oriented Gradients for Human Detection",
     "authors": "Navneet Dalal; Bill Triggs",
     "year": 2005,
-    "venue": "CVPR 2005",
+    "venue": "CVPR 2005, vol. 1, 886–893",
     "identifier": "10.1109/CVPR.2005.177",
     "url": "https://doi.org/10.1109/CVPR.2005.177",
     "task": "自然图像行人检测",
@@ -909,7 +1183,17 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、方向直方图、空间分格、归一化与原任务",
-    "further_access": "未运行原作者的行人检测实现"
+    "further_access": "未运行原作者的行人检测实现",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://ieeexplore.ieee.org/abstract/document/1467360/",
+        "作者稿": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf",
+        "Crossref": "https://api.crossref.org/works/10.1109/CVPR.2005.177",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1109/CVPR.2005.177"
+      },
+      "note": "作者稿核对全名，会议年见 IEEE 和 OpenAlex"
+    }
   },
   {
     "id": "L33",
@@ -932,7 +1216,16 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、典型形态与监督检测任务",
-    "further_access": "未复现目标检测训练"
+    "further_access": "未复现目标检测训练",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://doi.org/10.3390/ma18153646",
+        "Crossref": "https://api.crossref.org/works/10.3390/ma18153646",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.3390/ma18153646"
+      },
+      "note": "期刊文章号 3646"
+    }
   },
   {
     "id": "L34",
@@ -955,7 +1248,80 @@
     "core_review": true,
     "organization_status": "已完成基础整理",
     "organization_scope": "书目、局部结构张量与原任务",
-    "further_access": "未复现扩散增强实验"
+    "further_access": "未复现扩散增强实验",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://doi.org/10.1186/1687-6180-2011-70",
+        "Crossref": "https://api.crossref.org/works/10.1186/1687-6180-2011-70",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1186/1687-6180-2011-70"
+      },
+      "note": "出版页依次署名 Zhang Hong-mei、Wan Ming-xi、Bian Zheng-zhong，见下文"
+    }
+  },
+  {
+    "id": "L35",
+    "key": "nacereddine2019weld",
+    "title": "Unsupervised weld defect classification in radiographic images using multivariate generalized Gaussian mixture model with exact computation of mean and shape parameters",
+    "authors": "Nafaa Nacereddine; Aicha Baya Goumeidane; Djemel Ziou",
+    "year": 2019,
+    "venue": "Computers in Industry 108, 132–149",
+    "identifier": "10.1016/j.compind.2019.02.010",
+    "url": "https://doi.org/10.1016/j.compind.2019.02.010",
+    "task": "射线焊缝缺陷的无监督分类",
+    "data": "裂纹、气孔、未焊透和固体夹杂四类缺陷",
+    "method": "分割后提取八项几何形状特征，用多元广义高斯混合模型分类。",
+    "metrics": "论文报告分类率",
+    "limitation": "分割后的对象、类别数和指标均与整图缺陷 ARI 有别。",
+    "our_difference": "考察整幅或图像规则选区的深度特征，输出每图一个簇号。",
+    "verification": "Crossref、OpenAlex、出版社可见摘要与实验节选、CRTI 摘要。",
+    "evidence": "https://www.sciencedirect.com/science/article/abs/pii/S0166361518305967",
+    "verified_date": "2026-12-12",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "书目、处理顺序、四类缺陷与八项形态特征。",
+    "further_access": "仅按已核查范围使用，未复现实验。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.sciencedirect.com/science/article/abs/pii/S0166361518305967",
+        "CRTI": "https://library.crti.dz/jr2606/abstract",
+        "Crossref": "https://api.crossref.org/works/10.1016/j.compind.2019.02.010",
+        "OpenAlex": "https://api.openalex.org/works/https://doi.org/10.1016/j.compind.2019.02.010"
+      },
+      "note": "摘要及实验节选，分割后四类无监督分类"
+    }
+  },
+  {
+    "id": "L36",
+    "key": "cawley2010selection",
+    "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+    "authors": "Gavin C. Cawley; Nicola L. C. Talbot",
+    "year": 2010,
+    "venue": "Journal of Machine Learning Research 11(70), 2079–2107",
+    "identifier": "JMLR 11(70)",
+    "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+    "task": "有限样本下模型选择准则的过拟合和性能评价偏差",
+    "data": "以模型选择与性能评价为对象",
+    "method": "考察有限样本上选择准则的方差及反复优化带来的偏差。",
+    "metrics": "模型选择及泛化表现的估计偏差",
+    "limitation": "该研究不量化本库 ARI 的偏差。",
+    "our_difference": "如实区分历史主评价和反复使用开发图得到的探索性结果。",
+    "verification": "JMLR 卷期目录、条目、期刊 BibTeX、正文首页及摘要。",
+    "evidence": "https://jmlr.org/papers/volume11/cawley10a/cawley10a.pdf",
+    "verified_date": "2026-12-12",
+    "core_review": true,
+    "organization_status": "已完成基础整理",
+    "organization_scope": "研究问题、方差和选择偏差的关系。",
+    "further_access": "仅按已核查范围使用，未复现实验。",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "出版记录": "https://www.jmlr.org/papers/v11/cawley10a.html",
+        "期刊导出": "https://www.jmlr.org/papers/v11/cawley10a.bib"
+      },
+      "note": "JMLR 11(70) 与期刊导出，模型选择偏差"
+    }
   },
   {
     "id": "STD01",
@@ -978,6 +1344,13 @@
     "core_review": false,
     "organization_status": "已完成字段定义核对",
     "organization_scope": "技术资料，用于来源字段解释",
-    "further_access": "实际接收文件的对应结果见11/30来源调查"
+    "further_access": "实际接收文件的对应结果见11/30来源调查",
+    "bibliographic_check": {
+      "date": "2026-12-12",
+      "sources": {
+        "DICOM 版本目录": "https://dicom.nema.org/medical/dicom/2024d/output/chtml/part03/PS3.3.html"
+      },
+      "note": "PS3.3 2024d，固定版本技术资料"
+    }
   }
 ]

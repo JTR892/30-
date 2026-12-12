@@ -14,7 +14,7 @@
 \setlength{\parindent}{2em}\setlength{\parskip}{0.3em}\sloppy
 \title{有限训练样本下空间注意力对焊缝X射线图像\\无监督缺陷聚类的影响}
 \author{作者与单位待填写}
-\date{2026年12月11日}
+\date{2026年12月12日}
 \begin{document}\maketitle
 \begin{abstract}
 \textbf{目的}\quad 检验空间门控能否稳定提高焊缝X射线图像的缺陷聚类一致性，并区分特征空间中的同类邻近与聚类中心给出的全局分组。
@@ -26,11 +26,15 @@
 \section{引言}
 工业焊缝X射线图像的整图聚类需要把分属同一缺陷类型的图像归在一起。空间加权已用于焊缝监督二分类\cite{wang2025attention}和工业异常类型聚类\cite{sohn2023anomaly}。对整图聚类而言，门控可以改变两张图在特征空间中的距离，而簇分配还取决于哪些训练图用于拟合中心。本文考察在相同训练预算、配对初始化和同一批评价图上，末级空间门控相对基线的缺陷聚类增量能否在种子和中心拟合范围改变时保持方向。
 
+Nacereddine等在焊缝射线图像中先分割缺陷，再用八项几何形状特征和多元广义高斯混合模型区分裂纹、气孔、未焊透和固体夹杂四类缺陷\cite{nacereddine2019weld}。这项工作提示形态信息可能有助于缺陷分组。本文的观察单位是整张焊缝区域图像，自动选区也只改变特征汇总范围。两项研究的输入单位和评价指标不同。
+
 工业异常类型聚类已有按局部特征差异给图块赋权的方法\cite{sohn2023anomaly}，也有在纹理图像上结合盲定位与对比学习的方法\cite{ardelean2024blind}。UniFormaly 使用已知正常图建立参照，再汇聚异常分数较高的图块\cite{lee2026uniformaly}。在焊缝射线检测中，局部形态和邻近关系曾用于像素级监督分割的后处理\cite{tyystjarvi2022aerospace}。SCSegamba 在结构裂缝像素分割中以乘性瓶颈卷积保留局部形态信息\cite{liu2025scsegamba}，STEGO 则通过自监督特征对应学习像素语义分组\cite{hamilton2022stego}。DenseCL 通过跨视图局部对应学习适于下游检测和分割的表征\cite{wang2021densecl}。这些研究给出了不同空间单位的实验设计，本文评价的是整幅焊缝图像按缺陷类型分组。
 
 DEC\cite{xie2016dec}联合优化嵌入与软分配，DeepCluster\cite{caron2018deepcluster}通过聚类伪标签更新表示，AnomalyNCD\cite{huang2025anomalyncd}以掩膜引导异常类别学习。本文固定自监督训练终点，再改变用于拟合中心的训练图，使同一组编码器能够在不同中心下接受评价。训练图的构成同样取决于任务。Wang等\cite{wang2025attention}采用缺陷与无缺陷平衡的二分类数据，RIAWELC及其分类应用\cite{totino2023riawelc,palma2024weldcnn,hoa2025weldcnn}将无缺陷作为一个类别，异常检测可采用正常样本训练\cite{mahvelati2025flow}，检测研究则定位预先定义的五类或七类目标\cite{liang2025welddetr,zhang2025pressureweld}。据此，我们在同一最终队列上分别报告全体图像与具名缺陷子集的聚类一致性。
 
 同库主实验使用事前登记的最终评价回答门控能否稳定提高缺陷ARI。其后的开发侧分析考察同类缺陷是否更容易出现在彼此的近邻中，以及向固定中心分配后查询是否集中在少数簇。已有射线检测研究展示了未焊透和气孔的典型形态\cite{xue2025madet}，方向一致性可由局部结构张量刻画\cite{zhang2011coherence}，因此在开发侧进一步比较空间门控对梯度强度与方向结构的利用。互为近邻图只连接同时进入对方近邻列表的训练点，可在固定特征下比较按邻接关系和按质心形成的训练分组\cite{vonluxburg2007spectral}。另以缺陷框与相邻窗口的配对检索，检验已知位置能否带来额外的同类近邻。
+
+在有限样本上重复优化模型选择准则可能使性能估计偏高\cite{cawley2010selection}。本文将预先登记的同库主实验与使用过开发反馈的探索性对照分别报告。每轮先冻结预测再核对开发参考，这一顺序保留了当轮的比较规则。反复使用同一开发集仍会影响后续假设的选择。
 
 \section{数据与研究资格}
 \subsection{已执行的结构审计}
