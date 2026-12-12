@@ -253,6 +253,15 @@
     "metrics": "Top-1/Top-5 error 等",
     "limitation": "原始识别任务结果不代表本机训练速度或焊缝聚类有效性",
     "our_difference": "选择 ResNet18 作为受控骨干；预训练权重版本与监督来源须披露",
+    "implementation_reference": {
+      "experiment": "RC-DEV-PRE",
+      "date": "2026-12-12",
+      "source": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18",
+      "framework": "TorchVision 0.29.2",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "supervision": "ImageNet-1K 分类监督",
+      "use": "仅作训练侧开发参照。保留 256×384 画幅，冻结到第三阶段，主参照使用官方通道标准化，另保留原量纲。"
+    },
     "verification": "arXiv 元数据/摘要已核对；不引用未核查的实验数值",
     "evidence": "arXiv:1512.03385，2015 预印本、2016 会议版",
     "verified_date": "2026-11-22",

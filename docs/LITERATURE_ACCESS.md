@@ -1,5 +1,7 @@
 # 文献整理与访问状态 · 更新于2026-12-12
 
+**12/12 补充软件来源。** [RC-DEV-PRE](DEVELOPMENT_FROZEN_REFERENCE_2026-12-12.md)采用 L06 所述残差网络架构。权重枚举、三通道标准化与分类默认裁剪见 [TorchVision ResNet18 官方说明](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18)。项目使用 0.29.2 版本，保留完整画幅。模型文档单列在 L06 的实现记录与论文脚注中，书目条目数和原文查阅范围不变。
+
 ## 12月12日　全库书目复核及开发反馈的文献依据
 
 本次按研究者提出的全库核查要求，将 L06 和 L13–L17 纳入书目复核，保留下列历史访问记录。现有 36 篇论文和 1 份 DICOM 技术资料。另核查术语表中的两条 ISO 目录和六页 TWI 网页。逐项来源、版本差异及可复算命令见[书目核查表](LITERATURE_AUDIT_2026-12-12.md)，本轮的六篇研究与实际任务见[方法对照](RELATED_WORK.md#焊缝形态空间加权与开发反馈)。
