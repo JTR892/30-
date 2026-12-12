@@ -2,6 +2,8 @@
 
 **在本库的具名缺陷评价图上，末级空间注意力相对 ResNet18 基线的聚类增量随训练种子和中心拟合用图改变方向，未观察到跨这些条件的一致提升。** [正式评价表2和表3](docs/RECEIPT_MAIN_RESULTS_2026-12-04.md#主指标与全部预定比较)
 
+**12/13 启动 RC-DEV-SEEDS。** 上轮自动选区在 128 步出现小幅优势，512 步方向反转。使用 32 组新随机数复验，同时检查局部训练、直接空间加权、温度和选区位置。只在训练侧开发图上进行。[五项问题与训练前登记](docs/DEVELOPMENT_ATTENTION_SEEDS_PROTOCOL_2026-12-13.md) · [本周核查](docs/progress/2026-12-07_to_2026-12-13.md)
+
 **12/12 新增表 8。固定训练图后，延长训练改善了对比任务，未改善自动选区下门控模型的平均缺陷聚类。** 在三折与扩大单组开发查询上，训练从 128 步延至 512 步，门控八类 ARI 分别变化 −0.01739、−0.00644，无门控分别变化 +0.01228、+0.01676。两模型的平均差由正转负。三折的整幅门控 ARI 上升，扩大单组下降。原正式结果仍按 276 步报告。
 
 [训练前登记](docs/DEVELOPMENT_ATTENTION_BUDGET_PROTOCOL_2026-12-12.md) · [表 8、训练损失与逐种子说明](docs/DEVELOPMENT_ATTENTION_BUDGET_2026-12-12.md) · [正式三档算术复核](docs/development_attention_budget_formal_20261212.csv) · [开发配对差](docs/development_attention_budget_contrasts_20261212.csv) · [公开核验](scripts/verify_attention_budget_counts.py)
