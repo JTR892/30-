@@ -1,5 +1,7 @@
 # v0.7实验登记与输出清单
 
+**12/13 新增训练侧 RC-DEV-KERNEL。** [推理与训练前登记](https://github.com/JTR892/30-/blob/9e68ac87db23a16410df5a12e2da15175003a8eb/docs/DEVELOPMENT_KERNEL_SCALE_PROTOCOL_2026-12-13.md)与[实现](../src/weldstudy/kernel_scale.py)固定原配方第 128 步、相同 32 组随机数和第四阶段。先复核旧快照在两个尺度的整幅读出、锚图中心和查询归属。通过后从头训练 3×3 模型，核对两项主比较和各自的常数、错位对照。训练前已固定[14 个方向](../src/weldstudy/kernel_statistics.py)，与上一轮的 14 项分开判断。
+
 **12/13 训练侧复验 RC-DEV-SEEDS 已完成。** [预先登记](https://github.com/JTR892/30-/blob/3ce6bffbe490c78c173dd938346da46bf299174f/docs/DEVELOPMENT_ATTENTION_SEEDS_PROTOCOL_2026-12-13.md)以 128 步同选区门控差为主。四个开发任务 × 32 组配对种子 × 3 种训练设置 × 2 种网络共 768 条轨迹。原设置取两个时点，局部训练与升温各取一个时点，共 1,024 个快照。16 种读出按任务和种子各拟合一次，共 2,048 次。615,936 个查询簇号和 3,079,680 个近邻位置复算相符。14 个方向均未复现。按[表 9 与判断规则](DEVELOPMENT_ATTENTION_SEEDS_2026-12-13.md)结束本轮，不增加 RC-M01 正式终点和 v0.7 独立来源训练数。
 
 **12/12 单列训练侧步数对照 RC-DEV-BUDGET。** [训练前登记](DEVELOPMENT_ATTENTION_BUDGET_PROTOCOL_2026-12-12.md)后，4 个折任务 × 3 个配对种子 × 2 种网络，从头训练 24 条轨迹，分别在 128 步和 512 步读出，优化器累计更新 12,288 次。每个时点按 3 个区域分别拟合 8 个中心。144 组拟合及近邻已封存重放，关联开发参考后计算 92 项配对差。自动选区的门控相对差随延长训练在两个范围都缩小，未满足预设条件。见[表 8 与复算](DEVELOPMENT_ATTENTION_BUDGET_2026-12-12.md)。这些条件使用 RC-M01 训练图，不增加 RC-M01 或下表 v0.7 的正式终点。
