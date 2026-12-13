@@ -1,0 +1,5 @@
+scope,fold,n,comparable,raster,multiple,overlap,overlap_any,separate,same_gate,same_tile,same_gate_raster,same_tile_raster,tiles,zero,all_zero,l1_gap,mean_dose
+threefold,fold1,51,51,51,16,1,1,50,0,0,0,0,1224,144,0,1.0132789611816406e-06,16.14388087647082
+threefold,fold2,71,71,71,20,1,3,68,0,0,0,0,1704,200,0,1.166015863418579e-06,16.783191789445283
+threefold,fold3,70,70,70,13,2,2,68,0,0,0,0,1680,232,0,1.430511474609375e-06,19.477946773632976
+expanded,fold1,1011,1011,1011,415,41,72,939,0,0,0,0,24264,32,0,5.770474672317505e-06,31.52897964826248
