@@ -1,0 +1,7 @@
+contrast,replicated,magnitude,expanded_always_higher,cross_small,cross_large,cross_every_large,retention,macro,practical
+CA128,0,0,0,1,0,0,1,0,0
+CB128,0,0,0,1,0,0,1,0,0
+BA128,0,0,0,1,0,0,1,1,0
+CA256,0,0,0,1,0,0,1,0,0
+CB256,0,0,0,1,0,0,1,1,0
+BA256,0,0,0,1,0,0,1,0,0
