@@ -1,5 +1,7 @@
 # v0.7实验登记与输出清单
 
+**12/13 登记并行的训练侧 [RC-DEV-LEARN 和 RC-DEV-LOOK](DEVELOPMENT_GATE_LEARNING_PROTOCOL_2026-12-13.md)。** 前者固定原空间卷积核的初值并训练骨干，检验门控核参加优化的增量。后者先生成原生门控图及全部 24 个输入区域的扰动响应，封存后再核对来源框。沿用表 10 的四个开发任务与 32 行配对随机数。新增 F 训练和 R 读出，同库正式表 2、3 的实验保持原样。登记时未启动本轮新训练和推理。
+
 **12/13 表 10 事后审视。** [学习与表征](ATTENTION_LEARNING_REVIEW_2026-12-13.md)复用 256 个门控终点、1,024 组读出变化及 1,792 组公开计数，保留两种尺寸与两项对照。原实验的训练、推理、中心拟合和正式评价次数均未增加。[固定初始核的训练对照](ATTENTION_LEARNING_CONTROL_DRAFT_2026-12-13.md)为草案，未作新实验登记。
 
 **12/13 完成训练侧 RC-DEV-KERNEL。** [推理与训练前登记](https://github.com/JTR892/30-/blob/9e68ac87db23a16410df5a12e2da15175003a8eb/docs/DEVELOPMENT_KERNEL_SCALE_PROTOCOL_2026-12-13.md)与[实现](../src/weldstudy/kernel_scale.py)固定原配方第 128 步、相同 32 组随机数和第四阶段。先复核旧快照在两个尺度的整幅读出、锚图中心和查询归属。通过后从头训练 3×3 模型，核对两项主比较和各自的常数、错位对照。训练前已固定[14 个方向](../src/weldstudy/kernel_statistics.py)，与上一轮的 14 项分开判断。[表 10](DEVELOPMENT_KERNEL_SCALE_2026-12-13.md)与[周核查补充](progress/W2_KERNEL_2026-12-13.md)列出实测结果。14 套读出、4 个任务、32 行随机数，合计 1,792 次拟合、538,944 个查询簇号，其中 512 次拟合复用上轮对照的特征并重新核验。[从公开计数复算](../scripts/verify_kernel_scale_counts.py)。
