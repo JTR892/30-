@@ -94,6 +94,13 @@
         "scope": "§3及§4.1–4.3，局部汇聚、实验协议和正常标签",
         "observed": "以预训练中层特征比较整图均值、最大Hausdorff距离与局部加权；§4.3另用已知正常图像估算局部权重。",
         "project_use": "区分图内局部特征权重、训练样本权重和正常身份辅助。分折拟合局部参考库与中心。"
+      },
+      {
+        "date": "2026-12-13",
+        "url": "https://arxiv.org/pdf/2112.11573",
+        "scope": "摘要、引言中异常分组和局部差异的论述",
+        "observed": "作者讨论局部细微差异与图像中的异常类型分组，使用预训练的局部表征。",
+        "project_use": "区分整图相似性、局部变化和缺陷类型聚集，单独核对本库近邻与聚类。"
       }
     ],
     "bibliographic_check": {
@@ -227,6 +234,13 @@
         "scope": "Section 3, Eq. (3), and the original residual-block placement in Fig. 3",
         "observed": "Channel mean and max maps are concatenated before a 7-by-7 convolution and a sigmoid spatial mask",
         "project_inference": "Use the spatial equation with a bias-free convolution at one stage output. Layer3 and layer4 are project candidates for a paired comparison"
+      },
+      {
+        "date": "2026-12-13",
+        "url": "https://arxiv.org/pdf/1807.06521",
+        "scope": "第 3 节式（3）和图 3",
+        "observed": "空间分支对通道取平均和最大响应，拼接后卷积并经 sigmoid 生成权重。原文还使用通道注意力。",
+        "project_use": "本库只用空间分支，置于第四阶段之后。比较学习核与固定初始核时保留同一骨干位置。"
       }
     ],
     "bibliographic_check": {
@@ -330,6 +344,13 @@
         "scope": "温度、增强、训练时长及自然图像评价口径",
         "observed": "同图增强构成正对。作者对自然图像预训练考察温度、增强、批量及训练时长。",
         "project_use": "参数变化应按相同数据与计算口径配对检验，焊缝缺陷聚类结果须另行测量。"
+      },
+      {
+        "date": "2026-12-13",
+        "url": "https://proceedings.mlr.press/v119/chen20j/chen20j.pdf",
+        "scope": "第 2 节式（1）、算法 1 和批内负例说明",
+        "observed": "同一原图的另一视图构成正对，批内其余图像的两个视图共 2(N−1) 个负例。",
+        "project_use": "核对批量 16 时的 30 个负视图。损失下降不能直接推出同类缺陷的跨图聚集。"
       }
     ],
     "bibliographic_check": {
@@ -1039,7 +1060,16 @@
         "arXiv": "https://arxiv.org/abs/2011.09157"
       },
       "note": "采取 CVF 会议录页码，见下文差异"
-    }
+    },
+    "targeted_rechecks": [
+      {
+        "date": "2026-12-13",
+        "url": "https://arxiv.org/pdf/2011.09157",
+        "scope": "第 2.3、2.4 节的局部对比和跨视图对应",
+        "observed": "作者在局部向量层面构造跨视图对应，并与图像级目标结合。",
+        "project_use": "P1 只把一个选区汇总为向量。利用已知翻转关系构造局部对应是待验证设想，未在本库运行。"
+      }
+    ]
   },
   {
     "id": "L28",

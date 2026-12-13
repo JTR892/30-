@@ -2,6 +2,17 @@
 
 研究文献38条，见[12/12 书目核查](LITERATURE_AUDIT_2026-12-12.md)和[12/13 增补](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
 
+## 空间门控如何学习
+
+以下四项用于解释[论文第 6.8 节的事后分析](ATTENTION_LEARNING_REVIEW_2026-12-13.md)。原文对方法的说明和本库的实测结果分开记录。
+
+| 论文及查阅位置 | 原文方法或问题 | 本研究的对应项 |
+|---|---|---|
+| [L02 Sohn 等，摘要与引言](https://arxiv.org/pdf/2112.11573) | 异常类型可能只在细小局部有区别 | 在整图表征上分别核对近邻变化、同类命中和全体图像的分组一致性 |
+| [L05 Woo 等，式（3）及图 3](https://arxiv.org/pdf/1807.06521) | CBAM 包含通道与空间注意力，后者由通道平均和最大响应生成权重 | 本库仅研究末级空间分支。固定初始卷积核的对照仍会按输入生成权重 |
+| [L07 Chen 等，式（1）及算法 1](https://proceedings.mlr.press/v119/chen20j/chen20j.pdf) | 同图增强匹配，其他图像的视图作为批内负例 | 批量 16，每个视图对应 1 个正例和 30 个负例。同一缺陷类型的不同图像没有配对监督 |
+| [L27 Wang 等，第 2.3–2.4 节](https://arxiv.org/pdf/2011.09157) | 在两个视图的局部向量之间构造对应 | 本库 P1 只汇总单块选区。借助翻转参数对齐局部特征的想法尚未在本库训练 |
+
 ## 与本研究定位直接相关的先行工作
 
 **L01 Wang et al. (2025)**：[On the effect of the attention mechanism for automatic welding defects detection based on deep learning](https://doi.org/10.1016/j.eswa.2025.126386)，Expert Systems with Applications 268, 126386。
