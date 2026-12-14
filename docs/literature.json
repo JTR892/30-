@@ -1429,6 +1429,130 @@
     }
   },
   {
+    "id": "L39",
+    "key": "yun2022preprocessing",
+    "title": "Image Preprocessing Method in Radiographic Inspection for Automatic Detection of Ship Welding Defects",
+    "authors": "Gwang-ho Yun; Sang-jin Oh; Sung-chul Shin",
+    "year": 2022,
+    "venue": "Applied Sciences 12(1), 123",
+    "identifier": "10.3390/app12010123",
+    "url": "https://doi.org/10.3390/app12010123",
+    "task": "观察缺陷与焊道的灰度关系，比较预处理前后的监督检测",
+    "data": "船舶焊缝射线图像",
+    "method": "局部限幅直方图均衡、去噪、阈值处理与通道组合",
+    "metrics": "缺陷与焊道灰度差、检测表现",
+    "limitation": "该数据中的气孔与未焊透均可能低于焊道灰度，不能推断两类可凭灰度分开",
+    "our_difference": "使用无类别输入的整图分位拉伸，封存后再对照框内外灰度与跨类同簇率",
+    "verification": "出版社卷期、摘要、预处理与训练数据说明、第4.1节和图13",
+    "evidence": "https://www.mdpi.com/2076-3417/12/1/123",
+    "verified_date": "2026-12-14",
+    "core_review": false,
+    "organization_status": "已定向核对原始来源与书目信息",
+    "organization_scope": "灰度与缺陷框检测",
+    "further_access": "限于所列部分，未复现原文实验",
+    "bibliographic_check": {
+      "date": "2026-12-14",
+      "sources": {
+        "原始条目或正文": "https://www.mdpi.com/2076-3417/12/1/123",
+        "Crossref": "https://api.crossref.org/works/10.3390/app12010123"
+      },
+      "note": "出版社列2022年第12卷第1期文章123，网络发布日期及Crossref issued为2021-12-23。"
+    }
+  },
+  {
+    "id": "L40",
+    "key": "dang2015enhancement",
+    "title": "Multi-step radiographic image enhancement conforming to weld defect segmentation",
+    "authors": "Changying Dang; Jianmin Gao; Zhao Wang; Fumin Chen; Yulin Xiao",
+    "year": 2015,
+    "venue": "IET Image Processing 9(11), 943–950",
+    "identifier": "10.1049/iet-ipr.2014.0716",
+    "url": "https://doi.org/10.1049/iet-ipr.2014.0716",
+    "task": "提高焊缝缺陷分割所用图像的对比度",
+    "data": "含五类缺陷的焊缝射线图像",
+    "method": "原图与局部均衡图加权，结合各向异性扩散和模糊增强",
+    "metrics": "图像质量、相对分割准确率",
+    "limitation": "分割准确率反映区域提取，无法直接推出整图聚类收益",
+    "our_difference": "分别测量局部对比与整图簇号变化",
+    "verification": "出版社摘要、表5及其讨论，对照Crossref作者、期刊、卷期和页码",
+    "evidence": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-ipr.2014.0716",
+    "verified_date": "2026-12-14",
+    "core_review": false,
+    "organization_status": "已定向核对原始来源与书目信息",
+    "organization_scope": "灰度增强与分割",
+    "further_access": "限于所列部分，未复现原文实验",
+    "bibliographic_check": {
+      "date": "2026-12-14",
+      "sources": {
+        "原始条目或正文": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-ipr.2014.0716",
+        "Crossref": "https://api.crossref.org/works/10.1049/iet-ipr.2014.0716"
+      },
+      "note": "2015年第9卷第11期943–950页。"
+    }
+  },
+  {
+    "id": "L41",
+    "key": "yeh2022decoupled",
+    "title": "Decoupled Contrastive Learning",
+    "authors": "Chun-Hsiao Yeh; Cheng-Yao Hong; Yen-Chi Hsu; Tyng-Luh Liu; Yubei Chen; Yann LeCun",
+    "year": 2022,
+    "venue": "Computer Vision – ECCV 2022, 668–684",
+    "identifier": "10.1007/978-3-031-19809-0_38",
+    "url": "https://doi.org/10.1007/978-3-031-19809-0_38",
+    "task": "研究负例和正例共同归一化对对比学习梯度的影响",
+    "data": "ImageNet、CIFAR等图像基准",
+    "method": "无额外权重的解耦对比损失从分母移除正项，保留其他图像视图",
+    "metrics": "梯度分析与下游线性评价等",
+    "limitation": "未给出本批焊缝图在批量16下的聚类效果",
+    "our_difference": "固定输入、空间门控与训练预算，采用普通解耦损失，比较八类ARI及交互差",
+    "verification": "ECVA论文摘要、命题1和2、消融及图4，核对Crossref章节页码",
+    "evidence": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136860653.pdf",
+    "verified_date": "2026-12-14",
+    "core_review": false,
+    "organization_status": "已定向核对原始来源与书目信息",
+    "organization_scope": "正负项耦合与小批量对比学习",
+    "further_access": "限于所列部分，未复现原文实验",
+    "bibliographic_check": {
+      "date": "2026-12-14",
+      "sources": {
+        "原始条目或正文": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136860653.pdf",
+        "Crossref": "https://api.crossref.org/works/10.1007/978-3-031-19809-0_38"
+      },
+      "note": "与正例加权的DCLW分开，页码668–684。"
+    }
+  },
+  {
+    "id": "L42",
+    "key": "chuang2020debiased",
+    "title": "Debiased Contrastive Learning",
+    "authors": "Ching-Yao Chuang; Joshua W. Robinson; Yen-Chen Lin; Antonio Torralba; Stefanie Jegelka",
+    "year": 2020,
+    "venue": "Advances in Neural Information Processing Systems 33, 8765–8775",
+    "identifier": "NeurIPS 2020 63c3ddcc7b23daa1e42dc41f9a44a873",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/63c3ddcc7b23daa1e42dc41f9a44a873-Abstract.html",
+    "task": "针对对比学习中抽到同语义负例的偏差",
+    "data": "视觉、语言及强化学习任务",
+    "method": "校正负样本中可能的同类成分",
+    "metrics": "表征的下游任务表现",
+    "limitation": "同类误作负例是风险，文章不能证明本项目错并的原因",
+    "our_difference": "本项目保留全部其他图像负例，仅改变正项是否进入分母",
+    "verification": "NeurIPS题名页和摘要、论文引言及会议BibTeX",
+    "evidence": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/63c3ddcc7b23daa1e42dc41f9a44a873-Abstract.html",
+    "verified_date": "2026-12-14",
+    "core_review": false,
+    "organization_status": "已定向核对原始来源与书目信息",
+    "organization_scope": "同类负例风险的解释",
+    "further_access": "限于所列部分，未复现原文实验",
+    "bibliographic_check": {
+      "date": "2026-12-14",
+      "sources": {
+        "原始条目或正文": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/63c3ddcc7b23daa1e42dc41f9a44a873-Abstract.html",
+        "会议书目导出": "https://proceedings.neurips.cc/paper_files/paper/10459-/bibtex"
+      },
+      "note": "会议网页列Joshua W. Robinson，导出省略中间名首字母，采用网页署名。卷33，页8765–8775。"
+    }
+  },
+  {
     "id": "STD01",
     "key": "dicom2024dpart3",
     "title": "DICOM PS3.3 2024d: Information Object Definitions",

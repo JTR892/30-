@@ -59,6 +59,12 @@ def check_doi(row, doi, fields):
         compare(normalize(given + family), normalize(name), key + " author")
     if key == "L32":
         compare(str(row["year"]) in result["event"]["name"], True, key + " event year")
+    elif key == "L39":
+        # Applied Sciences assigns this December 2021 online article to the first 2022 issue.
+        compare(doi.lower(), "10.3390/app12010123", key + " article")
+        compare(result["issued"]["date-parts"][0], [2021, 12, 23], key + " online date")
+        compare((row["year"], result["volume"], result["issue"], result["page"]),
+                (2022, "12", "1", "123"), key + " issue citation")
     else:
         compare(result["issued"]["date-parts"][0][0], row["year"], key + " year")
     if "journal" in fields:

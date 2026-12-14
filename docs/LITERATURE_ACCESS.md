@@ -1,4 +1,13 @@
-# 文献整理与访问状态 · 更新于2026-12-13
+# 文献整理与访问状态 · 更新于2026-12-14
+
+## 12月14日　最后一轮灰度与学习目标对照
+
+新增 L39–L42，台账共 42 篇论文和 1 份技术资料。[方法对照与原文](RELATED_WORK.md#灰度拉伸与对比学习目标)列明各项证据与用途。仅定向查阅下列部分。没有复现原文的训练、检测或分割实验。
+
+- [L39 出版社](https://www.mdpi.com/2076-3417/12/1/123)的摘要、预处理、训练数据与第 4.1 节。网络发布日为 2021-12-23，按 2022 年第 12 卷第 1 期文章 123 著录。同时复查 L33 表 1 对气孔外观的描述。
+- [L40 出版社](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-ipr.2014.0716)的摘要、表 5 与相关讨论。相对分割准确率仅用于解释原文的任务。
+- [L41 会议原文](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136860653.pdf)的摘要、命题 1 和 2、消融结果及图 4。区分无加权损失、正例加权变体与 L42 的去偏目标。L39–L41 均以 Crossref 核对署名、题名、年份、页码或文章号。
+- [L42 会议条目](https://proceedings.neurips.cc/paper_files/paper/2020/hash/63c3ddcc7b23daa1e42dc41f9a44a873-Abstract.html)、论文引言与[会议导出](https://proceedings.neurips.cc/paper_files/paper/10459-/bibtex)。卷 33，页 8765–8775。网页列第二作者 Joshua W. Robinson，导出省略中间名首字母。沿用网页署名。
 
 **12/13 定向复核空间注意力的学习目标。** 为[学习与特征审视](ATTENTION_LEARNING_REVIEW_2026-12-13.md)查阅 [L02 摘要与引言](https://arxiv.org/pdf/2112.11573)、[L05 式（3）与图 3](https://arxiv.org/pdf/1807.06521)、[L07 式（1）及算法 1](https://proceedings.mlr.press/v119/chen20j/chen20j.pdf)和 [L27 第 2.3–2.4 节](https://arxiv.org/pdf/2011.09157)。[方法对照](RELATED_WORK.md#空间门控如何学习)区分原文、本项目已用的方法和设想。四篇均已有正文引用，仅补充定向查阅记录，书目仍为 38 篇论文及 1 份技术资料。
 

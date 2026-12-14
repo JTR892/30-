@@ -1,6 +1,17 @@
-# 相关工作与任务对照 · 2026-12-13
+# 相关工作与任务对照 · 2026-12-14
 
-研究文献38条，见[12/12 书目核查](LITERATURE_AUDIT_2026-12-12.md)和[12/13 增补](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+研究文献42条，见[12/12 书目核查](LITERATURE_AUDIT_2026-12-12.md)和[12/13–14 增补](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+
+## 灰度拉伸与对比学习目标
+
+[本轮协议](DEVELOPMENT_GRAY_OBJECTIVE_PROTOCOL_2026-12-14.md)将灰度和学习目标分开。前者固定已训练网络，只改变锚图和查询图的输入。后者用原图，保持配对视图和更新次数相同，只改变损失及有无末级门控。
+
+| 原始研究 | 论文考察了什么 | 本文据此检验什么 |
+|---|---|---|
+| [L39 Yun 等，Applied Sciences 2022](https://www.mdpi.com/2076-3417/12/1/123) | 在该船舶焊缝数据中，气孔与未焊透相对焊道都可呈低灰度。作者组合局部均衡、去噪等步骤评价检测。 | 与 [L33 表 1](https://www.mdpi.com/1996-1944/18/15/3646) 中气孔的亮点描述对读。灰度明暗须在本数据上核实。测两类框内和邻域的差值，以及按灰度差分层的错并率。 |
+| [L40 Dang 等，IET Image Processing 2015](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-ipr.2014.0716) | 结合局部均衡、扩散与模糊增强，表 5 比较缺陷分割。 | 本轮只用一次全图分位拉伸。框内外反差与整图聚类分别评价。1% 和 99% 是项目预定参数。 |
+| [L41 Yeh 等，ECCV 2022](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136860653.pdf) | 命题 1、2 分析正负项共用分母对每个视图梯度的影响，给出解耦对比学习损失。 | 按批量 16、固定温度及学习率比较改变分母对无门控与有门控模型的影响。保留每个视图的 30 个异图视图。原文基准没有回答焊缝聚类问题。 |
+| [L42 Chuang 等，NeurIPS 2020](https://proceedings.neurips.cc/paper_files/paper/2020/hash/63c3ddcc7b23daa1e42dc41f9a44a873-Abstract.html) | 针对抽到同类负例造成的偏差，提出去偏对比学习。 | 解耦与去偏的操作不同。本文采用 L41 的无加权解耦损失，未实现 L42 的采样偏差校正。 |
 
 ## 空间门控如何学习
 
