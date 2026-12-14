@@ -1,0 +1,17 @@
+scope,fold,subset,n_query,n_anchor,classes,available
+threefold,fold1,whole,51,280,8,1
+threefold,fold1,ok,51,280,8,1
+threefold,fold1,pix,51,280,8,1
+threefold,fold1,clear,50,259,8,1
+threefold,fold2,whole,71,277,8,1
+threefold,fold2,ok,71,277,8,1
+threefold,fold2,pix,71,277,8,1
+threefold,fold2,clear,68,256,8,1
+threefold,fold3,whole,70,273,8,1
+threefold,fold3,ok,70,273,8,1
+threefold,fold3,pix,70,273,8,1
+threefold,fold3,clear,68,252,8,1
+expanded,fold1,whole,1011,192,8,1
+expanded,fold1,ok,1011,192,8,1
+expanded,fold1,pix,1011,192,8,1
+expanded,fold1,clear,939,186,8,1
