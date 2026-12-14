@@ -1,0 +1,6 @@
+contrast,replicated,magnitude,expanded_always_higher,cross_small,cross_large,cross_every_large,retention,macro,practical
+C-A,0,0,0,1,0,0,1,0,0
+C-B,0,0,0,1,0,0,1,0,0
+D-E,0,0,0,1,0,0,1,0,0
+D-B,0,0,0,0,0,0,1,0,0
+D-A,0,0,0,0,0,0,1,0,0
