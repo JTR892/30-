@@ -1,0 +1,45 @@
+% Author-review layout. It follows the selected journal dimensions, using a standard class.
+\usepackage[left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,graphicx,caption,xcolor,tabularx,cite}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\usepackage[unicode,hidelinks]{hyperref}
+\definecolor{ink}{HTML}{172839}
+\definecolor{muted}{HTML}{405365}
+\definecolor{rulegray}{HTML}{BDCAD4}
+\definecolor{linkblue}{HTML}{165A87}
+\newcommand{\StudyTitle}{From Local Responses to Global Clusters: Limits of Spatial Gating in Self-Supervised Weld Radiograph Clustering}
+\providecommand{\Running}{Spatial gating in weld radiograph clustering}
+\providecommand{\Edition}{Manuscript for author review}
+\hypersetup{pdftitle={\StudyTitle},pdfauthor={},pdfsubject={\Edition},pdfdisplaydoctitle=true}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{muted}\Running\hfil\Edition}\vskip 3.2pt{\color{rulegray}\hrule height .5pt}}}
+\def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{muted}19 December 2026\hfil\thepage}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.3ex}{1.0ex}{\Large\bfseries\sffamily\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.9ex plus -.25ex}{.7ex}{\large\bfseries\sffamily\color{ink}}}
+\def\@biblabel#1{[#1]}
+\newcommand{\tabrows}[1]{\@@input witw-tables/#1.tex }
+\makeatother
+\pagestyle{review}
+\captionsetup{hypcap=false,font={small},labelfont={bf},labelsep=space,justification=raggedright,singlelinecheck=false,skip=6pt}
+\captionsetup[figure]{name=Fig.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus .4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\baselinestretch}{1.055}
+\raggedbottom
+\emergencystretch=1.6em
+\newcommand{\plate}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=174mm]{figures/witw/Fig#1.pdf}\par
+  \captionof{figure}{\csname cap#1\endcsname}\label{fig:f#1}\end{minipage}\par\smallskip}
+\newcommand{\nline}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small\color{muted}#1\end{minipage}\par}
+\newcommand{\dari}{\Delta_{\mathrm{ARI}}}
+\newcommand{\ari}{\mathrm{ARI}}
+\newcommand{\Fig}[1]{Fig.~\ref{fig:f#1}}
+\newcommand{\ctitle}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\setcaption}[2]{\expandafter\def\csname cap#1\endcsname{#2}}
+\input{witw-captions.tex}

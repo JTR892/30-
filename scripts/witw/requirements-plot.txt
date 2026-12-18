@@ -1,0 +1,6 @@
+# Python 3.12.14, plotting and public audit environment
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+pypdf==7.4.1
+fonttools==4.69.1

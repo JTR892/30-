@@ -1,0 +1,226 @@
+% !TeX program = xelatex
+% Compile in paper/ with latexmk -xelatex -halt-on-error witw.tex.
+\documentclass[11pt,a4paper]{article}
+\input{witw-style.tex}
+\begin{document}
+\color{ink}
+{\raggedright\sffamily\fontsize{21}{24.7}\selectfont\bfseries\StudyTitle\par}
+\vspace{2mm}
+{\small\sffamily\color{muted}Research article \quad\textbar\quad Author details and declarations pending verification\par}
+\section*{Abstract}
+Can a spatial gate that changes local feature responses improve the grouping of weld radiographs by defect type? We compared two self-supervised residual encoders on nested training sets of 1,104, 2,208 and 4,416 images. Each pair shared its initialization for common parameters, image order, augmentations and update budget. We fitted nine cluster centers to training features and evaluated the original assignments of 959 named-defect images within a set of 2,209 radiographs. At the largest training size, fitting each encoder's centers on the same 1,104 images changed the mean adjusted Rand index from $-0.04190$ without gating to $-0.02288$ with gating. The paired differences ranged from $-0.02665$ to $+0.08029$. Fitting centers on all 4,416 images changed the mean difference from $+0.01903$ to $-0.00374$. Across 15 distinct comparisons, fewer merges between defect types always coincided with more splits within types, or vice versa. In two exploratory training-side settings, applying learned spatial weights to a fixed backbone changed 1.08\% and 1.67\% of assignments at fixed centers. The gate thus changed representations without a consistent gain in defect-type clustering under this budget. Recorded image groups were separated, but weld and source-film identities could not be verified.
+
+\smallskip
+\ctitle{Keywords}\quad Weld radiography \enspace$\cdot$\enspace Spatial attention \enspace$\cdot$\enspace Self-supervised learning \enspace$\cdot$\enspace Clustering \enspace$\cdot$\enspace Defect types
+\section{Introduction}
+A radiograph archive may contain many examples of porosity and very few cracks. Grouping these images by appearance could help an investigator find related indications. Two errors matter. An image of incomplete penetration can join a cluster dominated by porosity. Alternatively, several images of incomplete penetration can fall into separate clusters. Reducing one error may increase the other.
+
+Wang et al.\ studied attention in supervised welding defect detection~\cite{wang2025attention}. Their binary task asks whether a weld image contains a defect. Grouping images by the type of indication requires a different comparison. Nacereddine et al.\ used geometric information from segmented weld defects for unsupervised classification~\cite{nacereddine2019weld}. Sohn et al.\ studied anomaly-type discovery across images~\cite{sohn2023anomaly}. Here the unit of analysis is a supplied weld-region radiograph. Each image receives one cluster assignment. The encoder receives no defect boxes.
+
+We ask when a spatial gate changes agreement with defect types under limited training data. Two operations intervene between a local response and a cluster assignment. Pooling determines how much of the response enters an image vector. The fitted centers determine whether that vector changes clusters. We examine these operations separately, first in a fixed evaluation and then in diagnostics of the archived outputs.
+
+\newpage
+\section{Materials and methods}
+\subsection{Radiographs, reference categories and grouping}
+The research team described the images as industrial weld radiographs. Eligibility used the supplied directory categories and structured annotations in XML files. Named defects required a consistent type across the two sources, a structural check and consistent references for identical pixels. The research team designated the supplied \emph{good} group as the no-defect reference. Missing annotations alone did not qualify an image for that group. The study concerns these references. It did not adjudicate the original readings or assign industrial acceptance grades.
+
+Known direct and indirect links between image records defined connected groups. We kept these groups disjoint across training, the unused reserve, final evaluation and a previous evaluation of 2,049 images. That previous set contained 941 named defects and was excluded in full. The sampling unit was distinct pixel content. The records could not resolve physical welds or original films.
+
+The formal within-archive design selected 4,416 images by a label-free hash order from 22,163 eligible training-side contents. Of the selected images, 487 had appeared in earlier development. The first 1,104 and 2,208 images defined the smaller training sets. Whole groups from a 2,945-image reserve supplied 736 calibration images and 2,209 evaluation images. The calibration reserve remained unused. Table~\ref{tab:sample} gives the reference counts linked after predictions were fixed.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Reference counts in the nested training sets and the two disjoint held-out sets}\label{tab:sample}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Training size}&Reserved&Final\\
+\cmidrule(lr){2-4}
+Study reference&1,104&2,208&4,416&calibration&evaluation\\\midrule
+\tabrows{support}\bottomrule
+\end{tabular*}
+\nline{The three training columns share images. Counting the largest column once gives 7,361 distinct contents overall. English category names translate study labels. The overlap label preserves a supplied category whose precise production definition is unresolved.}
+\end{minipage}
+
+\subsection{Matched training of the two encoders}
+We scaled the unsigned 16-bit values by $1/65{,}535$, resized the entire field at constant aspect ratio, centered it in a zero-padded $128\times192$ array and replicated the channel three times. Each view independently received a horizontal flip with probability 0.5 and a brightness multiplier drawn uniformly from $[0.88,1.12]$, followed by clipping to $[0,1]$.
+
+Both encoders used a randomly initialized ResNet-18~\cite{he2016resnet}. Following the instance discrimination approach of SimCLR~\cite{chen2020simclr}, we formed two views of each of 16 images per batch. A $512\to128\to64$ projection head supplied normalized vectors for a temperature-scaled contrastive loss (NT-Xent, temperature 0.2). Each view had one positive partner and 30 negative views from the other images. Different images could therefore form a negative pair even if their reference types agreed.
+
+\newpage
+\plate{1}
+The baseline A averaged its final $512\times4\times6$ feature tensor $F$. Model B inserted the spatial branch of the convolutional block attention module~\cite{woo2018cbam} before averaging. The sigmoid gate in Eq.~(1) used a bias-free convolution and added 98 parameters.
+\begin{equation}
+ g(F)=\sigma\!\left(\operatorname{Conv}_{7\times7}
+ [\operatorname{mean}_{c}F,\operatorname{max}_{c}F]\right),\qquad F_B=F\odot g(F).
+\end{equation}
+For each size, seeds 17, 42 and 101 indexed three paired runs. Shared weights started identically within each pair. The runs also shared batch order and views. Stochastic gradient descent used learning rate 0.005, momentum 0.9 and zero weight decay. Every run ended after 276 updates, giving four, two and one appearances per image at the respective sizes. This produced 18 endpoints with no score-based checkpoint selection (\Fig{1}).
+
+\subsection{Training centers and the prespecified comparison}
+We normalized the pooled 512-dimensional features to unit length. Each encoder had its own Euclidean $K$-means fit with nine centers, 20 initializations, random seed 0 and at most 300 iterations. The known count included the no-defect reference. The \emph{common fit} used the first 1,104 training images at every size. The \emph{full fit} used all images at the size in question. Every model and center set was fixed before final assignment to the nearest center. We linked final references after all predictions were frozen.
+
+\newpage
+The primary endpoint was the adjusted Rand index (ARI)~\cite{hubert1985comparing} on 959 named-defect images using the largest training set and the common fit. Scoring retained the original nine-cluster assignments. Secondary comparisons included all 2,209 images, both fits, each training size and the difference between the largest and smallest paired effects. The protocol fixed the comparison before formal training. Three paired seeds describe variation on this cohort~\cite{bouthillier2021variance}. We report all signs and equal-weight means.
+
+\subsection{Post hoc decomposition of assignment errors}
+Let $T$ count unordered image pairs, $R$ same-reference pairs, $Q$ same-cluster pairs and $H$ pairs that satisfy both criteria. Our two conditional error rates and the score are
+\begin{equation}
+ e_{\rm split}=1-H/R,\qquad e_{\rm merge}=(Q-H)/(T-R),\qquad
+ \ari=\frac{H-RQ/T}{(R+Q)/2-RQ/T}.
+\end{equation}
+The numerator equals $R(T-R)(H/R-e_{\rm merge})/T$. Thus the sign of each score here depends on whether retention exceeds merging. The denominator also changes with $Q$. Pair differences alone do not determine the size of a score change. We recomputed the scores from integer counts. Within each encoder, we also compared partitions under the two fits by maximizing overlap over one-to-one permutations of the nine labels. We counted co-assignment changes directly, without using the matched labels. Pairs share images.
+
+\subsection{Development tasks and readout controls}
+After formal evaluation, we reused training-side data for exploratory diagnostics. Three folds each used 1,024 training images, with 280, 277 and 273 named training anchors for fitting eight centers and 51, 71 and 70 named queries, respectively. Queries spanned 132 recorded groups. A separate task trained on 619 images, fitted centers on 192 anchors and evaluated 1,011 queries from a single group. Each task separated training and query groups internally. Across tasks, 440 images changed roles, including the 192 fold queries reused as anchors. The settings therefore share information.
+
+Development training included the no-defect group. The anchor and query populations used named-defect eligibility. Reference types remained outside representation learning and center fitting. Readouts weighted feature cells by overlap with the valid image field. We report separately a three-run series at $256\times384$ with cosine assignment and a 32-run series at $128\times192$ with Euclidean assignment. Each training run used 128 updates. We averaged within each fold, then equally across folds and runs, except for the pooled image-pair rates specified below.
+
+For a trained gated encoder, U denotes uniform spatial pooling before the gate and B the native readout. The identity $B-A=(B-U)+(U-A)$ applies to scores with each readout's own centers. F denotes a separate encoder trained with the initial gate kernel fixed. Its gate still varies with the input. Comparing B with F tests whether allowing kernel updates helps under this recipe.
+
+\subsection{Fixed-center geometry and local perturbation}
+For the 32-run series, let $x$ and $z$ be unit vectors before and after spatial weighting on the same trained backbone. At the fixed starting centers, let $c_a$ be nearest to $x$. For each other center $c_b$, define
+\begin{equation}
+ m_b=\frac{\lVert x-c_b\rVert^2-\lVert x-c_a\rVert^2}{2\lVert c_b-c_a\rVert},
+ \qquad u_b=\frac{c_b-c_a}{\lVert c_b-c_a\rVert}.
+\end{equation}
+
+\newpage
+A displacement shorter than $\min_{b\ne a}m_b$ cannot leave the original cluster. A longer displacement crosses a competing boundary when $(z-x)^\top u_b>m_b$ for some $b$. We checked all competitors and reversed the comparison using the centers fitted to B. This test uses neither cross-network coordinates nor defect labels.
+
+In a separate intervention, we divided the valid field into $4\times6$ blocks and contracted each block's intensities toward its median. Each opposite pair of blocks received the smaller of the two available total absolute intensity changes. We recorded the angular deviation from the original feature vector. Only after these outputs were fixed did we aggregate block responses by overlap with the largest supplied same-type box and with its $180^\circ$ rotation. We subtracted the mean difference at corresponding positions in the other queries of the same task and run. The rotated region could contain an indication.
+
+\subsection{Defect pairs and statistical scope}
+For porosity and incomplete penetration, we counted between-type pairs assigned together and within-type pairs retained together. We pooled numerators and denominators over pairs formed within each fold and averaged the resulting rates over three paired seeds. Further controls examined supervised pretraining, gray-level windowing and decoupled contrastive learning~\cite{yeh2022decoupled}. For the 32-run contrasts, separate 95\% percentile intervals used 20,000 paired run resamples or 2,000 within-fold group resamples where available. A single recorded group cannot provide a between-group interval.
+
+The last development family used the larger of the two one-sided binomial probabilities for a positive paired contrast in each setting, with Holm adjustment across 11 directions~\cite{holm1979sequential}. The tests concern the probability of a training-run win conditional on the fixed data. The formal endpoint had no such test. Online Resources 1 and 2 give the controls and tables. We used OpenAI Codex for code, analyses and drafting as detailed in the declarations.
+
+\section{Results}
+\subsection{An average gain with opposing seed effects}
+At the primary endpoint, the mean ARI increased by $0.01903$. Both means remained below zero (Table~\ref{tab:main}). The increase for seed 17 exceeded the sum of the absolute changes for seeds 42 and 101. \Fig{2} shows the absolute scores together with both scoring populations.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Paired results on named defects and sensitivity to training size and center fitting}\label{tab:main}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Seed & ARI A & ARI B & B $-$ A & $\Delta$ split pairs & $\Delta$ merged pairs & Split (pp) & Merge (pp)\\\midrule
+\tabrows{primary}\bottomrule
+\end{tabular*}
+\vspace{1mm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+&\multicolumn{2}{c}{959 named defects}&\multicolumn{2}{c}{2,209 all images}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Training images&Common fit&Full fit&Common fit&Full fit\\\midrule
+\tabrows{scale}\bottomrule
+\end{tabular*}
+\nline{Top, 4,416 training images with the common fit. Positive error differences indicate more errors under B. Counts are shown per seed. Rate differences are in percentage points (pp). Bottom, mean ARI contrasts and their change with training size. All differences use unrounded scores.}
+\end{minipage}
+
+\newpage
+\plate{2}
+\subsection{The mean contrast changed sign when the fitting set expanded}
+Training on 4,416 images and using all of them to fit centers yielded means of $-0.04219$ for A and $-0.04592$ for B. The gated minus baseline difference fell by $0.02276$, from $+0.01903$ to $-0.00374$. The model weights and evaluation features were identical across the two fits.
+
+The aggregate change did not reflect a reversal for every run. The differences moved from $+0.08029$ to $+0.00348$ for seed 17, from $-0.02665$ to $-0.02439$ for seed 42 and from $+0.00344$ to $+0.00969$ for seed 101. Every run retained its sign. At the intermediate size, seed 17 did change sign, from $+0.03615$ to $-0.00753$.
+
+With a common fitting set, the difference between the largest and smallest paired effects was $+0.04190$ for named defects and $-0.00482$ for all images. Training size changed both the number of distinct images and the number of exposures per image. These comparisons cannot separate the two contributions.
+
+\newpage
+\subsection{Fewer merges coincided with more splits}
+The 959 named-defect images formed 100,680 like pairs and 358,681 unlike pairs. At the primary setting, seed 17 reduced unlike pairs assigned together from 171,602 to 127,267, but separated an additional 1,680 like pairs. The retention rate fell from 41.42\% to 39.75\% while the merge rate fell from 47.84\% to 35.48\%. Retention then exceeded merging, which accounts for the positive ARI in that run. Seed 42 retained 18,612 more like pairs at the cost of 85,050 additional merges across types.
+
+\plate{3}
+The two fits coincide at 1,104 training images. Counting each of those three contrasts once left 15 distinct comparisons (\Fig{3}). Eight reduced merging while increasing splitting. Seven reduced splitting while increasing merging. Across all 2,209 images, one comparison reduced both errors and two increased both. The full-population result therefore answers a different grouping question.
+
+\subsection{Fixed features gave different partitions}
+For the gated model trained on 4,416 images with seed 17, the largest cluster grew from 424 to 583 named-defect images. Of the latter, 198 belonged to the previous largest cluster and 385 to the previous second-largest cluster (\Fig{4}d). Even after the best renumbering, at least 225 assignments differed. The two fits changed the co-assignment of 125,826 of 459,361 pairs (27.39\%), compared with 4.17\% for the baseline. At seeds 42 and 101, the gated partitions changed less than their baseline counterparts.
+
+\newpage
+\plate{4}
+Seed 17 had 12,407 new splits and 11,996 reunions within types. Across types, 34,259 separations and 67,164 new merges yielded 32,905 more merges. Cluster ranks describe partition overlap.
+
+\newpage
+\subsection{Changing the readout rarely changed the nearest center}
+On the three folds, applying the learned weights to a fixed backbone produced displacements shorter than the nearest boundary distance in 86.58\% of cases. Another 12.34\% were long enough but did not cross any competing boundary. The remaining 1.08\% changed assignment. The corresponding proportions in the single group were 78.04\%, 20.29\% and 1.67\%. Removing the weights with the opposite set of centers fixed changed 1.18\% and 1.96\% of assignments, respectively.
+
+Pairwise changes also depended on the center rule (\Fig{5}). Under fixed U centers, 1.30\% and 2.46\% of query pairs changed co-assignment. Using the centers fitted separately to each readout increased these proportions to 2.89\% and 8.20\%. The denominators here count pairs, whereas a boundary crossing concerns one image.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Development ARI and agreement with nearby training anchors}\label{tab:read}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllrrrrrr@{}}\toprule
+Runs&Assignment&Queries&A&U&B&B $-$ U&U $-$ A&B $-$ A\\\midrule
+\tabrows{readout}\bottomrule
+\end{tabular*}
+\vspace{2mm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Queries&Neighbors A (\%)&Neighbors U (\%)&Neighbors B (\%)&B $-$ U (pp)\\\midrule
+\tabrows{neighbors}\bottomrule
+\end{tabular*}
+\nline{A is ungated. U and B use the same gated backbone with uniform and learned spatial weights. Each readout uses its own eight centers. The lower block reports the 32-run mean share of matching reference types among five nearest anchors drawn from distinct recorded groups. Values are rounded after subtraction. The two run series differ in resolution and assignment rule.}
+\end{minipage}
+
+\subsection{The total difference and the learned weighting contrast diverged}
+In the 32-run single-group setting, B exceeded A by $0.00910$ (95\% paired-run interval $[0.00228,0.01614]$). Comparing the native and uniform readouts of B instead gave $-0.00130$ ($[-0.00437,0.00170]$). The uniform readout exceeded A by $0.01040$. In the three folds, B minus U was $+0.00179$ ($[-0.00201,0.00640]$). Both B minus U intervals span zero. Under the three-run cosine configuration, B minus U was negative in both settings (Table~\ref{tab:read}).
+
+On three folds, the mean agreement with five anchors fell from 26.41\% for U to 26.25\% for B despite the positive B minus U clustering contrast. The local neighborhood comparison and the global partition did not move together. Against F, the learned gate yielded contrasts of $-0.00147$ and $+0.00502$ in the 32-run series. Their paired-run intervals spanned zero.
+
+\subsection{Gate and readout configurations for the two-type comparison}
+The first three configurations omit the gate, apply it at stage 4 or set its mean to one using $1+g-\overline{g}$. The next two move the centered gate to stage 3 and use gradient energy or orientation coherence. The final three combine separately normalized stage 3 and 4 features of the centered stage 4 model, with respective stage 3 contributions of 50\%, 25\% and 75\% to cosine similarity.
+
+\newpage
+\plate{5}
+\subsection{Local perturbations at annotated and rotated locations}
+After matching gray-level changes and adjusting for position, B responded less at the supplied box than at the rotated location by $0.42716^\circ$ in three folds and $0.04368^\circ$ in the single group. A showed the same direction. This test changes local texture. The boundary test changes spatial weights.
+
+\subsection{Porosity and incomplete penetration}
+The gradient configuration changed both gate location and descriptor. Against the centered gate, single-group mixing fell from 43.62\% to 35.79\%. Retention fell from 70.07\% to 55.85\% for incomplete penetration and from 36.91\% to 31.57\% for porosity. Three-fold mixing rose from 44.64\% to 56.81\% (\Fig{6}).
+
+\newpage
+\plate{6}
+\subsection{Additional development controls}
+In the whole-image comparison, the frozen ImageNet-supervised reference differed from the ungated weld encoder by $-0.01076$ across folds and $-0.00289$ in the single group. With the same automatically selected region, these differences were $-0.01503$ and $+0.14442$ (Online Resource 1, Fig.~S1).
+
+Windowing increased absolute local contrast for 779 of 780 training images of the two types. For 620 images, contrast relative to surrounding variation was unchanged under the recorded rule. With decoupled learning, the gate contrast was $-0.00337$ and $+0.00747$. None of the 11 joint direction tests passed the Holm criterion (minimum adjusted $P=0.1103$). The full controls and retained negative comparisons appear in Fig.~S2 and Online Resource 2.
+
+
+\newpage
+\section{Discussion}
+\subsection{A favorable contrast can coexist with weak agreement}
+At the primary setting the improvement was relative to a weak baseline. Both mean scores lay below the zero expectation under the ARI fixed-marginal model. The seed-specific pair counts explain how this can happen. For example, a gated encoder may separate enough unlike pairs to raise its score while also splitting more like pairs. An archive search that aims to retrieve several examples of the same defect would incur a cost from those extra splits.
+
+Porosity contributed 68,635 of the 100,680 same-reference pairs (68.17\%). Eight crack images contributed just 28. A result dominated by frequent pair types can conceal substantial fragmentation of a less common reference type. The comparison of porosity with incomplete penetration therefore reports both retention rates alongside the rate of mixing. A reduction in mixing on its own gives an incomplete account of the grouping.
+
+\subsection{What can be attributed to spatial weighting?}
+Three comparisons answer different questions. Training with a gate can change both the learned backbone and its readout. Replacing only the final weighting with a uniform readout fixes the backbone, but separate center fits can still change the assignments. Holding the starting centers fixed removes this second change. In the latter comparison, most displacements were shorter than the distance required to leave the cluster. Others were long enough to cross a boundary in principle but pointed away from the relevant competitor. This geometric account applies to the archived development vectors and centers.
+
+The formal change in mean ranking occurred without learning new features. Increasing the fitting set changes the observations that determine the centers and may change the solution reached by $K$-means. A single comparison cannot isolate the contribution of image count, composition or optimization. The result argues for reporting the fitting set alongside the encoder. It also explains why a two-dimensional map cannot establish which model clusters defects more reliably. We projected development queries with t-distributed stochastic neighbor embedding (t-SNE)~\cite{vandermaaten2008tsne} solely for inspection. The projection checks in Online Resource 1 quantify how many original neighbors remained nearby.
+
+\subsection{Implications for weld radiography}
+The acquisition conditions and true physical extent of each indication were unavailable. A box may include surrounding weld structure, and a rotated box may contain another indication. Both features limit what a local perturbation can reveal. Intensity preprocessing has been studied for weld defect detection~\cite{yun2022preprocessing}. In these data, increased local contrast did not consistently reduce mixing. Image intensity alone cannot identify exposure or demonstrate that two defect types share a physical shape.
+
+The contrastive objective may also work against type agreement when distinct images with the same type appear as negatives~\cite{chuang2020debiased}. Decoupling the positive term leaves these negatives in the denominator. The observed partitions do not identify which sources of variation the encoder preferentially retained. Testing that explanation would require measured acquisition or source attributes.
+
+\newpage
+\subsection{Limitations and scope of inference}
+The final partition separated known links in one archive. Missing weld and source-film identifiers preclude a claim about generalization to unseen welds or sites. The use of labels to construct the study population and the known cluster count also limit transfer to an uncurated archive. The references are image-level study labels. The method does not estimate defect extent, severity or compliance with an acceptance standard.
+
+The three paired runs share images, and the common and full fits share models. A fixed update count couples sample diversity to repeat exposure. In particular, the positive large-minus-small difference does not identify underfitting or overfitting. That distinction would require learning curves across separately varied budgets and independent assessment. Repeated analysis of the same development queries creates selection risk~\cite{cawley2010selection}. We retained all registered contrasts, including those with opposing directions, and did not use the development searches to replace the formal endpoint.
+
+\section{Conclusions}
+With the same 1,104 training images used for center fitting, a final-stage spatial gate increased mean named-defect ARI by $0.01903$ at the largest training size. Using all 4,416 training images for fitting changed the difference to $-0.00374$. Every distinct named-defect contrast traded fewer errors of one kind for more of the other. In development, applying the learned weights at fixed centers changed fewer than 2\% of assignments on average in each setting. These observations delimit the evidence for a clustering benefit from this gate. A stronger test would vary training exposure independently of sample size and evaluate a specified readout and fitting rule on traceable new welds.
+
+\section*{Supplementary information}
+\ctitle{Online Resource 1}\quad Development controls for pretraining, windowing and the contrastive objective, with a separate projection audit. Individual-query maps are restricted to the local author review copy.
+
+\ctitle{Online Resource 2}\quad Machine-readable tables S1--S5, including all paired counts, center-fit transitions, spatial readouts, gray-level comparisons and projection diagnostics. An index and data dictionary specify the analysis units.
+
+\section*{Statements and Declarations}
+\ctitle{Data and code availability}\quad The project repository contains analysis code and aggregate tables. Industrial images, original annotations, individual feature vectors and private record linkages are excluded from this release.
+
+\ctitle{Use of computational assistance}\quad OpenAI Codex assisted with planning, code preparation and execution, statistical checks, figure layout, and drafting and revising text. Plotting code drew the diagrams and quantitative panels from the recorded design, frozen aggregates and archived features. Image synthesis was not used.
+
+\ctitle{Author review required}\quad Author order, affiliations, corresponding author, contributions, funding, competing interests and permission to publish industrial data summaries require confirmation before journal submission.
+
+\newpage
+\begingroup\small
+\input{witw-tables/references.tex}
+\endgroup
+\end{document}

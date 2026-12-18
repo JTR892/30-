@@ -1,0 +1,67 @@
+% !TeX program = xelatex
+% A local build may include the private FigS3. The public build uses the summary table.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\Edition}{Online Resource 1}
+\input{witw-style.tex}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\color{ink}
+{\sffamily\large\color{muted}Supplementary information \quad\textbar\quad Development analyses\par}
+{\raggedright\sffamily\fontsize{18}{21.4}\selectfont\bfseries\StudyTitle\par}
+\smallskip
+{\small\color{muted}Author review copy for \emph{Welding in the World}. Author and affiliation details remain to be confirmed.\par}
+\section*{How to read the comparisons}
+All comparisons here use the training side of the same archive. They followed the formal evaluation. In the three folds, 51, 71 and 70 queries came from 132 recorded groups in total. The 1,011 queries in the other setting belong to a single recorded group. The earlier fold queries then became anchors. The two settings provide a check on directional consistency under different compositions. They do not represent independent archives.
+
+Each task used eight centers fitted on training anchors eligible for named defects. Class codes did not enter center fitting. All displayed differences use the unrounded left quantity minus the right quantity. Online Resource 2 preserves the original decision tables and the secondary seven-type scores obtained by excluding porosity only when scoring the existing assignments.
+
+\subsection*{Frozen representations and regional pooling}
+For Fig.~S1 the supervised reference was the ImageNet-1K ResNet-18 checkpoint identified by TorchVision as \texttt{IMAGENET1K\_V1}. We froze all model parameters and batch-normalization statistics. All models used the same $256\times384$ field. For P the replicated channels used the reference means $(0.485,0.456,0.406)$ and standard deviations $(0.229,0.224,0.225)$. U in this figure denotes the same checkpoint without channel normalization. Its meaning is local to Fig.~S1.
+
+The three pooling regions were the entire field, an automatically selected region and a rotated control. The selector used $17\times17$ local contrast, $5\times5$ smoothing, a 90th percentile threshold in the interior and an eight-connected rule. No reference box entered that selection. The $180^\circ$ control preserves area and shape. All readouts came from stage 3, upstream of the stage 4 gate. Differences across weld-trained backbones at this depth therefore include the effects of the training configuration.
+
+\subsection*{Gray-level processing}
+Before resizing or padding, the lower and upper limits were the order statistics at $\lceil0.01n\rceil$ and $\lceil0.99n\rceil$ for the $n$ pixels in each image. Values inside this window were mapped linearly to $[0,1]$ and values outside were clipped. If the endpoints coincided, the original transform applied. Both anchors and queries were processed under the same rule, with centers fitted for each archived readout.
+
+For each image, let $D$ be the union of same-type reference boxes and $N$ the union of the doubled-width and doubled-height boxes, clipped to the field, excluding $D$. The local statistics were $|\mu_D-\mu_N|$ and $|\mu_D-\mu_N|/\sigma_N$. A positive affine intensity transform without clipping leaves the latter ratio unchanged when $\sigma_N>0$. Neither region is a pixel-level tissue annotation.
+
+\newpage
+\plate{S1}
+The prespecified whole-image contrast P1 minus B1 was negative in both settings. With the automatic selection, P2 minus B2 had opposite signs. In the single group, P2 minus P1 was $+0.16518$, but the rotated control also scored higher than the whole image. P2 minus P3 was $+0.02324$ there and $-0.01758$ across the three folds. Pretraining source, objective and preprocessing all affect these comparisons.
+
+\newpage
+\plate{S2}
+Windowing the gated encoder reduced three-fold mixing from 54.39\% to 40.05\%. Retention dropped from 68.75\% to 61.01\% for incomplete penetration and from 44.35\% to 28.28\% for porosity. Single-group mixing rose from 50.06\% to 69.10\%. The directions of the between-type effect differed across settings.
+
+\newpage
+\section*{Loss, readout and direction tests}
+F1 and F2 used the original loss without and with a gate. G1 and G2 applied the fixed window to those checkpoints. F3 and F4 used decoupled contrastive learning, removing the positive pair from the denominator for each query and retaining all 30 negatives. The suffix 0 denotes a spatially constant within-image weight. The suffix s denotes a half-cycle displacement among cells with the same effective area.
+
+The differences between gate increments were $J=(G2-G1)-(F2-F1)$ for windowing and $I=(F4-F3)-(F2-F1)$ for the loss. The 11 directions in Fig.~S2 follow the registered decision family. An increase was a win if the contrast exceeded $10^{-12}$. For each setting we calculated the upper tail of a binomial distribution with 32 trials and success probability 0.5. The larger of the two probabilities entered the Holm correction. Directional replication also required positive mean effects, positive lower paired-run limits in both settings and a positive lower recorded-group limit in the three folds.
+
+The smallest adjusted probability, 0.1103, occurred for G1 minus F1. This contrast had positive means of $0.02152$ and $0.01096$. A bootstrap interval for a mean and a test of the chance of a run-level win address different quantities. None of the eleven direction criteria, seven practical criteria or three combined decisions passed. These outcomes do not establish equivalence.
+
+\section*{Projection audit}
+We projected only archived, unit-length 512-dimensional queries. Each task, readout and paired run had an independent embedding. Scikit-learn 1.9.1 used two dimensions, Euclidean distance, Barnes--Hut approximation with angle 0.5, random initialization, automatic learning rate, early exaggeration 12 and at most 2,000 iterations. The no-progress limit was 300 iterations and the minimum gradient norm was $10^{-7}$.
+
+The display uses the first paired run in the archived order, perplexity 20 and seed 20261219. Other settings used perplexities 10 and 30 at the same seed and perplexity 20 at seed 20261220. We fixed this display rule before projection, with the earlier development scores already known. All $4\times3\times32\times4=1,536$ maps were sealed before reference linkage. We checked all 384 archived type-by-cluster tables and reproduced the first run's 48 maps coordinate for coordinate.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Five-neighbor overlap between each two-dimensional map and its 512-dimensional input}\label{tab:map}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Task&Images&A (\%)&U (\%)&B (\%)&All maps (\%)&At iteration limit\\\midrule
+\tabrows{projection}\bottomrule
+\end{tabular*}
+\nline{A, U and B give the first paired run at the display setting. The range covers 384 maps per task. For every query, we compare its sets of five nearest other queries and divide the summed intersection sizes by five times the task size. All 384 single-group maps reached the iteration limit. Stable convergence was not established.}
+\end{minipage}
+
+\IfFileExists{figures/witw/FigS3.pdf}{%
+\newpage
+\plate{S3}
+}{%
+\smallskip
+The release includes the projection audit and counts. The local author copy includes Fig.~S3. The maps do not enter cluster fitting, scoring or model selection.
+}
+\end{document}

@@ -1,0 +1,64 @@
+% !TeX program = xelatex
+% A local reading guide. The public version contains aggregate figures only.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\Running}{从局部响应到全局分簇}
+\newcommand{\Edition}{焊缝射线图像聚类　图件审读本}
+\input{witw-style.tex}
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\newcommand{\heading}[2]{\noindent{\sffamily\fontsize{16.3}{19.2}\selectfont\bfseries\color{ink}#1\hspace{4mm}#2\par}\vspace{2mm}}
+\newcommand{\takeaway}[2]{\medskip\noindent{\color{rulegray}\rule{\linewidth}{.6pt}}\par
+ \ctitle{读图}\quad#1\par\ctitle{答辩时留意}\quad#2\par}
+\begin{document}
+\color{ink}
+\heading{01}{从一张焊缝射线图到一个簇号}
+\plate{1}
+\ctitle{研究问题}\quad 在训练图像和更新预算有限的情况下，模型学习给不同位置分配权重，能否让相同类型的缺陷更集中、不同类型的缺陷更分开？
+
+\ctitle{先分清两种向量}\quad 每批 16 张图，每张图生成两个视图。训练比较的是投影后的 64 维向量，同一张图的两个视图是正对。聚类使用投影前的 512 维图像向量，每张图最终只分给一个中心。
+\takeaway{A 在最后一层对所有位置平均。B 先计算 $4\times6$ 的空间权重，再做全局平均。两臂使用相同的训练图、视图和更新次数。}{筛选资格用过目录与 XML，研究方定义的 good 也参与训练。网络学习和中心拟合只看匿名像素或特征。已知类别总数决定了九个中心。图像记录组互斥，物理焊口身份未知。}
+\newpage
+\heading{02}{平均差值为正，缺陷已经聚好了吗？}
+\plate{2}
+\takeaway{先看 a。门控平均 ARI 从 $-0.04190$ 升至 $-0.02288$，相对变化 $+0.01903$。两个均值都低于固定边际随机分组的零期望。看 b 的 4,416 档，改用本档全部训练图拟合中心，差值成为 $-0.00374$。}{共同拟合让两种模型使用同一批 1,104 张图，各自在自己的空间中求中心。变号的是最大档三次差值的平均值。该档三个种子的正负号各自保持，主要变化来自种子 17 的正差缩小。}
+\newpage
+\heading{03}{少合并异类时，会拆散更多同类吗？}
+\plate{3}
+\ctitle{如何读四个象限}\quad 横轴向左表示异类被并到一起的比例下降，纵轴向下表示同类被分开的比例下降。理想位置在左下。小窗只放大原点附近的点，点旁数字为训练种子。
+
+\ctitle{核算一个点}\quad 在 4,416 张训练图、共同拟合、种子 17 的条件下，门控少错并了 44,335 对异类图，多拆散了 1,680 对同类图。
+\[
+ 100\times\frac{-44{,}335}{358{,}681}=-12.36\ {\rm pp},\qquad
+ 100\times\frac{1{,}680}{100{,}680}=+1.67\ {\rm pp}.
+\]
+\takeaway{959 张具名图上，最小档共用拟合的三次重复计数合并后，15 个比较中 8 个少错并、多拆散，7 个方向相反。}{全体 2,209 张图中有 1 个比较同时改善。图 a 的结论不能套用到图 b。多个图对共用同一张图，图对数量也不能充当独立训练次数。}
+\newpage
+\heading{04}{固定网络，换一批训练图拟合中心}
+\plate{4}
+{\small 看 d 的第一列。$198+385=583$。共同拟合下排名前两位的簇都向全档拟合后的最大簇贡献图像。最优重编号后仍有 225 张不一致。列内数字是图像数，c 的 27.39\% 按图对计。\par}
+\newpage
+\heading{05}{同一个骨干加上空间权重，多少图真的换了簇？}
+\plate{5}
+\takeaway{在 b 中，U 到 B 保持中心不动。三折只有 1.08\% 换簇，扩大单组为 1.67\%。c 改用图对作分母。d 每套读出使用自己的中心，回答的是另一个问题。}{单组中 B 比 A 高 $0.00910$，但同一骨干的 B 比 U 低 $0.00130$。总差包含训练经历、读出及相应的中心变化。不能仅凭总差把收益归给推理时的权重。}
+\newpage
+\heading{06}{气孔与未焊透更少混在一起，两类各自怎么样？}
+\plate{6}
+\takeaway{先看 d，再横向读 e 和 f。由居中门控改为梯度方案，单组错并率从 43.62\% 降到 35.79\%，未焊透保持率和气孔保持率也分别下降 14.22 和 5.34 个百分点。}{三折错并率从 44.64\% 升至 56.81\%。两种方案还同时改变了门控位置和描述量。答辩时需同时说明这两个限制。}
+\newpage
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+\heading{S1}{换成有监督预训练的参照模型，方向能重复吗？}
+\plate{S1}
+\takeaway{先看 P1 减 B1 的整图比较，再看 P2 减 B2 的自动选区比较。后者在三折为 $-0.01503$，在扩大单组为 $+0.14442$。}{单组无法估计记录组之间的变动。这里的 U 指外部模型保留原输入量纲，与图 5 的等权读出含义不同。}
+\newpage
+\heading{S2}{拉开灰度反差，聚类是否随之改善？}
+\plate{S2}
+{\small\ctitle{读图}\quad 780 张图中有 779 张的局部绝对反差增大。按邻域标准差归一化后，有 620 张的比值持平。两批开发任务联合检验 11 项比较，最小校正 $P=0.1103$，未通过预定判据。\par}
+\IfFileExists{figures/witw/FigS3.pdf}{
+\newpage
+\plate{S3}
+{\small\ctitle{如何读投影图}\quad 每个面板独立降维。图形和颜色代表封存后关联的参考类型。单组 384 张投影均达到 2,000 步上限。不能用二维图中点团之间的距离判断模型优劣。\par}
+}{}
+\end{document}

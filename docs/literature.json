@@ -1553,6 +1553,66 @@
     }
   },
   {
+    "id": "L43",
+    "key": "hubert1985comparing",
+    "title": "Comparing partitions",
+    "authors": "Lawrence Hubert; Phipps Arabie",
+    "year": 1985,
+    "venue": "Journal of Classification 2, 193–218",
+    "identifier": "10.1007/BF01908075",
+    "url": "https://link.springer.com/article/10.1007/BF01908075",
+    "task": "比较同一对象集上的两种分区",
+    "data": "有限对象集合",
+    "method": "讨论 Rand 指数的机会校正",
+    "metrics": "分区一致性",
+    "limitation": "校正所采用的零模型不代表焊口独立性",
+    "our_difference": "以原有图对整数复核 ARI，拆分同类和异类图对",
+    "verification": "原期刊题名页、书目信息和摘要",
+    "evidence": "https://link.springer.com/article/10.1007/BF01908075",
+    "verified_date": "2026-12-19",
+    "core_review": false,
+    "organization_status": "已核对原始书目页和摘要",
+    "organization_scope": "聚类诊断与投影图方法说明",
+    "further_access": "仅定向阅读所列内容，未复现原文实验",
+    "bibliographic_check": {
+      "date": "2026-12-19",
+      "sources": {
+        "期刊原始记录": "https://link.springer.com/article/10.1007/BF01908075"
+      },
+      "note": "Journal of Classification 2, 193–218"
+    }
+  },
+  {
+    "id": "L44",
+    "key": "vandermaaten2008tsne",
+    "title": "Visualizing Data using t-SNE",
+    "authors": "Laurens van der Maaten; Geoffrey Hinton",
+    "year": 2008,
+    "venue": "Journal of Machine Learning Research 9(86), 2579–2605",
+    "identifier": "JMLR 9(86) 2008 vandermaaten08a",
+    "url": "https://www.jmlr.org/papers/v9/vandermaaten08a.html",
+    "task": "高维数据可视化",
+    "data": "包括多类别图像等高维数据",
+    "method": "将高维样本映射到二维或三维",
+    "metrics": "邻域关系的低维呈现",
+    "limitation": "二维投影不能替代原空间聚类评价",
+    "our_difference": "每组开发查询和读出分别投影，另核对五近邻保留比例",
+    "verification": "原期刊题名页、书目信息和摘要",
+    "evidence": "https://www.jmlr.org/papers/v9/vandermaaten08a.html",
+    "verified_date": "2026-12-19",
+    "core_review": false,
+    "organization_status": "已核对原始书目页和摘要",
+    "organization_scope": "聚类诊断与投影图方法说明",
+    "further_access": "仅定向阅读所列内容，未复现原文实验",
+    "bibliographic_check": {
+      "date": "2026-12-19",
+      "sources": {
+        "期刊原始记录": "https://www.jmlr.org/papers/v9/vandermaaten08a.html"
+      },
+      "note": "Journal of Machine Learning Research 9(86), 2579–2605"
+    }
+  },
+  {
     "id": "STD01",
     "key": "dicom2024dpart3",
     "title": "DICOM PS3.3 2024d: Information Object Definitions",

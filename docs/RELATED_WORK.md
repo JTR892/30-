@@ -1,6 +1,13 @@
-# 相关工作与任务对照 · 2026-12-14
+# 相关工作与任务对照 · 2026-12-19
 
-研究文献42条，见[12/12 书目核查](LITERATURE_AUDIT_2026-12-12.md)和[12/13–14 增补](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+研究文献44条，见[12/12 书目核查](LITERATURE_AUDIT_2026-12-12.md)和[12/13–19 增补](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+
+## 分区一致性与投影图
+
+| 原文 | 支持的用途 | 对应材料 |
+|---|---|---|
+| [L43 Hubert 与 Arabie，1985](https://link.springer.com/article/10.1007/BF01908075) | 讨论 Rand 指数的机会校正。对于同一组图像，按同类和同簇计数复核分区一致性 | [图对整数](boundary_20261215/pairs.csv)及英文稿表 2 |
+| [L44 van der Maaten 与 Hinton，2008](https://www.jmlr.org/papers/v9/vandermaaten08a.html) | 以 t-SNE 可视化高维样本的邻域结构。本文逐任务、逐读出投影，另用原空间计分 | [投影范围](witw_20261219/design.md)与[投影诊断](witw_20261219/projection_audit.csv) |
 
 ## 灰度拉伸与对比学习目标
 
