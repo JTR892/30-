@@ -1,10 +1,14 @@
 # 焊缝射线图像聚类中空间注意力的适用边界与诊断分析
 
-## 12 月 19 日 · 中英文论文全文
+## 12 月 19 日导师终验 · 中英文论文全文
 
 **从局部响应到全局分簇：焊缝射线图像自监督缺陷聚类中空间门控的适用边界**
 
 **From Local Responses to Global Clusters: Limits of Spatial Gating in Self-Supervised Weld Radiograph Clustering**
+
+**本次交稿**　[中文全文](paper/witw-zh.pdf) · [English full text](paper/witw.pdf) · [验收记录与待确认项](docs/progress/W3_FIGURES_2026-12-19.md)
+
+两份全文已于北京时间 2026 年 12 月 19 日 17:00:21 提交至 [GitHub 固定版本 d4988a4](https://github.com/JTR892/30-/commit/d4988a4d6d2269363e60986207793d0c89eec937)。如网页预览较慢，可直接下载[中文 PDF](https://raw.githubusercontent.com/JTR892/30-/d4988a4d6d2269363e60986207793d0c89eec937/paper/witw-zh.pdf)或[英文 PDF](https://raw.githubusercontent.com/JTR892/30-/d4988a4d6d2269363e60986207793d0c89eec937/paper/witw.pdf)。`paper/main.tex` 和 `paper/boundary.tex` 保留早期研究长稿和审读稿，交稿源码见下表。
 
 | 作者审阅稿 | 论文全文 | 补充材料 1 | LaTeX |
 |---|---|---|---|
