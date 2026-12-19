@@ -1,10 +1,19 @@
-# 12 月 19 日英文初稿与图件
+# 12 月 19 日中英文论文与图件
+
+**从局部响应到全局分簇：焊缝射线图像自监督缺陷聚类中空间门控的适用边界**
 
 **From Local Responses to Global Clusters: Limits of Spatial Gating in Self-Supervised Weld Radiograph Clustering**
 
-[英文初稿 · 14 页](../../paper/witw.pdf)　[中文逐图讲解 · 公开版 8 页](../../paper/witw-gallery.pdf)　[补充材料 · 公开版 4 页](../../paper/ESM_1.pdf)　[42 张数据表](../../paper/ESM_2.zip)　[数据字典](data_dictionary.md)　[英文稿源码](../../paper/witw.tex)
+| 材料 | 中文 | English |
+|---|---|---|
+| 论文全文 · 14 页 | [中文 PDF](../../paper/witw-zh.pdf) · [LaTeX](../../paper/witw-zh.tex) | [PDF](../../paper/witw.pdf) · [LaTeX](../../paper/witw.tex) |
+| 补充材料 1 · 4 页 | [中文 PDF](../../paper/ESM_1-zh.pdf) · [LaTeX](../../paper/witw-supplement-zh.tex) | [PDF](../../paper/ESM_1.pdf) · [LaTeX](../../paper/witw-supplement.tex) |
+| 补充材料 2 · [42 张共享数据表](../../paper/ESM_2.zip) | [中文数据字典](data_dictionary-zh.md) | [Data dictionary](data_dictionary.md) |
+| 公开图件 | [中文矢量图](../../paper/figures/witw-zh/) · [中文图注](../../paper/witw-captions-zh.tex) | [Vector figures](../../paper/figures/witw/) · [Captions](../../paper/witw-captions.tex) |
 
-**一句话主张**　在同一焊缝射线图库内，固定训练预算后，末级空间门控对缺陷类型聚类的一致性增量随训练重复和中心拟合范围变化。正式配对结果见英文稿表 2。训练侧的表 3 和图 5 解释了在同一门控骨干上，空间加权引起的向量位移为何较少改变簇归属。
+[审校与核查记录](edition-review.md) · [中文逐图讲解 · 8 页](../../paper/witw-gallery.pdf) · [周验收记录](../progress/W3_FIGURES_2026-12-19.md)
+
+**一句话主张**　在同一焊缝射线图库内，固定训练预算后，末级空间门控对缺陷类型聚类的一致性增量随训练重复和中心拟合范围变化。正式配对结果见两版第 5 页表 2。训练侧的表 3 和图 5 解释了在同一门控骨干上，空间加权引起的向量位移为何较少改变簇归属。
 
 ## 从哪幅图核对哪句话
 
@@ -20,7 +29,7 @@
 | [S2](../../paper/figures/witw/FigS2.pdf) | 灰度拉伸和解耦对比损失。联合方向检验 0/11 通过，最小 Holm 校正 P 为 0.1103 | [检验族](../development_gray_objective_directions_20261214.csv) · [预定条件](../DEVELOPMENT_GRAY_OBJECTIVE_PROTOCOL_2026-12-14.md) |
 | S3 作者本机图 | 仅可视化训练侧开发查询。各折、各读出独立降维。全部 1,536 张图先封存坐标，随后核对 384 张八类列联表。公开版保留技术核验和分类计数 | [展示规则](design.md) · [投影检查](projection_audit.csv) · [各折分母](query_counts.csv) |
 
-[图注源文件](../../paper/witw-captions.tex) · [补充材料源码](../../paper/witw-supplement.tex) · [中文读图稿源码](../../paper/witw-gallery.tex) · [12/15 中文初稿与早期编号](../../paper/boundary.tex) · [长稿](../../paper/main.tex) · [周验收记录](../progress/W3_FIGURES_2026-12-19.md)
+[中文读图稿源码](../../paper/witw-gallery.tex) · [12/15 中文初稿与早期编号](../../paper/boundary.tex) · [长稿](../../paper/main.tex) · [周验收记录](../progress/W3_FIGURES_2026-12-19.md)
 
 ## 证据范围
 
@@ -38,16 +47,27 @@ python -m scripts.verify_receipt_main_counts
 python -m scripts.verify_boundary
 python -m scripts.witw.verify
 python -m scripts.witw.figures reports/analysis/witw-print
+python -m scripts.witw.figures reports/analysis/witw-print-zh --zh
 python -m scripts.witw.tables --zip reports/analysis/witw-print/ESM_2.zip
 python -m scripts.verify_literature
 python -m scripts.witw.bibliography
-cd paper
-latexmk -xelatex -halt-on-error witw.tex
-latexmk -xelatex -halt-on-error witw-supplement.tex
-latexmk -xelatex -halt-on-error witw-gallery.tex
+mkdir -p reports/analysis/witw-typeset
+(
+  cd paper
+  for src in witw witw-zh witw-supplement witw-supplement-zh
+  do
+    latexmk -xelatex -halt-on-error -outdir=../reports/analysis/witw-typeset "$src.tex" || exit 1
+  done
+)
+build=reports/analysis/witw-typeset
+python -m scripts.witw.chinese_pdf "$build/witw-zh.pdf" "$build/searchable-zh.pdf"
+python -m scripts.witw.chinese_pdf "$build/witw-supplement-zh.pdf" "$build/ESM_1-zh.pdf"
+python -m scripts.witw.verify_bilingual
 ```
 
-脚本以毫米固定画幅。公开命令输出 8 张汇总图的 PDF、EPS、SVG、PNG，论文使用随仓库保存的矢量 PDF。表格命令生成表 1–3 与补充投影核验表。文献命令先核对总台账和长稿，再按英文稿实际引用顺序生成 14 条记录。绘图规范的授权和调整见[来源说明](../../scripts/witw/THIRD_PARTY.md)。
+中文图使用 Arial 和 STHeiti。重绘时可用参数 `--zh-font` 指定本机可嵌入的中文 TrueType 无衬线字体。只编译稿件时可直接用仓库的矢量图，中文正文使用 TeX Live 的 xeCJK 与 Fandol。中文 PDF 在编译后写入字体的 Unicode 对照表，便于检索与复制。上面的编译命令把输出留在 reports/analysis 下，最后一条命令核对仓库 paper 目录中的公开交付件。
+
+每种语言输出 8 张汇总图的 PDF、EPS、SVG、PNG，图宽 174 mm。表格命令生成表 1–3 与补充投影核验表。文献命令先核对总台账和长稿，再按英文稿实际引用顺序生成 14 条记录。绘图规范的授权和调整见[来源说明](../../scripts/witw/THIRD_PARTY.md)。
 
 ### 仅限持有原封存档案的作者
 

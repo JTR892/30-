@@ -36,7 +36,7 @@ def build():
         if rec.get("doi"):
             suffix=r"\url{https://doi.org/"+rec["doi"]+"}"
         else:
-            suffix=r"\href{"+rec["url"]+r"}{\textcolor{linkblue}{Publication record}}"
+            suffix=r"\href{"+rec["url"]+r"}{\textcolor{linkblue}{\rowlabel{Publication record}{出版记录}}}"
         results.append(r"\bibitem{"+key+"} "+by+" ("+rec["year"]+") "+rec["title"]+". "+source+". "+suffix)
     results.append(r"\end{thebibliography}")
     (folder/"witw-tables/references.tex").write_text("\n".join(results)+"\n")

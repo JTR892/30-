@@ -1,12 +1,19 @@
 # 焊缝射线图像聚类中空间注意力的适用边界与诊断分析
 
-## 12 月 19 日 · 论文送审材料
+## 12 月 19 日 · 中英文论文全文
+
+**从局部响应到全局分簇：焊缝射线图像自监督缺陷聚类中空间门控的适用边界**
 
 **From Local Responses to Global Clusters: Limits of Spatial Gating in Self-Supervised Weld Radiograph Clustering**
 
-[英文初稿 PDF](paper/witw.pdf) · [中文逐图讲解](paper/witw-gallery.pdf) · [补充材料](paper/ESM_1.pdf) · [42 张汇总数据表](paper/ESM_2.zip) · [全部图件和复算入口](docs/witw_20261219/README.md) · [LaTeX 源码](paper/witw.tex) · [D1–D8 复核](docs/progress/W3_FIGURES_2026-12-19.md)
+| 作者审阅稿 | 论文全文 | 补充材料 1 | LaTeX |
+|---|---|---|---|
+| 中文 | [中文全文 PDF · 14 页](paper/witw-zh.pdf) | [中文补充材料 · 4 页](paper/ESM_1-zh.pdf) | [正文](paper/witw-zh.tex) · [补充材料](paper/witw-supplement-zh.tex) |
+| English | [Full manuscript · 14 pages](paper/witw.pdf) | [Online Resource 1 · 4 pages](paper/ESM_1.pdf) | [Manuscript](paper/witw.tex) · [Supplement](paper/witw-supplement.tex) |
 
-**导师可先读英文稿表 2、图 2–4。** 最大档 959 张具名缺陷图的平均 ARI 从 −0.04190 提高到 −0.02288。门控相对基线的均差在两种中心拟合范围下分别为 +0.01903、−0.00374。15 项不同的具名配对均出现少错并与少拆散之间的取舍。训练侧图 5、表 3 进一步区分骨干训练、读出和固定中心下的换簇。图 6 将气孔和未焊透的跨类混簇与两类内部保持放在一起。
+[补充材料 2 · 42 张汇总数据表](paper/ESM_2.zip) · [中文数据字典](docs/witw_20261219/data_dictionary-zh.md) · [双语审校记录](docs/witw_20261219/edition-review.md) · [中文逐图讲解](paper/witw-gallery.pdf) · [全部图件和复算入口](docs/witw_20261219/README.md) · [D1–D8 复核](docs/progress/W3_FIGURES_2026-12-19.md)
+
+**两版均可从第 5 页表 2 读起。** 用 4,416 幅图像训练、固定 1,104 幅训练图拟合中心时，959 幅具名缺陷图像的平均 ARI 从 −0.04190 升至 −0.02288，平均配对差为 +0.01903。改用全部训练图像拟合中心，平均差为 −0.00374。图 2–4 显示各次差异以及同类拆散和异类错并的变化。第 9 页表 3 和图 5 区分训练时引入门控与推理时启用空间权重的影响。图 6 对照气孔和未焊透的异类错并率与类内保持率。
 
 同库实验结论限于记录关联组，尚不能确认物理焊口或源片独立。公开版保留图 1–6、S1–S2 和 S3 的[投影统计](docs/witw_20261219/projection_audit.csv)，逐图标记限作者本机。导师终验及投稿声明待核实。
 

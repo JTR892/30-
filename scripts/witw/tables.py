@@ -18,6 +18,10 @@ REFERENCE=(
  ("未焊透","Incomplete penetration"),("未熔合","Lack of fusion"),("裂纹","Crack"),
  ("咬边","Undercut"),("内凹","Concavity"),("焊瘤","Overlap label"),("成形不良","Poor profile"))
 RANGE=(("defect_ari","common"),("defect_ari","own"),("ari","common"),("ari","own"))
+LABELS_ZH={en:zh for zh,en in REFERENCE}
+LABELS_ZH.update({"Study-defined no defect":"无缺陷（研究定义）","Total":"合计","Mean":"均值",
+                  "Largest minus smallest":"最大规模减最小规模","Three folds":"三折","One group":"单组",
+                  "Cosine":"余弦","Euclidean":"欧氏",**{f"Fold {i}":f"第 {i} 折" for i in (1,2,3)}})
 
 
 def choose(data,**conditions):
@@ -38,8 +42,13 @@ def math_number(v,digits=5,difference=False):
     return "$"+text+"$"
 
 
+def signed_count(value):
+    return "$"+format(int(value),"+,").replace(",", "{,}")+"$"
+
+
 def row(*elements):
-    return " & ".join(str(t) for t in elements)+r"\\"
+    cells=[rf"\rowlabel{{{t}}}{{{LABELS_ZH[t]}}}" if t in LABELS_ZH else str(t) for t in elements]
+    return " & ".join(cells)+r"\\"
 
 
 def emit(folder,name,lines):
@@ -73,7 +82,7 @@ def build(folder):
             assert abs(float(val)-scores[k])<1e-12
         items.append(row(seed,math_number(float(a["ari"])),math_number(float(b["ari"])),
                          math_number(float(d["d_ari"]),difference=True),
-                         *(f"{int(d[k]):+,}" for k in ("d_split","d_merged")),
+                         *(signed_count(d[k]) for k in ("d_split","d_merged")),
                          *(math_number(100*float(d[k]),2,True) for k in ("d_split_rate","d_merge_rate"))))
     items+=[r"\midrule",row("Mean",*(math_number(rc["primary"][k],difference=(k=="delta"))
                            for k in ("baseline","spatial","delta")),r"\textemdash",r"\textemdash",

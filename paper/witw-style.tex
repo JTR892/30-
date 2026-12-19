@@ -8,13 +8,17 @@
 \definecolor{muted}{HTML}{405365}
 \definecolor{rulegray}{HTML}{BDCAD4}
 \definecolor{linkblue}{HTML}{165A87}
-\newcommand{\StudyTitle}{From Local Responses to Global Clusters: Limits of Spatial Gating in Self-Supervised Weld Radiograph Clustering}
+\providecommand{\StudyTitle}{From Local Responses to Global Clusters: Limits of Spatial Gating in Self-Supervised Weld Radiograph Clustering}
+\providecommand{\PlateDir}{figures/witw}
+\providecommand{\CaptionFile}{witw-captions.tex}
+\providecommand{\ReviewDate}{19 December 2026}
+\providecommand{\rowlabel}[2]{#1}
 \providecommand{\Running}{Spatial gating in weld radiograph clustering}
 \providecommand{\Edition}{Manuscript for author review}
 \hypersetup{pdftitle={\StudyTitle},pdfauthor={},pdfsubject={\Edition},pdfdisplaydoctitle=true}
 \makeatletter
 \def\ps@review{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{muted}\Running\hfil\Edition}\vskip 3.2pt{\color{rulegray}\hrule height .5pt}}}
-\def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{muted}19 December 2026\hfil\thepage}}
+\def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{muted}\ReviewDate\hfil\thepage}}
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.3ex}{1.0ex}{\Large\bfseries\sffamily\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.9ex plus -.25ex}{.7ex}{\large\bfseries\sffamily\color{ink}}}
@@ -34,7 +38,7 @@
 \raggedbottom
 \emergencystretch=1.6em
 \newcommand{\plate}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
-  \includegraphics[width=174mm]{figures/witw/Fig#1.pdf}\par
+  \includegraphics[width=174mm]{\PlateDir/Fig#1.pdf}\par
   \captionof{figure}{\csname cap#1\endcsname}\label{fig:f#1}\end{minipage}\par\smallskip}
 \newcommand{\nline}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small\color{muted}#1\end{minipage}\par}
 \newcommand{\dari}{\Delta_{\mathrm{ARI}}}
@@ -42,4 +46,4 @@
 \newcommand{\Fig}[1]{Fig.~\ref{fig:f#1}}
 \newcommand{\ctitle}[1]{{\sffamily\bfseries\color{ink}#1}}
 \newcommand{\setcaption}[2]{\expandafter\def\csname cap#1\endcsname{#2}}
-\input{witw-captions.tex}
+\input{\CaptionFile}

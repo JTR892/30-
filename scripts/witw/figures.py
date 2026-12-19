@@ -1001,6 +1001,16 @@ def atlas(folder,dest):
         assert pdf.get_pagecount()==128
 
 
+def localize(canvas, labels, font):
+    """Replace labels after drawing, leaving the marks and coordinates intact."""
+    for text in canvas.texts:
+        original = text.get_text()
+        if original in labels:
+            text.set_text(labels[original])
+            text.set_fontfamily(["Arial", font])
+    return canvas
+
+
 def main():
     parser=argparse.ArgumentParser(description="Render the frozen analyses at 174 mm width")
     parser.add_argument("output",type=Path)
@@ -1008,19 +1018,27 @@ def main():
     parser.add_argument("--private",type=Path,help="sealed bundle with coordinates and colors")
     parser.add_argument("--atlas",action="store_true")
     parser.add_argument("--s3-only",action="store_true")
+    parser.add_argument("--zh",action="store_true",help="Use Chinese manuscript labels")
+    parser.add_argument("--zh-font",default="STHeiti",help="CJK TrueType sans family for --zh")
     args=parser.parse_args()
     if (args.atlas or args.s3_only) and not args.private:
         parser.error("S3 requires an archived private bundle")
+    if args.atlas and args.zh:
+        parser.error("The 128-page private audit atlas uses the original English labels")
     if args.private and args.output.resolve().is_relative_to(ROOT):
         parser.error("Individual development projections must stay outside the repository")
     args.output.mkdir(exist_ok=True,parents=True)
     verify(HOME)
+    labels = {}
+    if args.zh:
+        mpl.font_manager.findfont(args.zh_font, fallback_to_default=False)
+        labels = json.loads(Path(__file__).with_name("labels-zh.json").read_text(encoding="utf8"))
     if not args.s3_only:
         for func in DEFAULT_PLOTS:
-            func().export(args.output,proof=not args.pdf_only)
+            localize(func(),labels,args.zh_font).export(args.output,proof=not args.pdf_only)
     if args.private:
         verify_bundle(args.private,args.output/"aggregate")
-        fig_s3(args.private).export(args.output,proof=not args.pdf_only)
+        localize(fig_s3(args.private),labels,args.zh_font).export(args.output,proof=not args.pdf_only)
     assert all(not r["warnings"] and r["min_pt"]>=8 and r["height_mm"]<=234 for r in REPORT.values())
     (args.output/"layout.json").write_text(json.dumps(REPORT,indent=2)+"\n")
     if args.atlas:
