@@ -1,6 +1,20 @@
 # 相关工作与任务对照 · 2026-12-19
 
-研究文献44条，见[12/12 书目核查](LITERATURE_AUDIT_2026-12-12.md)和[12/13–19 增补](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+项目登记 66 篇研究文献和 1 份技术资料。两版期刊稿各引用 41 篇。见[12/19 书目核查](LITERATURE_AUDIT_2026-12-19.md)、[逐篇引文索引](../paper/reference-guide.pdf)和[查阅范围](LITERATURE_ACCESS.md)。下表列当前重点对照，十篇文献的训练人群及分区另有专表。技术资料STD01用于核对TIFF内嵌DICOM标识和源图引用字段。 [分区与类别复核](SPLIT_CLASS_COMPOSITION_REVIEW_2026-11-29.md) · [来源字段及实测对照](SOURCE_SURVEY_2026-11-30.md#历史路径与高相似对复核)
+
+## 期刊稿新增的任务与方法对照
+
+| 问题 | 资料及其用途 | 本文如何区别 |
+|---|---|---|
+| 找出有缺陷的图像，还是把同类缺陷聚在一起？ | [L60 综述](https://doi.org/10.1016/j.jmapro.2025.02.039)梳理焊接射线识别。[L45](https://doi.org/10.1080/13621718.2022.2061691)与 [L01](https://doi.org/10.1016/j.eswa.2025.126386)研究二分类 | 期刊稿第 1 节解释同类拆散和异类错并。缺陷类别互混可能不影响有无缺陷的判断 |
+| 数据库的总数如何解释？ | [L51 GDXray](https://doi.org/10.1007/s10921-015-0315-7)含多组对象。[L03 RIAWELC](https://doi.org/10.53375/ijecer.2023.320)包含三类缺陷和无缺陷 | 本库用九个中心，保留原分配再比较 959 幅具名缺陷图。本库样本数按实际接收记录核算 |
+| 定位、分割与整图赋簇的关系是什么？ | [L47](https://doi.org/10.1016/j.ndteint.2022.102764)、[L48](https://doi.org/10.1007/s40194-022-01281-w)研究检测，[L49](https://doi.org/10.1109/TIM.2021.3127645)研究像素分割。[L58](https://www.joca.cn/CN/10.11772/j.issn.1001-9081.2017.03.849)用重构差分检测气孔 | 缺陷区域有响应仍可能不改变最近中心。因此分别核对位移和换簇。L50 与 L59 作为分割和检测资料保留 |
+| 什么信息进入空间加权？ | [L52](https://doi.org/10.1109/CVPR.2018.00745)按通道重标定，[L05](https://doi.org/10.1007/978-3-030-01234-2_1)含通道与空间分支，[L28](https://doi.org/10.1016/j.patcog.2025.111820)使用正常图块参照 | 本文只加入末级空间分支，无单独正常图块库。L53、L55、L56 和 L61 对应的非局部、自蒸馏、梯度归因或多头自注意力未作为实验组件 |
+| 聚类何时影响编码器？ | [L09](https://proceedings.mlr.press/v48/xieb16.html)、[L10](https://doi.org/10.1007/978-3-030-01264-9_9)、[L54](https://proceedings.neurips.cc/paper_files/paper/2020/hash/70feb62b69f16e0238f741fab228fec2-Abstract.html)分别使用联合更新、交替训练和跨视图原型分配 | 本文先以实例对比学习表征，再按 [L62](https://doi.org/10.1109/TIT.1982.1056489) 的分配和更新原理拟合中心。实现见 [L65](https://www.jmlr.org/papers/v12/pedregosa11a.html) 与[实际代码](../src/weldstudy/features.py) |
+| 外部监督和重采样分别说明什么？ | [L46](https://doi.org/10.1016/j.ndteint.2022.102784)提供迁移学习背景，[L64](https://doi.org/10.1109/CVPR.2009.5206848)说明 ImageNet 来源，[L63](https://doi.org/10.1214/aos/1176344552)说明自助法 | 外部监督仅用于开发对照。重采样次数、抽样层次和训练参数以项目记录为准 |
+| 二维图可否替代分簇评价？ | [L66](https://www.jmlr.org/papers/v15/vandermaaten14a.html)给出树结构近似方法，与 L44 的原方法配套 | 采用 [Barnes–Hut 近似](../scripts/witw/embed.py)检查开发查询图的邻域，ARI 由原特征空间分配计算 |
+
+[全部 67 条的用途和引文位置](witw_20261219/reference-index.csv)另列历史稿引用与本稿备查项，包括通用综述 L57。下文保留较早的对照和预印本入口，引用版本以[当前 BibTeX](../paper/references.bib)为准。
 
 ## 分区一致性与投影图
 

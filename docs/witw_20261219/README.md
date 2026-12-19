@@ -6,14 +6,16 @@
 
 | 材料 | 中文 | English |
 |---|---|---|
-| 论文全文 · 14 页 | [中文 PDF](../../paper/witw-zh.pdf) · [LaTeX](../../paper/witw-zh.tex) | [PDF](../../paper/witw.pdf) · [LaTeX](../../paper/witw.tex) |
+| 论文全文 · 17 页 | [中文 PDF](../../paper/witw-zh.pdf) · [LaTeX](../../paper/witw-zh.tex) | [PDF](../../paper/witw.pdf) · [LaTeX](../../paper/witw.tex) |
 | 补充材料 1 · 4 页 | [中文 PDF](../../paper/ESM_1-zh.pdf) · [LaTeX](../../paper/witw-supplement-zh.tex) | [PDF](../../paper/ESM_1.pdf) · [LaTeX](../../paper/witw-supplement.tex) |
 | 补充材料 2 · [42 张共享数据表](../../paper/ESM_2.zip) | [中文数据字典](data_dictionary-zh.md) | [Data dictionary](data_dictionary.md) |
 | 公开图件 | [中文矢量图](../../paper/figures/witw-zh/) · [中文图注](../../paper/witw-captions-zh.tex) | [Vector figures](../../paper/figures/witw/) · [Captions](../../paper/witw-captions.tex) |
 
 [审校与核查记录](edition-review.md) · [中文逐图讲解 · 8 页](../../paper/witw-gallery.pdf) · [周验收记录](../progress/W3_FIGURES_2026-12-19.md)
 
-**一句话主张**　在同一焊缝射线图库内，固定训练预算后，末级空间门控对缺陷类型聚类的一致性增量随训练重复和中心拟合范围变化。正式配对结果见两版第 5 页表 2。训练侧的表 3 和图 5 解释了在同一门控骨干上，空间加权引起的向量位移为何较少改变簇归属。
+**文献导航**　[67 条逐篇引文索引](../../paper/reference-guide.pdf) · [全库 BibTeX](../../paper/references.bib) · [正文章节与文献编号](reference-index.csv) · [正文专用 BibTeX](../../paper/witw-references.bib) · [12 月 19 日核查](../LITERATURE_AUDIT_2026-12-19.md)
+
+**一句话主张**　在同一焊缝射线图库内，固定训练预算后，末级空间门控对缺陷类型聚类的一致性增量随训练重复和中心拟合范围变化。正式配对结果见两版第 6 页表 2。训练侧的第 10 页表 3 和图 5 解释了在同一门控骨干上，空间加权引起的向量位移为何较少改变簇归属。
 
 ## 从哪幅图核对哪句话
 
@@ -63,11 +65,12 @@ build=reports/analysis/witw-typeset
 python -m scripts.witw.chinese_pdf "$build/witw-zh.pdf" "$build/searchable-zh.pdf"
 python -m scripts.witw.chinese_pdf "$build/witw-supplement-zh.pdf" "$build/ESM_1-zh.pdf"
 python -m scripts.witw.verify_bilingual
+python -m scripts.witw.verify_reference_index
 ```
 
 中文图使用 Arial 和 STHeiti。重绘时可用参数 `--zh-font` 指定本机可嵌入的中文 TrueType 无衬线字体。只编译稿件时可直接用仓库的矢量图，中文正文使用 TeX Live 的 xeCJK 与 Fandol。中文 PDF 在编译后写入字体的 Unicode 对照表，便于检索与复制。上面的编译命令把输出留在 reports/analysis 下，最后一条命令核对仓库 paper 目录中的公开交付件。
 
-每种语言输出 8 张汇总图的 PDF、EPS、SVG、PNG，图宽 174 mm。表格命令生成表 1–3 与补充投影核验表。文献命令先核对总台账和长稿，再按英文稿实际引用顺序生成 14 条记录。绘图规范的授权和调整见[来源说明](../../scripts/witw/THIRD_PARTY.md)。
+每种语言输出 8 张汇总图的 PDF、EPS、SVG、PNG，图宽 174 mm。表格命令生成表 1–3 与补充投影核验表。文献命令先核对 67 条登记记录和各版引用键，再按两版相同的首次引用顺序生成 41 条记录，同时导出正文专用 BibTeX。正文第 15–17 页显示出版记录。绘图规范的授权和调整见[来源说明](../../scripts/witw/THIRD_PARTY.md)。
 
 ### 仅限持有原封存档案的作者
 

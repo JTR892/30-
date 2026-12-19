@@ -4,6 +4,7 @@ import re
 
 from pypdf import PdfReader
 
+from scripts.witw.bibliography import rendered
 from scripts.witw.verify import HEIGHTS, ROOT, vector_pdf
 
 PAPER = ROOT / "paper"
@@ -36,15 +37,17 @@ def clean(text):
     return re.sub(r"\s+", "", text)
 
 
-def public_pdf(stem, pages, figures):
+def public_pdf(stem, pages, figures, citations=()):
     pdf = PdfReader(PAPER / (stem + ".pdf"))
     assert len(pdf.pages) == pages, stem
     texts = [page.extract_text() for page in pdf.pages]
     assert clean(pdf.metadata.title) in clean(texts[0]), stem
     if stem.endswith("-zh"):
         assert all("焊缝射线图像" in page for page in texts), stem
-    urls, plates = set(), []
+    urls, plates, jumps = set(), [], []
+    printed = []
     for page, text in zip(pdf.pages, texts):
+        printed.extend(int(n) for n in re.findall(r"^\[(\d+)\]", text, re.M))
         assert not re.search(r"\?\?|�|/Users/|\.private|\.np[yz]|\.tiff?|[a-f0-9]{64}", text, re.I)
         for ref in page["/Resources"]["/Font"].values():
             assert "/ToUnicode" in ref.get_object(), (stem, ref.get_object()["/BaseFont"])
@@ -52,11 +55,23 @@ def public_pdf(stem, pages, figures):
             action = ref.get_object().get("/A")
             if action and action.get_object().get("/S") == "/URI":
                 urls.add(action.get_object()["/URI"])
+            if action and action.get_object().get("/S") == "/GoTo":
+                dest = str(action.get_object()["/D"])
+                if dest.startswith("cite."):
+                    jumps.append(dest[5:])
         for ref in page["/Resources"].get("/XObject", {}).values():
             form = ref.get_object()
             assert form["/Subtype"] == "/Form", stem
             plates.append(round(float(form["/BBox"][3]) * 25.4 / 72))
     assert plates == [HEIGHTS[f"Fig{i}"] for i in figures], (stem, plates)
+    if citations:
+        assert list(dict.fromkeys(jumps)) == citations, (stem, "citation destinations")
+        assert printed == list(range(1, len(citations) + 1)), (stem, "numbering")
+        targets = pdf.named_destinations
+        assert {d[5:] for d in targets if d.startswith("cite.")} == set(citations)
+        for n, key in enumerate(citations, 1):
+            pos = pdf.get_destination_page_number(targets["cite." + key])
+            assert re.search(rf"^\[{n}\]", texts[pos], re.M), (stem, n, key)
     print(stem, len(texts), "searchable pages,", len(plates), "public figures")
     return urls
 
@@ -66,10 +81,11 @@ def main():
     check_source("witw-supplement")
     check_source("witw-captions")
     registry = (PAPER / "witw-tables/references.tex").read_text(encoding="utf8")
-    cited = list(dict.fromkeys(re.findall(r"\\cite\{([^}]+)\}", main_en)))
+    cited, expected, subset = rendered()
+    assert registry == expected, "rebuild references with python -m scripts.witw.bibliography"
+    assert (PAPER / "witw-references.bib").read_text(encoding="utf8") == subset
     assert cited == re.findall(r"\\bibitem\{([^}]+)\}", registry)
     originals = set(re.findall(r"\\(?:href|url)\{([^}]+)\}", registry + main_en))
-    assert len(cited) == 14
     for folder in ("witw", "witw-zh"):
         path = PAPER / "figures" / folder
         assert {f.stem for f in path.glob("*.pdf")} == set(HEIGHTS) - {"FigS3"}
@@ -77,7 +93,7 @@ def main():
             if name != "FigS3":
                 vector_pdf(path / (name + ".pdf"), height)
     for suffix in ("", "-zh"):
-        assert public_pdf("witw" + suffix, 14, range(1, 7)) == originals
+        assert public_pdf("witw" + suffix, 17, range(1, 7), cited) == originals
         public_pdf("ESM_1" + suffix, 4, ("S1", "S2"))
     print(len(cited), "cited records and all PDF link targets match the sources")
 

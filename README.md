@@ -8,12 +8,14 @@
 
 | 作者审阅稿 | 论文全文 | 补充材料 1 | LaTeX |
 |---|---|---|---|
-| 中文 | [中文全文 PDF · 14 页](paper/witw-zh.pdf) | [中文补充材料 · 4 页](paper/ESM_1-zh.pdf) | [正文](paper/witw-zh.tex) · [补充材料](paper/witw-supplement-zh.tex) |
-| English | [Full manuscript · 14 pages](paper/witw.pdf) | [Online Resource 1 · 4 pages](paper/ESM_1.pdf) | [Manuscript](paper/witw.tex) · [Supplement](paper/witw-supplement.tex) |
+| 中文 | [中文全文 PDF · 17 页](paper/witw-zh.pdf) | [中文补充材料 · 4 页](paper/ESM_1-zh.pdf) | [正文](paper/witw-zh.tex) · [补充材料](paper/witw-supplement-zh.tex) |
+| English | [Full manuscript · 17 pages](paper/witw.pdf) | [Online Resource 1 · 4 pages](paper/ESM_1.pdf) | [Manuscript](paper/witw.tex) · [Supplement](paper/witw-supplement.tex) |
 
 [补充材料 2 · 42 张汇总数据表](paper/ESM_2.zip) · [中文数据字典](docs/witw_20261219/data_dictionary-zh.md) · [双语审校记录](docs/witw_20261219/edition-review.md) · [中文逐图讲解](paper/witw-gallery.pdf) · [全部图件和复算入口](docs/witw_20261219/README.md) · [D1–D8 复核](docs/progress/W3_FIGURES_2026-12-19.md)
 
-**两版均可从第 5 页表 2 读起。** 用 4,416 幅图像训练、固定 1,104 幅训练图拟合中心时，959 幅具名缺陷图像的平均 ARI 从 −0.04190 升至 −0.02288，平均配对差为 +0.01903。改用全部训练图像拟合中心，平均差为 −0.00374。图 2–4 显示各次差异以及同类拆散和异类错并的变化。第 9 页表 3 和图 5 区分训练时引入门控与推理时启用空间权重的影响。图 6 对照气孔和未焊透的异类错并率与类内保持率。
+**参考文献**　[逐篇索引 PDF](paper/reference-guide.pdf) · [两版正文引用的 41 篇](paper/witw-references.bib) · [项目总库 67 条](paper/references.bib) · [旧稿与本稿对照](docs/witw_20261219/reference-index.csv) · [题录核查及版本差异](docs/LITERATURE_AUDIT_2026-12-19.md)
+
+**两版均可从第 6 页表 2 读起。** 用 4,416 幅图像训练、固定 1,104 幅训练图拟合中心时，959 幅具名缺陷图像的平均 ARI 从 −0.04190 升至 −0.02288，平均配对差为 +0.01903。改用全部训练图像拟合中心，平均差为 −0.00374。图 2–4 显示各次差异以及同类拆散和异类错并的变化。第 10 页表 3 和图 5 区分训练时引入门控与推理时启用空间权重的影响。图 6 对照气孔和未焊透的异类错并率与类内保持率。
 
 同库实验结论限于记录关联组，尚不能确认物理焊口或源片独立。公开版保留图 1–6、S1–S2 和 S3 的[投影统计](docs/witw_20261219/projection_audit.csv)，逐图标记限作者本机。导师终验及投稿声明待核实。
 
@@ -262,7 +264,7 @@ P1 的相对响应与 P2 的第二、三阶段局部同类排序均未达到预�
 | 12/12 新增开发参照 | 一套外部权重、24 次拟合、7,218 个查询簇号。该次复算时，本地 94 项数据与协议测试及 88 项网络测试通过 | [开发参照与复算命令](docs/DEVELOPMENT_FROZEN_REFERENCE_2026-12-12.md) |
 | 12/12 训练步数开发对照 | 24 条连续轨迹、48 份模型快照、144 项聚类条件。97 项数据与协议测试、91 项网络测试通过 | [报告与复算命令](docs/DEVELOPMENT_ATTENTION_BUDGET_2026-12-12.md) |
 | 12/13 开发复验 | 768 条训练轨迹、1,024 个快照、2,048 次八中心拟合。103 项数据与协议测试、96 项网络测试通过 | [11 张公开汇总表与复算方法](docs/DEVELOPMENT_ATTENTION_SEEDS_2026-12-13.md#7-如何复算) |
-| 文献与论文材料 | 台账含44篇研究文献及1份来源字段技术资料。英文审读稿引用14项，原长稿引用33个不同条目，其中含1份技术资料 | [12/12 书目核查](docs/LITERATURE_AUDIT_2026-12-12.md)、[12/13–19 补入 L38–L44 与阅读范围](docs/LITERATURE_ACCESS.md)、[局部细节与缺陷类型聚类](docs/RELATED_WORK.md#局部细节与缺陷类型聚类)、[论文源码](paper/main.tex) |
+| 文献与论文材料 | 台账含 66 篇研究文献及 1 份技术资料。中英文期刊稿均引用 41 篇，长稿引用 33 条，其中 1 条为技术资料 | [12/19 书目核查](docs/LITERATURE_AUDIT_2026-12-19.md)、[历次增补与查阅范围](docs/LITERATURE_ACCESS.md)、[局部细节与缺陷类型聚类](docs/RELATED_WORK.md#局部细节与缺陷类型聚类)、[论文源码](paper/main.tex) |
 
 候选池由19,070种good内容和8,235种具名缺陷内容组成。good按研究者定义作为无缺陷参考；八类为气孔、未焊透、未熔合、焊瘤、咬边、成形不良、内凹和裂纹。目录/XML参考用于候选资格筛选，学习阶段与参考表分离。这里的内容数是像素去重计数，专业判读与来源资格按各自证据登记。
 
