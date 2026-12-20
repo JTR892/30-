@@ -1,6 +1,6 @@
 # 焊缝射线图像聚类中空间注意力的适用边界与诊断分析
 
-**5 分钟论文汇报**　[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [预览 5 页 PDF](slides/weld-clustering-5min.pdf) · [逐页证据与数字来源](slides/README.md)
+**5 分钟论文汇报 · 封面与 5 页正文**　[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [预览 6 页 PDF](slides/weld-clustering-5min.pdf) · [逐页证据与数字来源](slides/README.md)
 
 ## 12 月 19 日导师终验 · 中英文论文全文
 

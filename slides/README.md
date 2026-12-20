@@ -1,15 +1,18 @@
-# 空间注意力能让同类缺陷聚在一起吗？
+# 从局部响应到全局分簇：焊缝射线图像自监督缺陷聚类中空间门控的适用边界
 
-[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [查看五页 PDF](weld-clustering-5min.pdf) · [中文论文](../paper/witw-zh.pdf) · [English manuscript](../paper/witw.pdf)
+[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [查看封面与五页正文](weld-clustering-5min.pdf) · [中文论文](../paper/witw-zh.pdf) · [English manuscript](../paper/witw.pdf)
 
-在同一批焊缝射线测试图上，固定训练好的模型，仅改变拟合聚类中心所用的训练图，空间门控相对基线的平均 ARI 差就从 +0.01903 变为 −0.00374。本研究在给定训练预算下未观察到稳定的聚类改善。
+空间注意力能否让同类缺陷聚在一起，同时减少异类混入？在 4,416 张图的训练规模下，固定模型和测试图，把拟合聚类中心用的训练图从 1,104 张增至 4,416 张，空间门控相对基线的平均缺陷 ARI 差由 +0.01903 变为 −0.00374。在本研究的训练预算和拟合条件下，空间门控没有带来稳定的聚类改善。
 
 ## 五分钟汇报与论文证据
 
-| 页 | 时段 | 问题 | 依据 |
+共六张幻灯片。封面只报论文题目，计入开场 30 秒。下表从正文开始编号，结果表在正文第 4 页，即文件第 5 张。
+
+| 页 | 时段 | 汇报内容 | 依据 |
 | --- | --- | --- | --- |
-| 1 | 0:00–0:30 | 检测人员查找同类案例时，会混入哪些异类、漏掉哪些同类？ | [论文引言](../paper/witw-zh.pdf#page=1)中的检索示例说明聚类动机，实验评价整图分簇 |
-| 2 | 0:30–1:30 | 有无缺陷的判断和分割后的缺陷分类，各自回答什么？ | [Wang 等，2025](https://doi.org/10.1016/j.eswa.2025.126386) 与 [Nacereddine 等，2019](https://doi.org/10.1016/j.compind.2019.02.010)，对应论文参考文献 1、2 |
+| 封面 | 0:00–0:10 | 论文题目 | [中文稿首页](../paper/witw-zh.pdf#page=1) |
+| 1 | 0:10–0:30 | 检测人员打开甲所在的簇，为什么混入了气孔图丙，又漏掉了未焊透图乙？ | 根据[论文引言](../paper/witw-zh.pdf#page=1)构造的四图教学示例。甲、乙、丙、丁及其分组均为示意。实际实验评价整图分簇 |
+| 2 | 0:30–1:30 | 有无缺陷的判断和分割后的缺陷聚类，各自回答什么？ | [Wang 等，2025](https://doi.org/10.1016/j.eswa.2025.126386) 与 [Nacereddine 等，2019](https://doi.org/10.1016/j.compind.2019.02.010)，对应论文参考文献 1、2 |
 | 3 | 1:30–3:00 | 如何把空间加权的比较与中心拟合范围的比较分开？ | [论文图 1](../paper/witw-zh.pdf#page=4)与[预定方案](../docs/RECEIPT_MAIN_PROTOCOL_2026-12-04.md)。4 × 6 方格示意权重，颜色没有对应的实测数值 |
 | 4 | 3:00–4:15 | 固定编码器和评价图像，两个模型的平均排名为什么会变？ | [表 1](../paper/witw-zh.pdf#page=3)、[表 2](../paper/witw-zh.pdf#page=6)、[图 2 及对应正文](../paper/witw-zh.pdf#page=7)、[逐种子结果](../docs/boundary_20261215/fit_shift.csv) |
 | 5 | 4:15–5:00 | 错并异类和拆散同类能否一起减少？ | [论文图 3](../paper/witw-zh.pdf#page=8)、[图对计数](../docs/boundary_20261215/pairs.csv)及[配对差](../docs/boundary_20261215/paired.csv)。等量重抽训练图是后续计划 |
