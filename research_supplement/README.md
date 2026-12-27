@@ -17,7 +17,13 @@ python -m research_supplement.rebuild all
 2. 重建六份可从公开计数还原的诊断表，运行九组开发核验，重绘中英文各八张图、重排六个表格块并打包补充数据。预期 23 份输出与交稿文件逐字节相同。可单独执行下文每行的命令。
 3. **需要从六个模型终点的 81,408,000 字节特征及中心开始**时，在授权环境解压 01-core6.zip，令 `$P` 指向解压根目录，运行 `python -m research_supplement.evaluation.replay "$P/core6"`。预期 26,508 次指派及 24 个 ARI 复核通过。完整三档改用 02-archive18.zip 中的 `$P/archive18`。见[受控材料指针与操作](checkpoints/README.md)。
 
-**正式图像集**　[加密分卷清单](data/encrypted_parts.csv)对应 7,361 张图。训练实际使用 4,416 张，另有预留 736 张、最终评价 2,209 张。分卷只含原模型的无损 uint16 数组、匿名分区及输入校验记录。密钥单独交接。[数据说明](data/README.md)给出解密、逐图校验及权重重放步骤。
+**正式图像集**　[原仓库的加密数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext)与[分卷校验清单](data/encrypted_parts.csv)对应 7,361 张图。训练实际使用 4,416 张，另有预留 736 张、最终评价 2,209 张。分卷只含原模型的无损 uint16 数组、匿名分区及输入校验记录。密钥单独交接。[数据说明](data/README.md)给出下载、解密、逐图校验及权重重放步骤。
+
+只需要公开材料时建议单独克隆主分支。完整克隆会取回约 4.95 GB 密文。若需按卷恢复实际模型输入，在主分支根目录运行 `python -m research_supplement.data.download "$HOME/rc-m01-encrypted"`。
+
+~~~sh
+git clone --depth 1 --single-branch --branch main https://github.com/JTR892/30-.git
+~~~
 
 **公开与受控的分界**　此仓库公开。图像原件、XML、逐图特征与预测、原始身份、权重及私有台账由项目数据保管人离线保存。仅下载主分支即可复算论文的公开汇总结果。重提训练特征还需要解密的输入和 02 权重包。未收到母片、物理焊口编号和裁剪对应表。划分清单中的 component 仅表示可查记录的关联分组。
 

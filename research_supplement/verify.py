@@ -14,6 +14,7 @@ from scripts.verify_receipt_main_counts import verify
 from scripts.verify_boundary import verify as boundary
 from scripts.boundary_analysis import HOME, ROOT, DOCS, read, SIZES, SEEDS, ARMS, FITS
 from scripts.witw.tables import selected_files
+from research_supplement.data.download import index as transfer_index, matches
 
 HERE = ROOT / "research_supplement"
 
@@ -36,10 +37,20 @@ def proof():
         check(f not in listed and (ROOT/f).resolve().is_relative_to(ROOT), f)
         listed.add(f)
         check(digest(ROOT/f)==hexdigest,f)
+    blocks = HERE/"data/ciphertext"
     expected = {p.relative_to(ROOT).as_posix() for p in HERE.rglob("*")
-                if p.is_file() and "__pycache__" not in p.parts and p.name not in ("SHA256SUMS",".DS_Store")}
+                if p.is_file() and "__pycache__" not in p.parts and p.name not in ("SHA256SUMS",".DS_Store")
+                and not p.is_relative_to(blocks)}
     check(expected<=listed,"supplement checksum coverage")
     print(len(rows),"public SHA-256 digests verified")
+    _, groups = transfer_index()
+    files = {b["file"]:b for group in groups.values() for b in group}
+    check(len(files)==408,"transport index")
+    if blocks.is_dir():
+        check({p.name for p in blocks.iterdir() if p.name!=".DS_Store"}==set(files),"block filenames")
+        for name, meta in files.items():
+            check(matches(blocks/name,meta),name)
+        print(len(files),"encrypted transport blocks verified")
 
 
 def check_splits(result):

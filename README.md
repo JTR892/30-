@@ -4,6 +4,8 @@
 
 仓库根目录运行 `python -m research_supplement.verify`，可从 36 张类别与簇的交叉表核算 72 个 ARI。[正式研究图像集](research_supplement/data/README.md)含训练 4,416 张、预留 736 张和最终评价 2,209 张。数组与匿名划分加密保存。已知记录组可复查，原始母片身份未提供。
 
+**只取论文与代码**　[下载主分支 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip) 或运行 `git clone --single-branch --depth 1 --branch main https://github.com/JTR892/30-.git`。完整克隆还会取回[数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext)中约 4.95 GB 的密文。复核模型输入请使用[支持断点续传的下载命令](research_supplement/data/README.md)。
+
 **5 分钟论文汇报 · 封面与 5 页正文**　[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [预览 6 页 PDF](slides/weld-clustering-5min.pdf) · [逐页证据与数字来源](slides/README.md)
 
 ## 12 月 19 日导师终验 · 中英文论文全文

@@ -16,6 +16,18 @@
 
 ## 7,361 张正式研究图像
 
+[原仓库数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext) · [408 块密文的 SHA-256](blocks.csv) · [32 卷校验清单](encrypted_parts.csv) · [下载与拼接程序](download.py)
+
+只复算公开指标时，下载主分支即可。需恢复实际输入时，从主分支根目录运行以下命令。下载和拼接只用 Python 3.12 标准库。下例令 `$PARTS` 指向仓库外的目录。程序逐块比对 SHA-256，合并后逐卷比对。中断后重复同一命令会继续下载。
+
+~~~sh
+umask 077
+PARTS="$HOME/rc-m01-encrypted"
+python -m research_supplement.data.download "$PARTS"
+~~~
+
+如果已经有数据分支的副本，可在上条命令末尾加 `--from-checkout "$DATA_REPO/research_supplement/data/ciphertext"` 从本地拼接。两种方式的预期结果相同，均生成 `rc-m01-01.zip.age` 至 `rc-m01-32.zip.age`。单独下载主分支 ZIP 不包含密文。下载与解密合计建议预留 13 GB 可用空间，如另克隆数据分支，还要计入工作树和 Git 对象空间。
+
 模型实际读取的三部分输入共 6,745,015,496 字节（含 NPY 头）。保留原始分辨率、位深和学习清单行序。经过 ZIP 无损压缩和 [age](https://github.com/FiloSottile/age) 加密，32 卷共 4,952,036,175 字节。此版本不含 TIFF 文件头、原始路径、XML、缺陷类别、权重或解密密钥。原图像内的像素标记可能保留，解密后的文件仅限获准的复核环境。
 
 | [分卷](encrypted_parts.csv) | 内容 | 数量 |
@@ -25,7 +37,7 @@
 | 14–18 | 预留，未参与选模或参数更新 | 736 张 |
 | 19–32 | 冻结后的最终评价 | 2,209 张 |
 
-在仓库根目录使用 Python 3.12、NumPy 2.5.5、age 1.4.0。将 `$PARTS` 指向 32 份密文所在目录，`$IDENTITY` 指向单独交接的本地密钥文件，`$VIEWS` 指向仓库外一个尚不存在的目录。预留至少 8 GB 解密空间。密钥内容不需要粘贴到命令中。
+在仓库根目录使用 Python 3.12、NumPy 2.5.5、age 1.4.0。将 `$PARTS` 指向 32 份密文所在目录，`$IDENTITY` 指向单独交接的本地密钥文件，`$VIEWS` 指向仓库外一个尚不存在的目录。预留至少 8 GB 解密空间。密钥内容不需要粘贴到命令中。若 age 未加入 PATH，可在解密命令中加 `--age "$AGE"` 指向可执行文件的完整路径。
 
 ~~~sh
 python -m research_supplement.data.views unpack "$PARTS" "$VIEWS" --identity "$IDENTITY"
