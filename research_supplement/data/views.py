@@ -53,16 +53,22 @@ def ordered_files(folder):
     return paths
 
 
-def verify(folder, packet=None):
+def verify(folder, packet=None, manifests_only=False):
     paths = ordered_files(folder)
     if packet:
         for f in META:
             src = packet/f if f.startswith("configs/") else packet/"work"/f
             require((folder/f).read_bytes()==src.read_bytes(),"Manifest does not match the model archive")
-    expected = set(META) | set(paths)
+    expected = set(META) if manifests_only else set(META) | set(paths)
     actual = {f.relative_to(folder).as_posix() for f in folder.rglob("*")
               if f.is_file() and f.name!=".DS_Store"}
     require(actual==expected,"Unexpected or missing files in the restored dataset")
+    if packet:
+        print("All seven private manifests match the supplied model archive.")
+    if manifests_only:
+        print("Verified 7361 distinct IDs: 4416 train, 736 calibration, 2209 final.")
+        print("Recorded groups: 327, 328, 980. Intersections: 0. Image arrays were not loaded.")
+        return
     total = 0
     for name,digest in paths.items():
         file = folder/name
@@ -72,15 +78,15 @@ def verify(folder, packet=None):
         total += file.stat().st_size
     print("Verified 4416 train, 736 calibration, 2209 final, 7361 distinct IDs and all NPY digests.")
     print("Recorded-group intersections: 0. NPY bytes:",total)
-    if packet:
-        print("All seven private manifests match the supplied model archive.")
 
 
-def unpack(source, target, identity, age, packet):
+def unpack(source, target, identity, age, packet, manifests_only=False):
     require(not target.is_relative_to(ROOT) and not target.is_relative_to(source),
             "Choose a new private output directory outside the repository and downloads")
     parts = rows(PLAN)
     require(sum(int(r["images"]) for r in parts)==sum(SIZE.values()),"Incomplete ciphertext inventory")
+    if manifests_only:
+        parts = parts[:1]
     for i,r in enumerate(parts,1):
         name = f"rc-m01-{i:02d}.zip.age"
         require(r["filename"]==name and (source/name).stat().st_size==int(r["bytes"]),"Missing or truncated part")
@@ -104,8 +110,9 @@ def unpack(source, target, identity, age, packet):
                             "The partition or sequence of the arrays differs")
                     z.extractall(dest)
             archive.unlink()
-        require(next(members,None) is None,"Incomplete image order")
-        verify(dest,packet)
+        if not manifests_only:
+            require(next(members,None) is None,"Incomplete image order")
+        verify(dest,packet,manifests_only)
         dest.rename(target)
 
 
@@ -121,12 +128,13 @@ def main():
     verify_cli.add_argument("target",type=Path)
     for sub in (extract,verify_cli):
         sub.add_argument("--packet",type=Path,help="Optional extracted core6 or archive18 root")
+        sub.add_argument("--manifests-only",action="store_true",help="Check just the split and input records (volume 01)")
     args = p.parse_args()
     os.umask(0o077)
     if args.op=="verify":
-        verify(args.target.resolve(),args.packet)
+        verify(args.target.resolve(),args.packet,args.manifests_only)
     else:
-        unpack(args.source.resolve(),args.target.resolve(),args.identity,args.age,args.packet)
+        unpack(args.source.resolve(),args.target.resolve(),args.identity,args.age,args.packet,args.manifests_only)
 
 
 if __name__=="__main__":

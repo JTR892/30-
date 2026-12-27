@@ -4,7 +4,11 @@
 
 仓库根目录运行 `python -m research_supplement.verify`，可从 36 张类别与簇的交叉表核算 72 个 ARI。[正式研究图像集](research_supplement/data/README.md)含训练 4,416 张、预留 736 张和最终评价 2,209 张。数组与匿名划分加密保存。已知记录组可复查，原始母片身份未提供。
 
-**只取论文与代码**　[下载主分支 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip) 或运行 `git clone --single-branch --depth 1 --branch main https://github.com/JTR892/30-.git`。完整克隆还会取回[数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext)中约 4.95 GB 的密文。复核模型输入请使用[支持断点续传的下载命令](research_supplement/data/README.md)。
+**导师免密复核**　用协作者账号登录后，打开[原仓库 Releases](https://github.com/JTR892/30-/releases) 中的 RC-M01 草稿，在 Assets 下下载 `01-core6.zip` 和 `00-SHA256SUMS.txt`。另取[主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)。安装 NumPy 后，按[复核指南](research_supplement/REVIEW.md)运行一条命令可重算六个终点的聚类分配与 24 个 ARI。附件为普通 ZIP，保持草稿状态。
+
+**公开存档**　主分支包含图表底数和复算代码。数据分支保存[六终点数值密文](research_supplement/checkpoints/README.md)和[7,361 张图及划分的密文](research_supplement/data/README.md)。协作者使用草稿里的 ZIP，无需解密。
+
+只需要主分支时使用 `git clone --single-branch --depth 1 --branch main https://github.com/JTR892/30-.git`。完整克隆还会取回约 5.03 GB 的密文。
 
 **5 分钟论文汇报 · 封面与 5 页正文**　[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [预览 6 页 PDF](slides/weld-clustering-5min.pdf) · [逐页证据与数字来源](slides/README.md)
 

@@ -11,6 +11,17 @@ from research_supplement.data.receipt import read, check_file
 from research_supplement.evaluation.export import CONFIG
 
 
+def refit(x, centers, assignments, config):
+    """Recompute one fit using only its original training prefix."""
+    model = KMeans(n_clusters=config["k"], random_state=config["kmeans_seed"],
+                   n_init=config["kmeans_n_init"], max_iter=config["kmeans_max_iter"]).fit(x)
+    _, order = linear_sum_assignment(cdist(model.cluster_centers_,centers))
+    expected = centers[order]
+    np.testing.assert_allclose(model.cluster_centers_,expected,atol=1e-6,rtol=0)
+    np.testing.assert_array_equal(order[model.predict(x)],assignments)
+    return float(np.abs(model.cluster_centers_-expected).max())
+
+
 def check_training_fits(root):
     train = root / "work/train/run"
     frozen = read(train/"outputs_frozen.json")
@@ -35,13 +46,7 @@ def check_training_fits(root):
                         np.testing.assert_array_equal(common["assignments"],own["assignments"])
                     else:
                         x = features[:len(data["sample_ids"])]
-                        model = KMeans(n_clusters=config["k"],random_state=config["kmeans_seed"],
-                                       n_init=config["kmeans_n_init"],max_iter=config["kmeans_max_iter"]).fit(x)
-                        _, order = linear_sum_assignment(cdist(model.cluster_centers_,data["centers"]))
-                        expected = data["centers"][order]
-                        error = max(error, float(np.abs(model.cluster_centers_-expected).max()))
-                        np.testing.assert_allclose(model.cluster_centers_,expected,atol=1e-6,rtol=0)
-                        np.testing.assert_array_equal(order[model.predict(x)],data["assignments"])
+                        error = max(error,refit(x,data["centers"],data["assignments"],config))
                         fits += 1
                     checked += 1
     target = (30,36) if (root/"software/frozen-source.zip").is_file() else (12,12)

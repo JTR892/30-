@@ -1,5 +1,7 @@
 # 评价、独立重放和已知问题
 
+协作者可按[免密复核](../REVIEW.md)解开 01 或 02，程序会按封存的原始行序重算指派和评分。复算主结果只需 Python 和 NumPy。
+
 ## 公开核算
 
 - [类别 × 簇计数](../predictions/cluster_counts.csv) → [图对算法](../verify.py) → [72 项整数记录](../../docs/receipt_main_pair_totals_20261204.json) → [72 个 ARI、36 组配对及均值](../../docs/receipt_main_results_20261204.json)。

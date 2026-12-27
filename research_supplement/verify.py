@@ -38,19 +38,25 @@ def proof():
         listed.add(f)
         check(digest(ROOT/f)==hexdigest,f)
     blocks = HERE/"data/ciphertext"
+    features = HERE/"checkpoints/ciphertext"
     expected = {p.relative_to(ROOT).as_posix() for p in HERE.rglob("*")
                 if p.is_file() and "__pycache__" not in p.parts and p.name not in ("SHA256SUMS",".DS_Store")
-                and not p.is_relative_to(blocks)}
+                and not p.is_relative_to(blocks) and not p.is_relative_to(features)}
     check(expected<=listed,"supplement checksum coverage")
     print(len(rows),"public SHA-256 digests verified")
     _, groups = transfer_index()
     files = {b["file"]:b for group in groups.values() for b in group}
     check(len(files)==408,"transport index")
-    if blocks.is_dir():
-        check({p.name for p in blocks.iterdir() if p.name!=".DS_Store"}==set(files),"block filenames")
-        for name, meta in files.items():
-            check(matches(blocks/name,meta),name)
-        print(len(files),"encrypted transport blocks verified")
+    models = read(HERE/"checkpoints/six_encrypted.csv")
+    expected_names = [f"n4416-s{s}-{a}-{view}.npz.age" for s,a,view in product(SEEDS,ARMS,("train","final"))]
+    check([r["file"] for r in models]==expected_names and sum(int(r["bytes"]) for r in models)==73194352,
+          "six model inventory")
+    for folder, records in ((blocks,files),(features,{r["file"]:r for r in models})):
+        if folder.is_dir():
+            check({p.name for p in folder.iterdir() if p.name!=".DS_Store"}==set(records),"block filenames")
+            for name, meta in records.items():
+                check(matches(folder/name,meta),name)
+            print(len(records),folder.parent.name,"encrypted files verified")
 
 
 def check_splits(result):

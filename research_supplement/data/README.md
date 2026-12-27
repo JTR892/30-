@@ -16,7 +16,25 @@
 
 ## 7,361 张正式研究图像
 
+**协作者免密复核**　按[普通 ZIP 指南](../REVIEW.md)在[原仓库发布草稿](https://github.com/JTR892/30-/releases)中下载 03-views 分卷。只核验划分用 `03-views-01.zip`。在主分支根目录运行 `python -m research_supplement.review "$HOME/rc-review" split`。若已下载所有 32 卷，改为 `images`。两种方式均使用原冻结清单核验。以下为公开加密备份的恢复方法。
+
 [原仓库数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext) · [408 块密文的 SHA-256](blocks.csv) · [32 卷校验清单](encrypted_parts.csv) · [下载与拼接程序](download.py)
+
+### 只核查划分
+
+只需[第 01 卷](https://raw.githubusercontent.com/JTR892/30-/rc-m01-data-v1/research_supplement/data/ciphertext/rc-m01-01.zip.age.001)（867,745 字节）。在主分支根目录用 Python 3.12、NumPy 和 age 运行以下命令。`$IDENTITY` 指向单独交接的私钥文件。`$SPLIT` 选择仓库外尚不存在的目录。
+
+~~~sh
+umask 077
+PARTS="$HOME/rc-m01-encrypted"
+SPLIT="$HOME/rc-m01-split"
+python -m research_supplement.data.download "$PARTS" --manifests-only
+python -m research_supplement.data.views unpack "$PARTS" "$SPLIT" --identity "$IDENTITY" --manifests-only
+~~~
+
+解密后查看 `$SPLIT/configs/split.csv`。程序逐行核对 7,361 个匿名编号、三档训练成员资格和顺序，训练、预留、最终评价的已知组分别为 327、328、980，分区间交集为零。此项不读取图像，也不能确定物理母片归属。第 01 卷 SHA-256 为 `4aadb76ba3938b47a6ffff17cf2deb4ad8b71ca17abf0f01c73ebedc0a3f6807`。
+
+### 恢复完整输入
 
 只复算公开指标时，下载主分支即可。需恢复实际输入时，从主分支根目录运行以下命令。下载和拼接只用 Python 3.12 标准库。下例令 `$PARTS` 指向仓库外的目录。程序逐块比对 SHA-256，合并后逐卷比对。中断后重复同一命令会继续下载。
 
@@ -56,7 +74,7 @@ python -m research_supplement.data.pack_views "$P/core6" "$ARCHIVE/work/receipt-
 
 ## 原始收件与对照资料
 
-在保管人的归档目录中，按包名与内部路径定位。索引只提供逻辑位置，GitHub 没有提供下载工业影像的权限。
+原始 TIFF、XML 与来源记录留在保管人的归档目录中，按包名与内部路径定位。GitHub 提供的图像密文只包含匿名模型输入及划分资料。
 
 - 原接收目录及其原始压缩包由保管人保存。05-lineage 中的 `audit_images.jsonl` 和 `xml_records.jsonl` 记录全部收件及原始字节校验值。另附 `content_groups.jsonl`、关联证据、候选清单和当时的 XML 审计配置。不分发匿名编号的生成密钥。
 - 03-images 的 `images/receipt/` 包含正式入选像素内容各一个代表文件，共 7,361 张原样 TIFF、2,474 份原配 XML。外部索引名由匿名 ID 组成。图像内标记、TIFF 元数据和 XML 均可能包含来源信息。

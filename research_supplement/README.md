@@ -6,6 +6,17 @@
 
 ## 导师快速复核
 
+**免密入口**　用具有写入权限的协作者账号打开[原仓库 Releases](https://github.com/JTR892/30-/releases)，展开 RC-M01 草稿的 Assets。将 `01-core6.zip` 与 `00-SHA256SUMS.txt` 放在仓库外的同一文件夹。下载并解压[主分支 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)，在代码根目录运行以下命令。示例假定附件放在用户主目录的 rc-review 文件夹。详见[四项免密复核](REVIEW.md)。请勿发布草稿。
+
+~~~sh
+python -m pip install numpy==2.5.5
+python -m research_supplement.review "$HOME/rc-review" core
+~~~
+
+仅需六终点时，预期得到 26,508 次最终分簇和 24 个 ARI。复核全矩阵用 `02-archive18.zip` 和 `all`。仅看逐图划分用 `03-views-01.zip` 和 `split`。全部 7,361 张图用 `03-views-01.zip` 至 `03-views-32.zip` 和 `images`。四项均无需密钥或 age。
+
+## 公开复算和加密备份
+
 在原仓库根目录运行。第一条只需 Python 3.12 标准库，可在断网环境完成。第二条使用已安装[绘图依赖](environment/README.md)和原字体的环境。
 
 ~~~sh
@@ -15,25 +26,26 @@ python -m research_supplement.rebuild all
 
 1. 从 [36 张类别与簇的列联表](predictions/cluster_counts.csv)独立计算 72 个 ARI、36 项配对差，核对 160 个数值和 42 张补充数据表。另核对 4,968 步损失、图对计数和文件完整性。
 2. 重建六份可从公开计数还原的诊断表，运行九组开发核验，重绘中英文各八张图、重排六个表格块并打包补充数据。预期 23 份输出与交稿文件逐字节相同。可单独执行下文每行的命令。
-3. **需要从六个模型终点的 81,408,000 字节特征及中心开始**时，在授权环境解压 01-core6.zip，令 `$P` 指向解压根目录，运行 `python -m research_supplement.evaluation.replay "$P/core6"`。预期 26,508 次指派及 24 个 ARI 复核通过。完整三档改用 02-archive18.zip 中的 `$P/archive18`。见[受控材料指针与操作](checkpoints/README.md)。
+3. **从冻结向量核对分簇**　[六个终点的独立密文](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/checkpoints/ciphertext)共 73,194,352 字节，内含 81,408,000 字节特征、12 套中心与原簇号。执行 `python -m research_supplement.evaluation.six download "$HOME/rc-m01-six"`，再按[核验说明](checkpoints/README.md)用单独提供的密钥重放 26,508 次最终指派。无需下载图像或运行网络。各文件的 SHA-256 见[六终点清单](checkpoints/six_encrypted.csv)。
+4. **从逐图参考重算 ARI**　六终点密文不含类别。要独立复核逐图参考与指派的对应关系，在授权环境解压带有单独评分表的 01-core6.zip，令 `$P` 指向解压根目录，运行 `python -m research_supplement.evaluation.replay "$P/core6"`。预期核对 24 个 ARI。完整三档改用 02-archive18.zip 中的 `$P/archive18`，共 72 个 ARI。
 
-**正式图像集**　[原仓库的加密数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext)与[分卷校验清单](data/encrypted_parts.csv)对应 7,361 张图。训练实际使用 4,416 张，另有预留 736 张、最终评价 2,209 张。分卷只含原模型的无损 uint16 数组、匿名分区及输入校验记录。密钥单独交接。[数据说明](data/README.md)给出下载、解密、逐图校验及权重重放步骤。
+**正式图像集**　[原仓库的加密数据分支](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/data/ciphertext)与[分卷校验清单](data/encrypted_parts.csv)对应 7,361 张图。训练实际使用 4,416 张，另有预留 736 张、最终评价 2,209 张。需要逐图划分时，[只下载第 01 卷即可](data/README.md#只核查划分)，共 867,745 字节。全部分卷包含原模型的无损 uint16 数组、匿名分区及输入校验记录。密钥单独交接。[数据说明](data/README.md)给出下载、解密、逐图校验及权重重放步骤。
 
-只需要公开材料时建议单独克隆主分支。完整克隆会取回约 4.95 GB 密文。若需按卷恢复实际模型输入，在主分支根目录运行 `python -m research_supplement.data.download "$HOME/rc-m01-encrypted"`。
+只需要公开材料时建议单独克隆主分支。完整克隆会取回约 5.03 GB 密文。若需按卷恢复实际模型输入，在主分支根目录运行 `python -m research_supplement.data.download "$HOME/rc-m01-encrypted"`。
 
 ~~~sh
 git clone --depth 1 --single-branch --branch main https://github.com/JTR892/30-.git
 ~~~
 
-**公开与受控的分界**　此仓库公开。图像原件、XML、逐图特征与预测、原始身份、权重及私有台账由项目数据保管人离线保存。仅下载主分支即可复算论文的公开汇总结果。重提训练特征还需要解密的输入和 02 权重包。未收到母片、物理焊口编号和裁剪对应表。划分清单中的 component 仅表示可查记录的关联分组。
+**公开与受控的分界**　主分支可独立复算论文的公开汇总结果。协作者草稿中的普通 ZIP 单独提供逐图参考、模型权重、冻结特征、匿名划分和无损图像数组。重提训练特征需要图像输入和 02 权重包。图像原件、XML、原始身份和来源台账由保管人离线保存。未收到母片、物理焊口编号和裁剪对应表。划分清单中的 component 仅表示可查记录的关联分组。
 
 ## 八类材料
 
 | 目录 | 公开内容及受控指针 |
 |---|---|
-| [data](data/README.md) | [收件至入选数量](data/receipt_counts.csv)、TIFF 和 XML 审计、[加密模型输入](data/encrypted_parts.csv)、本地图像包 03、来源证据 05 |
-| [configs](configs/README.md) | [正式参数](../config/receipt_main.v1.json)、[划分](configs/splits.csv)、[嵌套训练规模](configs/nested.csv)。校准预留 736 张，全程未用。逐图清单见 01 或 02 |
-| [checkpoints](checkpoints/README.md) | [18 个终点](checkpoints/endpoints.csv)、六端与全矩阵特征、共同及全量中心、归档权重指针 |
+| [data](data/README.md) | [收件至入选数量](data/receipt_counts.csv)、TIFF 和 XML 审计、[协作者图像分卷](REVIEW.md)、[加密备份](data/encrypted_parts.csv)、保管人原件 03、来源证据 05 |
+| [configs](configs/README.md) | [正式参数](../config/receipt_main.v1.json)、[划分](configs/splits.csv)、[嵌套训练规模](configs/nested.csv)。校准预留 736 张，全程未用。逐图清单在 03-views-01、01 或 02 |
+| [checkpoints](checkpoints/README.md) | [18 个终点](checkpoints/endpoints.csv)、[六终点密文及校验值](checkpoints/six_encrypted.csv)、共同及全量中心、完整归档和权重指针 |
 | [logs](logs/README.md) | [训练原日志](logs/training.log)、[逐步损失](logs/loss_by_update.csv)、[推理](logs/final-inference.log)、[评分](logs/final-scoring.log) |
 | [predictions](predictions/README.md) | 类别 × 簇计数、冻结预测字段、按原顺序重算的入口 |
 | [evaluation](evaluation/README.md) | [逐项指标](../docs/boundary_20261215/pairs.csv)、[种子配对](../docs/boundary_20261215/paired.csv)、训练和推理命令、失败条件与局限 |
