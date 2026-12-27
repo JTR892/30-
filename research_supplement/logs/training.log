@@ -1,0 +1,55 @@
+Verified read-only training inputs and denied calibration, final, source and reference access.
+seed17-n1104: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 1104 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 1104 images
+seed17-n1104: frozen both fits
+seed17-n2208: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 2208 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 2208 images
+seed17-n2208: frozen both fits
+seed17-n4416: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 4416 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 4416 images
+seed17-n4416: frozen both fits
+seed42-n1104: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 1104 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 1104 images
+seed42-n1104: frozen both fits
+seed42-n2208: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 2208 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 2208 images
+seed42-n2208: frozen both fits
+seed42-n4416: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 4416 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 4416 images
+seed42-n4416: frozen both fits
+seed101-n1104: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 1104 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 1104 images
+seed101-n1104: frozen both fits
+seed101-n2208: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 2208 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 2208 images
+seed101-n2208: frozen both fits
+seed101-n4416: beginning matched pair
+baseline: starting 276 optimizer updates
+baseline: updated and assigned 4416 images
+spatial: starting 276 optimizer updates
+spatial: updated and assigned 4416 images
+seed101-n4416: frozen both fits

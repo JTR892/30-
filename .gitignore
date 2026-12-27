@@ -39,3 +39,23 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/main.pdf
 paper/*.xdv
+
+# Only the public aggregate inventory and notes belong under this checkpoint pointer.
+!/research_supplement/checkpoints/
+/research_supplement/checkpoints/*
+!/research_supplement/checkpoints/endpoints.csv
+!/research_supplement/checkpoints/README.md
+/research_supplement/**/*.npz
+/research_supplement/**/*.npy
+/research_supplement/**/*.xml
+/research_supplement/**/*.zip
+/research_supplement/**/*.jsonl
+/research_supplement/**/split.csv
+/research_supplement/**/samples.csv
+/research_supplement/**/references.csv
+/research_supplement/**/*.key
+/research_supplement/**/*.age
+/research_supplement/**/*.partial
+/research_supplement/**/input_seal.json
+/.venv-plot/
+/.venv-train/

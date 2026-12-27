@@ -1,5 +1,9 @@
 # 焊缝射线图像聚类中空间注意力的适用边界与诊断分析
 
+**科研复现材料**　[从逐图表复现清单开始](research_supplement/README.md) · [训练日志与逐步损失](research_supplement/logs/) · [分簇计数](research_supplement/predictions/) · [六终点特征、权重与划分的受控核验](research_supplement/checkpoints/README.md)
+
+仓库根目录运行 `python -m research_supplement.verify`，可从 36 张类别与簇的交叉表核算 72 个 ARI。[正式研究图像集](research_supplement/data/README.md)含训练 4,416 张、预留 736 张和最终评价 2,209 张。数组与匿名划分加密保存。已知记录组可复查，原始母片身份未提供。
+
 **5 分钟论文汇报 · 封面与 5 页正文**　[下载 PowerPoint](https://raw.githubusercontent.com/JTR892/30-/main/slides/weld-clustering-5min.pptx) · [预览 6 页 PDF](slides/weld-clustering-5min.pdf) · [逐页证据与数字来源](slides/README.md)
 
 ## 12 月 19 日导师终验 · 中英文论文全文

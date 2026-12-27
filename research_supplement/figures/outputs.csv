@@ -1,0 +1,24 @@
+item,target,output,deposited,sha256
+Fig1-en,plots,en/Fig1.pdf,paper/figures/witw/Fig1.pdf,3eec40a1298dffe888ad9b292e7911bea013574d12a44ad401613caa51bbed9e
+Fig1-zh,plots,zh/Fig1.pdf,paper/figures/witw-zh/Fig1.pdf,715b67d5fe3cc29202c98df1784269ee7550db2da0b599764cafb7becbc537d5
+Fig2-en,plots,en/Fig2.pdf,paper/figures/witw/Fig2.pdf,1baf4a56ec7f69d1bf1cfffeaecb2fb4ca0ca847d485e9bc6427f8cdd49237df
+Fig2-zh,plots,zh/Fig2.pdf,paper/figures/witw-zh/Fig2.pdf,cad1c39cb1ad9860f18d0cb33621330999bbdd62c71aaa1408cfd10c79acaae1
+Fig3-en,plots,en/Fig3.pdf,paper/figures/witw/Fig3.pdf,d39172a110090442312be998aee5f5a2911d007a2d0d39da1bb9e61281f59403
+Fig3-zh,plots,zh/Fig3.pdf,paper/figures/witw-zh/Fig3.pdf,f4e6f442ca81d442ed598786e243c36bbc44e76bd5de451dad40a3a4601ad58f
+Fig4-en,plots,en/Fig4.pdf,paper/figures/witw/Fig4.pdf,844c9ac0b99098c01dba293bdbff6c5c8c7bf691afb6cd2953181c0754093743
+Fig4-zh,plots,zh/Fig4.pdf,paper/figures/witw-zh/Fig4.pdf,14b4f93fa01128b39ec9f49db901674d20de642dd21e2c0166ec392b5afc844a
+Fig5-en,plots,en/Fig5.pdf,paper/figures/witw/Fig5.pdf,0c3b61e561ced9fc8563e6ec04c7ac1f2631895a4d9e66e7c9b0efc32cd569b9
+Fig5-zh,plots,zh/Fig5.pdf,paper/figures/witw-zh/Fig5.pdf,19435f5fd50cc3e720e13c011b1aea70911b3a34aa72a54a6fcb489101f0b658
+Fig6-en,plots,en/Fig6.pdf,paper/figures/witw/Fig6.pdf,f48475de030eaa8e3d1a80a8b70d8ab1c9cfc023b75b8061bc93dd045eafc115
+Fig6-zh,plots,zh/Fig6.pdf,paper/figures/witw-zh/Fig6.pdf,bb0f0376ba820469c0d35a9e9c278ba073a115d0ad13a82a2d9768921f093664
+FigS1-en,plots,en/FigS1.pdf,paper/figures/witw/FigS1.pdf,8dadf964f4691e7fd0096a535f53ac7e6abf0bce6acbebce71ea8b27f01f878c
+FigS1-zh,plots,zh/FigS1.pdf,paper/figures/witw-zh/FigS1.pdf,bfaa3e1dc62da7e91843de8938ab11e5a5283edcadc7ca695c613f25956f260f
+FigS2-en,plots,en/FigS2.pdf,paper/figures/witw/FigS2.pdf,0adf9f6278c96b7c24a627b6098683f10b54ea25d88e354008c00b76946f661c
+FigS2-zh,plots,zh/FigS2.pdf,paper/figures/witw-zh/FigS2.pdf,1647ae33eb7d4fd042043b98a535b571ad1694a0724f9a96223e42efa8eaffd2
+表 1,tables,tables/support.tex,paper/witw-tables/support.tex,742cb6ece59fea5f177e520188d5e723db5dd1c51197b258f6284802f66c84df
+表 2 上,tables,tables/primary.tex,paper/witw-tables/primary.tex,e9f2d46a7a8ffed2b078fe1a2c0fe433bee8b5b1b15753f050e91def4d3c711f
+表 2 下,tables,tables/scale.tex,paper/witw-tables/scale.tex,e8bba009d185ccab9b242e7022576743ca29b01d95d64d9b80a33fa6da891d30
+表 3 上,tables,tables/readout.tex,paper/witw-tables/readout.tex,2babd28c6c5c1952430f76132c43f9b80a96e5afccd98f9c8c835019d704f5ac
+表 3 下,tables,tables/neighbors.tex,paper/witw-tables/neighbors.tex,d468f53180160288629160be248b6e60aeb0e48910b1ae0d2fe1a3eab4d3dcf2
+补充表 S1,tables,tables/projection.tex,paper/witw-tables/projection.tex,9d68d94204d92a8acda1f698d1f735e87bf9895c8c728bea531d72d6fd943b06
+ESM_2,tables,ESM_2.zip,paper/ESM_2.zip,fc0b9145bfed3167baa7ec7c8627c88c23b00c38c98c52b96debce106644dae1

@@ -1,0 +1,4 @@
+role,image_count,recorded_components,good_reference,named_defect,fit_network,fit_centers,use_for_parameter_selection
+train,4416,327,3213,1203,yes,yes,no
+calibration,736,328,424,312,no,no,no
+final,2209,980,1250,959,no,no,no

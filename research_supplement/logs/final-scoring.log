@@ -1,0 +1,2 @@
+{"size": 4416, "fit": "common", "metric": "defect_ari", "baseline": -0.04190167874709516, "spatial": -0.022876277587061844, "delta": 0.019025401160033317}
+{'verified_aris': 72, 'verified_seed_pairs': 36, 'defined_quantities_compared': 160, 'max_abs_delta': 2.7755575615628914e-17, 'final_count': 2209, 'five_class_support_rows_checked': True, 'primary_matches_registered_cell': True}
