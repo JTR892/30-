@@ -1,0 +1,13 @@
+seed,model,scope,file,bytes,sha256
+17,baseline,train,n4416-s17-baseline-train.npz.age,8156152,44bcb075486cd3cbc5d5bd4adc817e76399e7af4e7eb7f744a0da1e165d6efed
+17,baseline,final,n4416-s17-baseline-final.npz.age,4064186,8bedd71c0c977e7d8809c0f28c79c636ca94984cfba9e04661cd94e563976733
+17,spatial,train,n4416-s17-spatial-train.npz.age,8131242,3993c1bd714196eef3e31b4489dcae8f699341a5249c4e79957bbec5afbe5286
+17,spatial,final,n4416-s17-spatial-final.npz.age,4051097,90c863e4d9bd031961a189d9290b8def741e717988240f0815d22654f7c4b93e
+42,baseline,train,n4416-s42-baseline-train.npz.age,8146302,8d24fc9bfb214f9930fd5532d0ff4f0312021e4bb4b5dee66172835ff7f4009f
+42,baseline,final,n4416-s42-baseline-final.npz.age,4051103,2c098bd28398c840155be31b12a7fef655e8dadf69c98d0aa192ba081e309fdc
+42,spatial,train,n4416-s42-spatial-train.npz.age,8141182,29d371700e9aa9ae6136122ee3ae1357b2749ee4387c3653a664811a57d79c66
+42,spatial,final,n4416-s42-spatial-final.npz.age,4056557,f7c28f431ab1c1013e6884df4e294cef9111f4c04fdd6e1a62efd81b1345042f
+101,baseline,train,n4416-s101-baseline-train.npz.age,8137868,ec6c2d50b4ad5846d984f5bda1f77d427c7bfd22df7bc88205476d138d564fb0
+101,baseline,final,n4416-s101-baseline-final.npz.age,4049786,0c8f81d127ddd4211076b276e4af69b0d01c305076127806ae1257420d755c1c
+101,spatial,train,n4416-s101-spatial-train.npz.age,8148932,fd589d99bbc9cc7afe0c9a0092fb85abccbb285edc48646ee69d0e4247af841b
+101,spatial,final,n4416-s101-spatial-final.npz.age,4059945,b15aee25061cfb54e6ae1d26d197b0d1c47b1b79b54e211ec7041d75211e4d59

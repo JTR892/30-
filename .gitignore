@@ -44,6 +44,7 @@ paper/*.xdv
 !/research_supplement/checkpoints/
 /research_supplement/checkpoints/*
 !/research_supplement/checkpoints/endpoints.csv
+!/research_supplement/checkpoints/six_encrypted.csv
 !/research_supplement/checkpoints/README.md
 /research_supplement/**/*.npz
 /research_supplement/**/*.npy

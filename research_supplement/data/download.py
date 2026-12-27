@@ -49,32 +49,37 @@ def matches(file, record):
         return file_digest(stream,"sha256").hexdigest()==record["sha256"]
 
 
-def obtain(block, local):
+def obtain(block, local, remote=None):
     name = block["file"]
     if local:
         data = (local/name).read_bytes()
     else:
-        for attempt in range(4):
+        attempts = 8
+        for attempt in range(attempts):
             try:
-                with urlopen(f"{REMOTE}/{name}",timeout=120) as response:
+                with urlopen(f"{remote or REMOTE}/{name}",timeout=120) as response:
                     data = response.read(int(block["bytes"])+1)
                 break
             except (TimeoutError,URLError,ConnectionError,IncompleteRead) as exc:
                 if isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504):
                     raise
-                if attempt==3 or isinstance(getattr(exc,"reason",None),ssl.SSLCertVerificationError):
+                if attempt+1==attempts or isinstance(getattr(exc,"reason",None),ssl.SSLCertVerificationError):
                     raise
-                delay = int(exc.headers.get("Retry-After",0)) if isinstance(exc,HTTPError) else 0
-                time.sleep(max(3*2**attempt,delay))
+                hint = exc.headers.get("Retry-After","") if isinstance(exc,HTTPError) else ""
+                delay = max(min(3*2**attempt,60),int(hint) if hint.isdigit() else 0)
+                print(name, f"interrupted. Retrying in {delay}s ({attempt+2}/{attempts})",flush=True)
+                time.sleep(delay)
     if len(data)!=int(block["bytes"]) or sha256(data).hexdigest()!=block["sha256"]:
         raise ValueError("Ciphertext block failed integrity check: "+name)
     return data
 
 
-def assemble(dest, source=None):
+def assemble(dest, source=None, manifests_only=False):
     if dest.is_relative_to(ROOT):
         raise ValueError("Use a destination outside the repository")
     volumes, parts = index()
+    if manifests_only:
+        volumes = volumes[:1]
     dest.mkdir(parents=True,exist_ok=True,mode=0o700)
     for vol in volumes:
         output = dest/vol["filename"]
@@ -99,13 +104,14 @@ def assemble(dest, source=None):
             raise ValueError("Final volume digest differs: "+output.name)
         tmp.rename(output)
         print(output.name,"verified",vol["bytes"],"bytes",flush=True)
-    print("All 32 encrypted volumes verified. No private key was used.")
+    print(len(volumes), "encrypted volume(s) verified. No private key was used.")
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("destination",type=Path,help="Private directory outside Git")
     p.add_argument("--from-checkout",type=Path,help="Use the ciphertext directory from a data branch checkout")
+    p.add_argument("--manifests-only",action="store_true",help="Download just the split and input records (volume 01)")
     args = p.parse_args()
     os.umask(0o077)
-    assemble(args.destination.resolve(),args.from_checkout)
+    assemble(args.destination.resolve(),args.from_checkout,args.manifests_only)

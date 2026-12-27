@@ -2,9 +2,41 @@
 
 [终点清单](endpoints.csv)中每一行对应一次终点训练。主比较有六个终点，即最大档的 A（baseline）、B（spatial）各三个种子。全矩阵另含两个小档，共 18 个终点。每个网络在更新 276 次后固定。
 
+## 导师免密核验
+
+登录协作者账号后，从 [RC-M01 发布草稿](https://github.com/JTR892/30-/releases)下载 `01-core6.zip` 和 `00-SHA256SUMS.txt`。从主分支根目录运行 `python -m research_supplement.review "$HOME/rc-review" core`，目录替换为附件所在文件夹。该包可核验六个终点、12 套中心和 24 个 ARI。全矩阵用 `02-archive18.zip` 和 `all`。见[附件和操作说明](../REVIEW.md)。
+
+## 从公开的数值密文核验最大训练档
+
+[加密数值包](https://github.com/JTR892/30-/tree/rc-m01-data-v1/research_supplement/checkpoints/ciphertext) · [逐文件字节与 SHA-256](six_encrypted.csv) · [下载及核验脚本](../evaluation/six.py)
+
+12 份密文共 73,194,352 字节，按 3 个种子、2 个模型、训练与最终评价两个分区命名。只含浮点特征、训练中心和整数簇号。没有图像编号、原始文件名、XML、参考类别、训练权重和历史台账。每个文件的行序与对应分区的原始学习清单相同。若有图像集密钥，使用同一身份文件即可解密。
+
+在主分支根目录运行，使用 Python 3.12、NumPy 和 age 1.4.0。`$IDENTITY` 指向保管人单独交接的密钥文件。解密内容默认仅在内存中核对。
+
+~~~sh
+umask 077
+SIX="$HOME/rc-m01-six"
+python -m research_supplement.evaluation.six download "$SIX"
+python -m research_supplement.evaluation.six verify "$SIX" --identity "$IDENTITY"
+~~~
+
+预期核验 6 个终点、81,408,000 字节特征、12 套聚类中心和 26,508 次最终指派，另检查训练指派及公开簇占用、最近两中心平方距离差中位数。若需提取 NPZ 并重拟合中心，安装[训练依赖](../environment/README.md)后另运行下列命令。提取目录须尚不存在。重拟合只读训练前缀，核对误差上限为 10⁻⁶。
+
+~~~sh
+python -m research_supplement.evaluation.six verify "$SIX" --identity "$IDENTITY" --extract "$HOME/rc-m01-six-arrays" --refit
+~~~
+
+| 解密后文件 | 数值字段 |
+|---|---|
+| 每终点的 train.npz | features 为 4,416 × 512 的 float32 矩阵。common_centers、own_centers 各为 9 × 512。common、own 分别是 1,104、4,416 个原训练簇号 |
+| 每终点的 final.npz | features 为 2,209 × 512 的 float32 矩阵。common、own 各为 2,209 个原最终簇号 |
+
+已有数据分支的本地副本时，可给 download 增加 `--from-checkout "$DATA_REPO/research_supplement/checkpoints/ciphertext"`。公开 ARI 可由[类别与簇计数](../predictions/cluster_counts.csv)复算。需要对照每一张图的参考类别时，给 verify 增加 `--packet "$P/core6"` 或 `--packet "$P/archive18"`。程序先核验原归档，再逐元素核对所有数值矩阵。保管人从已验收的 01 或 02 重建该子集时用 `python -m research_supplement.evaluation.six pack "$P/core6" "$NEW/six" "$RECIPIENTS"`。最后一个参数为 age 公钥文件。
+
 ## 受控清单指针
 
-工业影像、映射和逐图特征不在公开 Git。请通过项目数据保管人按下列包号在授权环境复核。完整包 SHA-256 及逐项清单与资料同存。公开分支留有可验证的计数和代码。
+下表中的 01 至 06 是保管人编号，与图像集的第 01 至 32 卷分开编号。01、02 同时用于协作者草稿。03-images 含原始文件，只在保管人处保留。草稿的 03-views 仅含模型输入数组、划分及输入记录。完整包 SHA-256 及逐项清单与资料同存。
 
 | 逻辑包 | 可执行的核对 | 独立性 |
 |---|---|---|
