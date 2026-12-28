@@ -10,7 +10,7 @@ import sys
 from zipfile import ZipFile
 
 from research_supplement.data.receipt import PARENT, ROOT, check_file, read
-from research_supplement.evaluation.export import Packet
+from research_supplement.evaluation.export import Packet, ROLES, csv_bytes
 from research_supplement.evaluation.replay import checksum_folder, require, rows, split_replay
 
 
@@ -79,7 +79,49 @@ def verify_receipt(ledger, packet, ref, intake, images):
         print(len(index),"representatives linked from image index to source and split")
 
 
-def verify(packet, ledger, intake=None, images=None):
+def trace_crops(split, ref, evidence, audits):
+    """Join every received copy to its selected representative. No inferred film IDs."""
+    by_id = {r["image_id"]: r for r in audits}
+    source = {r["representative_image_id"]: r for r in evidence}
+    require(len(by_id) == len(audits) and len(source) == len(evidence) == len(ref),
+            "Duplicate or missing receipt identity")
+    require(all(r["physical_source_id"] is None and r["source_group_status"] == "UNVERIFIED"
+                for r in evidence), "Physical source status differs from the archived survey")
+    members = [i for group in ref.values() for i in group["member_image_ids"]]
+    require(set(members) == by_id.keys() and len(members) == len(by_id), "Receipt membership differs")
+    links = []
+    for r in split:
+        g = ref[r["sample_id"]]
+        rep = g["representative_image_id"]
+        s = source[rep]
+        require(rep in g["member_image_ids"] and
+                sorted(g["member_image_ids"]) == sorted(s["original_image_ids"]),
+                "Recorded copies differ")
+        for i in g["member_image_ids"]:
+            img = by_id[i]
+            require(img["pixel_sha256"] == g["pixel_sha256"], "Content link differs")
+            links.append(dict(role=r["role"], order=r["order"], sample_id=r["sample_id"],
+                              component=r["component"], representative=int(i == rep),
+                              identical_bytes=int(img["file_sha256"] == by_id[rep]["file_sha256"]),
+                              received_id=i, received_tiff=img["image_path"],
+                              received_xml=img.get("xml_path") or "",
+                              has_record_relation=int(bool(s["recorded_relation_ids"])),
+                              source_group_status=s["source_group_status"],
+                              physical_weld=r["physical_weld"], source_film=r["source_film"]))
+    totals = []
+    for role in (*ROLES, "formal_total"):
+        entries = [v for v in links if v["role"] == role or role == "formal_total"]
+        reps = [v for v in entries if v["representative"]]
+        totals.append(dict(role=role, received_tiffs=len(entries), selected_contents=len(reps),
+                           extra_identical_files=sum(v["identical_bytes"] for v in entries)-len(reps),
+                           representative_xml=sum(bool(v["received_xml"]) for v in reps),
+                           with_record_relation=sum(v["has_record_relation"] for v in reps),
+                           physical_source_unverified=sum(v["source_group_status"] == "UNVERIFIED"
+                                                          for v in reps)))
+    return totals, links
+
+
+def verify(packet, ledger, intake=None, images=None, trace_out=None):
     sys.path.insert(0,str(ROOT/"src"))
     from scripts.prepare_receipt_holdout import allocate
     from weldstudy.source_survey import read_jsonl
@@ -97,7 +139,8 @@ def verify(packet, ledger, intake=None, images=None):
     groups = read_jsonl(ledger/"content_groups.jsonl")
     counts = Counter((r["eligible_candidate"],r["xml_variant_difference"]) for r in groups)
     require(counts[True,True]==148 and counts[True,False]==27157, "Strict pool differs")
-    holdout, components, edges = allocate(groups, read_jsonl(ledger/"source_evidence.jsonl"),
+    evidence = read_jsonl(ledger/"source_evidence.jsonl")
+    holdout, components, edges = allocate(groups, evidence,
         read_jsonl(ledger/"pair_evidence.jsonl"), history, design["allocation_seed"], design["target_count"])
     require(holdout == [r["sample_id"] for r in rows(packet/"configs/old-holdout.csv")],
             "Old evaluation differs")
@@ -114,6 +157,17 @@ def verify(packet, ledger, intake=None, images=None):
     print("Verified 27157 strict candidates, 2049 former holdouts, 7361 original reference joins")
     if intake or images:
         verify_receipt(ledger, packet, ref, intake, images)
+    counts, links = trace_crops(rows(packet/"configs/split.csv"), ref, evidence,
+                                read_jsonl(ledger/"audit_images.jsonl"))
+    require(csv_bytes(counts) == (ROOT/"research_supplement/data/lineage_counts.csv").read_bytes(),
+            "Original receipt and public lineage counts differ")
+    print(len(links), "received file links; no physical source IDs in", len(evidence), "source records")
+    if trace_out:
+        path = trace_out.resolve()
+        require(not any(path.is_relative_to(p) for p in (ROOT, ledger, packet)),
+                "Keep identifying records outside Git and the original evidence")
+        with path.open("xb") as f:
+            f.write(csv_bytes(links))
 
 
 if __name__=="__main__":
@@ -123,11 +177,12 @@ if __name__=="__main__":
     cli.add_argument("destination",type=lambda x: Path(x).resolve())
     cli.add_argument("--intake-zip",type=Path,help="Original received ZIP with one top-level folder")
     cli.add_argument("--images",type=Path,help="Check the 03-images.zip index against the original ledger")
+    cli.add_argument("--trace-out",type=Path,help="New custodian-only CSV of original crop links")
     a = cli.parse_args()
     os.umask(0o077)
     if a.operation=="export":
-        if a.images or a.intake_zip:
+        if a.images or a.intake_zip or a.trace_out:
             cli.error("Receipt comparisons apply only to verify")
         export(a.source,a.destination)
     else:
-        verify(a.source,a.destination,a.intake_zip,a.images)
+        verify(a.source,a.destination,a.intake_zip,a.images,a.trace_out)

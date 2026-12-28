@@ -1,10 +1,14 @@
 # 焊缝射线图像聚类中空间注意力的适用边界与诊断分析
 
+**[导师复核入口 · 六个冻结模型](research_supplement/FROZEN_SIX.md)**　[特征](research_supplement/evaluation/six_features.csv) · [中心和逐项 ARI](research_supplement/evaluation/six_centers.csv) · [1,104 张锚图顺序](research_supplement/FROZEN_SIX.md#anchors) · [裁剪图与母片记录](research_supplement/FROZEN_SIX.md#lineage) · [划分冻结时间](research_supplement/configs/freeze_timeline.csv)
+
+正式划分于北京时间 **2026-12-04 01:21:02.405882** 冻结。六个终点共同拟合使用同序的 1,104 张训练图，涉及 139 个已知关联组。7,361 张正式样本可回查接收的裁剪图，物理母片与焊口身份未知。
+
 **科研复现材料**　[从逐图表复现清单开始](research_supplement/README.md) · [训练日志与逐步损失](research_supplement/logs/) · [分簇计数](research_supplement/predictions/) · [六终点特征、权重与划分的受控核验](research_supplement/checkpoints/README.md)
 
-仓库根目录运行 `python -m research_supplement.verify`，可从 36 张类别与簇的交叉表核算 72 个 ARI。[正式研究图像集](research_supplement/data/README.md)含训练 4,416 张、预留 736 张和最终评价 2,209 张。数组与匿名划分加密保存。已知记录组可复查，原始母片身份未提供。
+仓库根目录运行 `python -m research_supplement.verify`，可从 36 张类别与簇的交叉表核算 72 个 ARI。[正式研究图像集](research_supplement/data/README.md)含训练 4,416 张、预留 736 张和最终评价 2,209 张。
 
-**导师免密复核**　用协作者账号登录后，打开[原仓库 Releases](https://github.com/JTR892/30-/releases) 中的 RC-M01 草稿，在 Assets 下下载 `01-core6.zip` 和 `00-SHA256SUMS.txt`。另取[主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)。安装 NumPy 后，按[复核指南](research_supplement/REVIEW.md)运行一条命令可重算六个终点的聚类分配与 24 个 ARI。附件为普通 ZIP，保持草稿状态。
+**免密复核**　协作者登录后，从 [RC-M01 草稿](https://github.com/JTR892/30-/releases/tag/untagged-83d794c6e4633a41984a) 的 Assets 下载 `00-SHA256SUMS.txt` 和 `01-core6.zip`。需要核对原始 .pt 权重时选 `02-archive18.zip`。另取[主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)。按[复核指南](research_supplement/REVIEW.md)运行一条命令，即可重算分簇和评分，并生成逐行锚图顺序、逐图来源记录和矩阵 SHA-256。附件为普通 ZIP，请保持草稿状态。
 
 **公开存档**　主分支包含图表底数和复算代码。数据分支保存[六终点数值密文](research_supplement/checkpoints/README.md)和[7,361 张图及划分的密文](research_supplement/data/README.md)。协作者使用草稿里的 ZIP，无需解密。
 

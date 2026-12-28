@@ -1,6 +1,7 @@
 """Public, read-only RC-M01 audit. Python 3.12 standard library suffices."""
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime, timedelta
 from hashlib import file_digest
 from itertools import product
 import json
@@ -118,6 +119,62 @@ def check_training():
     print("18 endpoints, 4968 optimizer losses, 7361 selected images")
 
 
+def check_six(result, hist):
+    """Check the public index against independent counts, endpoint metadata and the paper."""
+    runs = [r for r in read(HERE/"checkpoints/endpoints.csv") if r["size"] == "4416"]
+    features = read(HERE/"evaluation/six_features.csv")
+    centers = read(HERE/"evaluation/six_centers.csv")
+    scores = {(r["seed"], arm, r["fit"], r["metric"]): r[arm]
+              for r in result["cells"] if r["size"] == 4416 for arm in ARMS}
+    check(len(features) == len(runs) == 6 and len(centers) == 12, "six endpoints")
+    for i, (row, run) in enumerate(zip(features, runs)):
+        seed, arm = int(run["seed"]), run["model"]
+        key = f"u276-n4416-s{seed}-{arm}"
+        check(row["endpoint"] == key and row["model"] == arm and int(row["seed"]) == seed, key)
+        for split in ("train", "final"):
+            n = int(run[split+"_rows"])
+            check([row[split+"_"+k] for k in ("rows", "cols", "dtype", "nbytes")] ==
+                  [str(n), "512", "<f4", str(n*512*4)], "feature shape "+key)
+            check(1-1e-6 <= float(row[split+"_l2_min"]) <= float(row[split+"_l2_max"]) <= 1+1e-6,
+                  "normalized features "+key)
+        for fit, c in zip(("common", "own"), centers[2*i:2*i+2]):
+            check(c["endpoint"] == key and c["fit"] == fit and
+                  int(c["fit_rows"]) == (1104 if fit == "common" else 4416), "center scope "+key)
+            check([c[k] for k in ("rows", "cols", "dtype", "nbytes")] ==
+                  ["9", "512", "<f4", "18432"], "center layout "+key)
+            check(0 <= float(c["l2_min"]) <= float(c["l2_max"]) <= 1+1e-6, "center norms "+key)
+            sizes = sorted((sum(int(r[label]) for label in result["reference_counts"]["final"])
+                            for r in hist[4416,seed,arm,fit]), reverse=True)
+            check(list(map(int, c["final_sizes_desc"].split())) == sizes and sum(sizes) == 2209 and
+                  int(c["occupied_final"]) == sum(n > 0 for n in sizes), "occupancy "+key)
+            check(float(c["ari_all_2209"]) == scores[seed,arm,fit,"ari"] and
+                  float(c["ari_named_959"]) == scores[seed,arm,fit,"defect_ari"], "ARI "+key)
+    groups = read(HERE/"configs/lineage_summary.csv")
+    check([(r["scope"], int(r["contents"]), int(r["components"])) for r in groups] ==
+          [("common_1104",1104,139), ("train",4416,327), ("calibration",736,328),
+           ("final",2209,980), ("formal_total",7361,1635)], "record group summary")
+    check(all(r["source_film_unknown"] == r["physical_weld_unknown"] == r["contents"]
+              for r in groups), "physical source status")
+    copies = read(HERE/"data/lineage_counts.csv")
+    check([r["role"] for r in copies] == [r["scope"] for r in groups[1:]], "lineage roles")
+    for c, g in zip(copies, groups[1:]):
+        check(c["selected_contents"] == g["contents"] == c["physical_source_unverified"] and
+              int(c["received_tiffs"]) == int(g["contents"]) + int(c["extra_identical_files"]),
+              "crop and representative counts")
+    for column in list(copies[0])[1:]:
+        check(sum(int(r[column]) for r in copies[:3]) == int(copies[-1][column]), "total "+column)
+    times = read(HERE/"configs/freeze_timeline.csv")
+    check(len(times) == 17 and times[3]["event"] == "split_frozen" and
+          times[3]["file"] == "evidence/allocation.json" and times[3]["field"] == "frozen_utc",
+          "split receipt")
+    for r in times:
+        utc, local = (datetime.fromisoformat(r[k]) for k in ("utc", "beijing"))
+        check(utc == local and utc.utcoffset() == timedelta(0) and local.utcoffset() == timedelta(hours=8),
+              "timezone "+r["event"])
+    check(all(a["utc"] < b["utc"] for a,b in zip(times,times[1:])), "event order")
+    print("Six public endpoint summaries, 12 center sets, recorded groups and 17 timestamps checked")
+
+
 def pair_counts(table, classes):
     def n2(items):
         return sum(comb(x,2) for x in items)
@@ -139,6 +196,7 @@ def audit_scores():
     refs = result["reference_counts"]["final"]
     for row in read(HERE/"predictions/cluster_counts.csv"):
         hist[int(row["size"]),int(row["seed"]),row["model"],row["fit"]].append(row)
+    check_six(result, hist)
     grid = list(product(SIZES,SEEDS,ARMS,FITS))
     check(set(hist)==set(grid),"contingency tables")
     calc = []

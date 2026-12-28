@@ -1,5 +1,7 @@
 # 导师复核 · 普通 ZIP
 
+[六个模型的路径及复核表](FROZEN_SIX.md) · [特征](evaluation/six_features.csv) · [中心](evaluation/six_centers.csv) · [划分时间](configs/freeze_timeline.csv)
+
 用协作者账号登录 [GitHub Releases](https://github.com/JTR892/30-/releases)，找到 **RC-M01 导师复核** 草稿，展开 **Assets**。在仓库外新建一个文件夹，把 `00-SHA256SUMS.txt` 与需要的附件放在一起。浏览器如自动解压 ZIP，请保留原 ZIP 和原文件名。附件限授权协作者使用，保持草稿状态。发布草稿将公开附件。
 
 ## 先算主结果
@@ -14,6 +16,20 @@ python -m research_supplement.review "$HOME/rc-review" core
 [程序](review.py)先核对附件摘要，再解压到附件目录下的 `rc-m01/`。有结果目录时重新核验该目录。包内有独立的原始文件校验记录。无需密码、密钥、GPU 或重新训练。六个终点是 4,416 训练档的两个模型各三个种子，每个终点有共同拟合及全量拟合两套中心。程序先用冻结的 512 维向量和原中心重新分簇，核对簇号后再关联独立评分表。预期得到 6 × 2 × 2,209 = **26,508** 次最终指派，按全体及具名子集核算 **24** 个 ARI。
 
 959 张具名缺陷图的平均 ARI 差为共同拟合 **+0.01903**、全量拟合 **−0.00374**。这两个数均为门控组减基线组的配对平均。原始精度和逐种子结果见[配对数据](../docs/boundary_20261215/paired.csv)。
+
+## 复核后打开哪些文件
+
+在附件目录下打开 `rc-m01/core6-review/`，使用 `all` 时打开 `rc-m01/archive18-review/`。两者都列出主比较的六个终点。后者额外核对了权重文件本身。
+
+| 输出文件 | 复核内容 |
+|---|---|
+| `endpoints.csv` | 六个终点的完整包内路径，.pt 和 NPZ 的 SHA-256，权重核对方式与锚图顺序摘要 |
+| `arrays.csv`、`centroids.csv` | 12 个特征和 12 个中心矩阵的数值摘要、108 个中心逐行 SHA-256 及对应簇大小 |
+| `anchors_1104.csv` | 训练前 1,104 行的有序匿名 ID、索引、组号和排序摘要 |
+| `record_lineage.csv` | 7,361 张图与已知关联组、分区、未知物理来源的对应关系 |
+| `six_features.csv`、`six_centers.csv` | 可与论文及公开结果核对的特征和中心汇总 |
+| `lineage_summary.csv`、`freeze_timeline.csv` | 各分区组数、物理来源未知数、冻结时间和原字段 |
+| `SHA256SUMS` | 以上九张表的文件摘要。逐图明细留在授权环境 |
 
 ## 按复核范围选择附件
 

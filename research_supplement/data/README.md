@@ -1,5 +1,7 @@
 # 收件、处理与数据权限
 
+[裁剪图与母片谱系](../FROZEN_SIX.md#lineage) · [接收记录和入选内容的分区计数](lineage_counts.csv)。入选内容对应 7,362 条原 TIFF 记录，其中一张训练图有两份字节相同的原件，按内容保留一个代表。正式样本仍为 7,361 张。
+
 [数量台账](receipt_counts.csv)按文件、不同像素内容和入选记录分列。原始数据指收到的单幅焊缝区域 TIFF 和原配 XML。研究者此前确认没有原始底片。可核查的记录关联组不等于母片编号。母片文件、裁剪图到母片的映射、物理焊口和现场采集参数均未补造。
 
 ## 从接收到正式分配
@@ -90,6 +92,8 @@ python -m research_supplement.evaluation.replay "$P/core6" --images "$Z/03-image
 python -m research_supplement.data.lineage verify "$P/core6" "$P/lineage"
 python -m research_supplement.data.lineage verify "$P/core6" "$P/lineage" --intake-zip "$INTAKE_ZIP" --images "$Z/03-images.zip"
 ~~~
+
+保管人可在上一条命令末尾加 `--trace-out "$P/crop-links.csv"`，写到仓库和原始材料之外的新文件。它逐行关联接收 TIFF、配套 XML、代表图、记录组和正式分区，含原始标识，限保管人本地核对。05 的 32,676 条来源记录均无物理来源 ID。协作者使用 `core` 生成的 `record_lineage.csv` 查看匿名关系。
 
 最后一条将原接收压缩包 `$INTAKE_ZIP` 中的全部 TIFF、XML 与原审计逐文件比对，再将 03 的图像索引逐行连接至接收记录和分区。
 

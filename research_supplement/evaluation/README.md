@@ -2,6 +2,8 @@
 
 协作者可按[免密复核](../REVIEW.md)解开 01 或 02，程序会按封存的原始行序重算指派和评分。复算主结果只需 Python 和 NumPy。
 
+[六终点复核入口](../FROZEN_SIX.md)列出各个模型的路径、特征、中心、1,104 张锚图和划分时间。[复核表导出程序](frozen.py)在原分配与评分重放通过后，写出匿名顺序及数值摘要，结果保存在仓库外。
+
 ## 公开核算
 
 - [类别 × 簇计数](../predictions/cluster_counts.csv) → [图对算法](../verify.py) → [72 项整数记录](../../docs/receipt_main_pair_totals_20261204.json) → [72 个 ARI、36 组配对及均值](../../docs/receipt_main_results_20261204.json)。

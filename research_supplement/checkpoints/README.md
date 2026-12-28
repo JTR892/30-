@@ -1,5 +1,7 @@
 # 模型终点、冻结特征与中心
 
+**[六个冻结终点的文件路径和核验步骤](../FROZEN_SIX.md)** · [特征矩阵](../evaluation/six_features.csv) · [中心与评分](../evaluation/six_centers.csv)。运行 `core` 导出矩阵、文件及顺序的 SHA-256。运行 `all` 还会直接读取权重核验。
+
 [终点清单](endpoints.csv)中每一行对应一次终点训练。主比较有六个终点，即最大档的 A（baseline）、B（spatial）各三个种子。全矩阵另含两个小档，共 18 个终点。每个网络在更新 276 次后固定。
 
 ## 导师免密核验

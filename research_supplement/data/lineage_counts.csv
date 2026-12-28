@@ -1,0 +1,5 @@
+role,received_tiffs,selected_contents,extra_identical_files,representative_xml,with_record_relation,physical_source_unverified
+train,4417,4416,1,1203,1018,4416
+calibration,736,736,0,312,99,736
+final,2209,2209,0,959,194,2209
+formal_total,7362,7361,1,2474,1311,7361

@@ -6,6 +6,8 @@
 
 ## 导师快速复核
 
+**[六个冻结模型逐项复核](FROZEN_SIX.md)**　[特征矩阵](evaluation/six_features.csv) · [两套中心及评分](evaluation/six_centers.csv) · [1,104 张锚图的确切顺序](FROZEN_SIX.md#anchors) · [母片与裁剪图谱系](FROZEN_SIX.md#lineage) · [划分冻结时间](configs/freeze_timeline.csv)。每套中心均可在训练特征上独立重拟合。
+
 **免密入口**　用具有写入权限的协作者账号打开[原仓库 Releases](https://github.com/JTR892/30-/releases)，展开 RC-M01 草稿的 Assets。将 `01-core6.zip` 与 `00-SHA256SUMS.txt` 放在仓库外的同一文件夹。下载并解压[主分支 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)，在代码根目录运行以下命令。示例假定附件放在用户主目录的 rc-review 文件夹。详见[四项免密复核](REVIEW.md)。请勿发布草稿。
 
 ~~~sh
@@ -13,7 +15,7 @@ python -m pip install numpy==2.5.5
 python -m research_supplement.review "$HOME/rc-review" core
 ~~~
 
-仅需六终点时，预期得到 26,508 次最终分簇和 24 个 ARI。复核全矩阵用 `02-archive18.zip` 和 `all`。仅看逐图划分用 `03-views-01.zip` 和 `split`。全部 7,361 张图用 `03-views-01.zip` 至 `03-views-32.zip` 和 `images`。四项均无需密钥或 age。
+六个终点共重算 26,508 次最终分簇和 24 个 ARI，并在附件目录的 `rc-m01/core6-review/` 生成九张复核表和校验单。逐个权重文件与全矩阵复核用 `02-archive18.zip` 和 `all`。单独查看逐图划分用 `03-views-01.zip` 和 `split`。全部 7,361 张图用 `03-views-01.zip` 至 `03-views-32.zip` 和 `images`。四项均无需密钥或 age。
 
 ## 公开复算和加密备份
 

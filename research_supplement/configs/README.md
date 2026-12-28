@@ -1,8 +1,12 @@
 # 训练、预留和评价的对应关系
 
+[分区冻结时间表](freeze_timeline.csv) · [锚图逐行复核](../FROZEN_SIX.md#anchors) · [关联组汇总](lineage_summary.csv)。原分配记录的冻结时间为北京时间 2026-12-04 01:21:02.405882。训练在该时间后 143.032535 秒开始。
+
 [正式配置](../../config/receipt_main.v1.json) · [登记稿](../../docs/RECEIPT_MAIN_PROTOCOL_2026-12-04.md) · [三部分计数](splits.csv) · [规模及暴露次数](nested.csv) · [历史分组](../../config/receipt_holdout.v1.json)
 
 要查看逐图划分，协作者可[下载普通 ZIP](../REVIEW.md) 中的 `03-views-01.zip`，也可使用[第 01 卷密文](../data/README.md#只核查划分)。其中的 `configs/split.csv` 和三个分区的六份输入记录与 01、02 模型归档逐字节一致。此卷只含匿名清单。
+
+01、02 的分区输入记录位于 `work/<role>/`，03 解压后的对应位置为 `<role>/`。三个包的 `configs/split.csv` 相对路径相同。
 
 | 模型端用途 | 行数 | 已知关联组 | 无缺陷参考 / 具名缺陷 | 后续用途 |
 |---|---:|---:|---:|---|

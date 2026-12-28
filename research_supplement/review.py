@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from research_supplement.data.views import META, ordered_files, verify
+from research_supplement.evaluation.frozen import save as save_frozen_evidence
 from research_supplement.evaluation.replay import ROOT, require, replay
 from research_supplement.verify import digest
 
@@ -65,6 +66,7 @@ def restore_packet(archive, root):
             z.extractall(tmp)
             dest.rename(root)
     replay(root)
+    save_frozen_evidence(root)
 
 
 def restore_views(folder, out, names, split_only):
