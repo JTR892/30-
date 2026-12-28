@@ -6,7 +6,11 @@
 
 ## 1　从哪里开始复核六个模型
 
-登录有写入权限的协作者账号，打开 [RC-M01 草稿](https://github.com/JTR892/30-/releases/tag/untagged-83d794c6e4633a41984a) 的 Assets，或在[原仓库 Releases](https://github.com/JTR892/30-/releases) 找到该草稿。将 `00-SHA256SUMS.txt` 和所需的普通 ZIP 保存在仓库外。请保持草稿状态，避免公开附件。
+登录有写入权限的协作者账号，在[原仓库 Releases](https://github.com/JTR892/30-/releases) 找到 **RC-M01 导师复核** 草稿，展开 Assets。请把附件保存在仓库外，保持草稿状态。
+
+**直接查阅**　下载 **`08-six-review.zip`**，解压后进入 `archive18-review/`。先看 `endpoints.csv`，再看 `arrays.csv`、`anchors_1104.csv`、`record_lineage.csv` 和 `freeze_timeline.csv`。九张表由 02 完整权重包生成，无需运行代码。08 的文件大小为 300,016 字节，外层 SHA-256 见 GitHub 附件摘要，九张表的 SHA-256 见包内清单。
+
+**独立复算**　下载 `00-SHA256SUMS.txt` 和下列一个普通 ZIP。00 校验单覆盖原附件，后加的 08 单独核验。
 
 | 想核对什么 | 下载的附件 | 运行后查看 |
 |---|---|---|

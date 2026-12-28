@@ -8,7 +8,9 @@
 
 仓库根目录运行 `python -m research_supplement.verify`，可从 36 张类别与簇的交叉表核算 72 个 ARI。[正式研究图像集](research_supplement/data/README.md)含训练 4,416 张、预留 736 张和最终评价 2,209 张。
 
-**免密复核**　协作者登录后，从 [RC-M01 草稿](https://github.com/JTR892/30-/releases/tag/untagged-83d794c6e4633a41984a) 的 Assets 下载 `00-SHA256SUMS.txt` 和 `01-core6.zip`。需要核对原始 .pt 权重时选 `02-archive18.zip`。另取[主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)。按[复核指南](research_supplement/REVIEW.md)运行一条命令，即可重算分簇和评分，并生成逐行锚图顺序、逐图来源记录和矩阵 SHA-256。附件为普通 ZIP，请保持草稿状态。
+**直接看表**　协作者登录后，进入 [Releases](https://github.com/JTR892/30-/releases) → RC-M01 导师复核草稿 → Assets，下载 **`08-six-review.zip`**。解压即可查看九张复核表，含六个模型的文件路径、特征和中心 SHA-256、锚图逐行顺序、匿名来源记录及划分时间。附件免密，请保持草稿状态。
+
+**独立复算**　从同一草稿取 `00-SHA256SUMS.txt` 和 `01-core6.zip`。核对原始 .pt 权重文件时选 `02-archive18.zip`。另取[主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)，按[复核指南](research_supplement/REVIEW.md)重算分簇和评分。
 
 **公开存档**　主分支包含图表底数和复算代码。数据分支保存[六终点数值密文](research_supplement/checkpoints/README.md)和[7,361 张图及划分的密文](research_supplement/data/README.md)。协作者使用草稿里的 ZIP，无需解密。
 

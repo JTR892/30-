@@ -2,11 +2,15 @@
 
 [六个模型的路径及复核表](FROZEN_SIX.md) · [特征](evaluation/six_features.csv) · [中心](evaluation/six_centers.csv) · [划分时间](configs/freeze_timeline.csv)
 
-用协作者账号登录 [GitHub Releases](https://github.com/JTR892/30-/releases)，找到 **RC-M01 导师复核** 草稿，展开 **Assets**。在仓库外新建一个文件夹，把 `00-SHA256SUMS.txt` 与需要的附件放在一起。浏览器如自动解压 ZIP，请保留原 ZIP 和原文件名。附件限授权协作者使用，保持草稿状态。发布草稿将公开附件。
+用协作者账号登录 [GitHub Releases](https://github.com/JTR892/30-/releases)，找到 **RC-M01 导师复核** 草稿，展开 **Assets**。附件限授权协作者使用，请保留草稿状态。发布草稿将公开附件。
+
+## 直接打开九张复核表
+
+下载 **`08-six-review.zip`**，解压后查看 `00-READ-ME.txt` 和 `archive18-review/`。该包是 02 完整复算的九张输出表。原 `00-SHA256SUMS.txt` 不含后加的 08。可将 ZIP 的 SHA-256 与 GitHub 在附件旁显示的摘要比对，再在解压后的 `archive18-review/` 中执行 `shasum -a 256 -c SHA256SUMS` 核查九张表。
 
 ## 先算主结果
 
-取 [主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip) 和 `01-core6.zip` 即可开始。只解压主分支。使用 Python 3.12，在包含 `research_supplement/` 的代码根目录运行。下文以附件放在 `$HOME/rc-review` 为例。Windows 下将目录参数改为实际下载目录的完整路径。
+取[主分支代码 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)，只解压主分支。将 `01-core6.zip` 和 `00-SHA256SUMS.txt` 放在仓库外同一文件夹，保留原文件名。使用 Python 3.12，在包含 `research_supplement/` 的代码根目录运行。下文以附件放在 `$HOME/rc-review` 为例。Windows 下将目录参数改为实际下载目录的完整路径。
 
 ~~~sh
 python -m pip install numpy==2.5.5

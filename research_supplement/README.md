@@ -8,7 +8,9 @@
 
 **[六个冻结模型逐项复核](FROZEN_SIX.md)**　[特征矩阵](evaluation/six_features.csv) · [两套中心及评分](evaluation/six_centers.csv) · [1,104 张锚图的确切顺序](FROZEN_SIX.md#anchors) · [母片与裁剪图谱系](FROZEN_SIX.md#lineage) · [划分冻结时间](configs/freeze_timeline.csv)。每套中心均可在训练特征上独立重拟合。
 
-**免密入口**　用具有写入权限的协作者账号打开[原仓库 Releases](https://github.com/JTR892/30-/releases)，展开 RC-M01 草稿的 Assets。将 `01-core6.zip` 与 `00-SHA256SUMS.txt` 放在仓库外的同一文件夹。下载并解压[主分支 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)，在代码根目录运行以下命令。示例假定附件放在用户主目录的 rc-review 文件夹。详见[四项免密复核](REVIEW.md)。请勿发布草稿。
+**直接查阅**　用具有写入权限的协作者账号打开[原仓库 Releases](https://github.com/JTR892/30-/releases)，展开 RC-M01 草稿的 Assets。下载 **`08-six-review.zip`** 即可免密查看九张表。包内附校验单和阅读顺序。请勿发布草稿。
+
+**独立复算**　将同一草稿的 `01-core6.zip` 与 `00-SHA256SUMS.txt` 放在仓库外的同一文件夹。下载并解压[主分支 ZIP](https://github.com/JTR892/30-/archive/refs/heads/main.zip)，在代码根目录运行以下命令。示例假定附件放在用户主目录的 rc-review 文件夹。详见[四项免密复核](REVIEW.md)。
 
 ~~~sh
 python -m pip install numpy==2.5.5
